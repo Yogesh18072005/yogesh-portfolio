@@ -106,6 +106,7 @@ export default function Home() {
   return (
     <main className="portfolio-world">
       <ExperienceCanvas />
+      <div className="scene-atmosphere" aria-hidden="true" />
       <div className="world-vignette" aria-hidden="true" />
       <ExperienceNavigation />
 
