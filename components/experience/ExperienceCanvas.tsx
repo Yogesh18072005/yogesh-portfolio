@@ -190,15 +190,36 @@ export default function ExperienceCanvas() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduced.current = media.matches;
 
+    const updateAtmosphere = () => {
+      const stops = [
+        [0, [112, 82, 164]],
+        [0.24, [91, 73, 151]],
+        [0.48, [53, 105, 139]],
+        [0.72, [48, 119, 117]],
+        [1, [126, 83, 132]],
+      ] as const;
+      const value = progress.current;
+      const nextIndex = stops.findIndex(([point]) => point >= value);
+      const right = stops[Math.max(1, nextIndex)];
+      const left = stops[Math.max(0, nextIndex - 1)];
+      const amount = right[0] === left[0] ? 0 : (value - left[0]) / (right[0] - left[0]);
+      const rgb = left[1].map((channel, index) =>
+        Math.round(channel + (right[1][index] - channel) * amount),
+      );
+      document.documentElement.style.setProperty("--scene-glow", `rgba(${rgb.join(",")}, .27)`);
+    };
     const updateProgress = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.current = max > 0 ? clamp01(window.scrollY / max) : 0;
+      updateAtmosphere();
     };
     const updatePointer = (event: PointerEvent) => {
       pointer.current = {
         x: (event.clientX / window.innerWidth - 0.5) * 2,
         y: (0.5 - event.clientY / window.innerHeight) * 2,
       };
+      document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
     };
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
