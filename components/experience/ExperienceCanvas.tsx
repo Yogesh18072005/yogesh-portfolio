@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Html, Line, Sparkles } from "@react-three/drei";
+import { Html, Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
 type MotionState = {
@@ -61,7 +61,7 @@ function World({ progress, pointer, reduced }: MotionState) {
   const portal = useRef<THREE.Group>(null!);
   const cameraTarget = useRef(new THREE.Vector3());
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, clock }, delta) => {
     const p = reduced.current ? 0 : progress.current;
     const mouse = reduced.current ? { x: 0, y: 0 } : pointer.current;
     const drift = reduced.current ? 0 : 1;
@@ -78,6 +78,7 @@ function World({ progress, pointer, reduced }: MotionState) {
       const visible = 1 - smooth(p, 0.16, 0.42);
       hero.current.scale.setScalar(Math.max(0.001, visible));
       hero.current.rotation.y += delta * 0.13 * drift;
+      hero.current.position.y = Math.sin(clock.elapsedTime * 0.7) * 0.12 * drift;
       hero.current.rotation.x = THREE.MathUtils.damp(hero.current.rotation.x, mouse.y * 0.12, 2, delta);
     }
     if (projects.current) {
@@ -107,12 +108,10 @@ function World({ progress, pointer, reduced }: MotionState) {
       <Sparkles count={125} scale={[13, 8, 8]} size={1.8} speed={0.18} opacity={0.52} color="#c9c4ff" />
 
       <group ref={hero}>
-        <Float speed={1.05} rotationIntensity={0.12} floatIntensity={0.28}>
-          <mesh>
+        <mesh>
             <icosahedronGeometry args={[1.12, 5]} />
             <meshPhysicalMaterial color="#77718c" metalness={0.82} roughness={0.2} clearcoat={1} clearcoatRoughness={0.12} emissive="#30264b" emissiveIntensity={0.48} />
-          </mesh>
-        </Float>
+        </mesh>
         <mesh rotation={[0.42, 0.18, -0.38]}>
           <torusGeometry args={[1.78, 0.012, 12, 180]} />
           <meshBasicMaterial color="#c5b7ff" transparent opacity={0.8} />
