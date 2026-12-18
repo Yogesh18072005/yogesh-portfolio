@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Html, Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
 type MotionState = {
-  progress: React.MutableRefObject<number>;
-  pointer: React.MutableRefObject<{ x: number; y: number }>;
-  reduced: React.MutableRefObject<boolean>;
+  progress: MutableRefObject<number>;
+  pointer: MutableRefObject<{ x: number; y: number }>;
+  reduced: MutableRefObject<boolean>;
 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
