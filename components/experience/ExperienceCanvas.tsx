@@ -8,7 +8,7 @@ import * as THREE from "three";
 type MotionState = {
   progress: React.MutableRefObject<number>;
   pointer: React.MutableRefObject<{ x: number; y: number }>;
-  reduced: boolean;
+  reduced: React.MutableRefObject<boolean>;
 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
@@ -62,9 +62,9 @@ function World({ progress, pointer, reduced }: MotionState) {
   const cameraTarget = useRef(new THREE.Vector3());
 
   useFrame(({ camera }, delta) => {
-    const p = progress.current;
-    const mouse = pointer.current;
-    const drift = reduced ? 0 : 1;
+    const p = reduced.current ? 0 : progress.current;
+    const mouse = reduced.current ? { x: 0, y: 0 } : pointer.current;
+    const drift = reduced.current ? 0 : 1;
 
     const targetX = mouse.x * 0.48 + Math.sin(p * Math.PI * 2) * 0.38;
     const targetY = mouse.y * 0.24 + Math.cos(p * Math.PI) * 0.12;
@@ -223,7 +223,7 @@ export default function ExperienceCanvas() {
           gl.toneMappingExposure = 1.15;
         }}
       >
-        <World progress={progress} pointer={pointer} reduced={reduced.current} />
+        <World progress={progress} pointer={pointer} reduced={reduced} />
       </Canvas>
     </div>
   );
