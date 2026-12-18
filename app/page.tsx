@@ -168,7 +168,7 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 whileHover={reduceMotion ? undefined : { y: -8, transition: { duration: 0.25 } }}
               >
-                <div className="project-card-top"><span>PROJECT / {project.number}</span><span className="project-status"><i /> IN DEVELOPMENT</span></div>
+                <div className="project-card-top"><span>PROJECT / {project.number}</span><span className="project-status"><i /> FEATURED BUILD</span></div>
                 <div className="project-art" aria-hidden="true">
                   <div className="project-art-grid" />
                   {project.visual === "autotube" && <><div className="art-core art-core-orbit"><span>A</span></div><div className="art-track track-one" /><div className="art-track track-two" /><div className="art-node node-one" /><div className="art-node node-two" /></>}
