@@ -37,6 +37,7 @@ for (const size of sizes) {
       scrollTo(0,0);
       await new Promise(resolve=>setTimeout(resolve,250));
     });
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     const audit = await page.evaluate(() => {
       const visible = element => {
         const style=getComputedStyle(element), rect=element.getBoundingClientRect();
@@ -75,7 +76,6 @@ for (const size of sizes) {
         hamburgerVisible:!!document.querySelector(".site-nav-toggle")&&getComputedStyle(document.querySelector(".site-nav-toggle")).display!=="none"
       };
     });
-    const axe = await new AxeBuilder({ page }).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     const screenshot=PNG.sync.read(await page.screenshot({fullPage:true}));
     const contrastFailures=[];
     for(const item of audit.text){
