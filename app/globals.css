@@ -2577,3 +2577,13 @@ html,body{background:var(--bg);color:var(--text-primary)}
   .site-nav .nav-availability{display:none}
   .command-palette-trigger{padding-inline:8px}
 }
+
+
+/* ACCESSIBILITY HARDENING */
+.skip-link{position:fixed;z-index:2000;top:12px;left:12px;padding:12px 16px;border-radius:8px;background:var(--text-primary);color:#fff;transform:translateY(-160%);transition:transform 120ms ease-out}
+.skip-link:focus{transform:translateY(0);outline:3px solid #806bc4;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none;transition:none;scroll-behavior:auto}
+  .motion-reveal,.motion-reveal[data-motion-state="hidden"],.motion-reveal[data-motion-state="visible"]{opacity:1;transform:none;filter:none}
+}
