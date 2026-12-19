@@ -67,7 +67,7 @@ export default function Home() {
         <HomeSystemVisual />
       </section>
 
-      <section className="home-strip" aria-label="Areas of interest" data-scroll-stage="connect" data-scroll-reveal>
+      <section className="home-strip" aria-label="Areas of interest" data-scroll-stage="plan" data-scroll-reveal>
         <div><span className="strip-number">01</span><strong>Build</strong><small>PRODUCTS WITH PURPOSE</small></div>
         <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
         <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
@@ -91,7 +91,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-invite" data-scroll-stage="evaluate" data-scroll-reveal>
+      <section className="home-invite" data-scroll-stage="improve" data-scroll-reveal>
         <div className="approach-heading">
           <div className="approach-title">
             <span className="eyebrow">THE ENGINEERING APPROACH</span>
