@@ -43,7 +43,7 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Production route smoke test
+      - name: Production route and browser QA
         run: |
           npm run start -- --hostname 127.0.0.1 &
           server_pid=$!
@@ -52,13 +52,11 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 2
           done
-
-          for route in /robots.txt /sitemap.xml /icon.svg /opengraph-image; do
+          for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut /robots.txt /sitemap.xml /icon.svg /opengraph-image; do
             status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
             echo "$route -> $status"
             test "$status" = "200"
           done
-
           npm run qa:static
           npm run qa:browser
           npm run qa:perf
@@ -71,8 +69,3 @@ jobs:
           name: portfolio-browser-qa
           path: qa-reports/
           if-no-files-found: ignore
-          for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut; do
-            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
-            echo "$route -> $status"
-            test "$status" = "200"
-          done
