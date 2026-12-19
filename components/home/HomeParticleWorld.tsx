@@ -85,7 +85,6 @@ export default function HomeParticleWorld() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const shapes = scenes();
     let width = 0, height = 0, frame = 0, progress = 0;
-    let current = 0;
     let pointer = { x: -1000, y: -1000 };
     const particles = Array.from({ length: COUNT }, (_, i) => ({
       x: 0.5 + Math.sin(i * 12.9898) * 0.04,
@@ -123,7 +122,6 @@ export default function HomeParticleWorld() {
     };
     const draw = () => {
       if (!ctx || !width || !height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       ctx.clearRect(0,0,width,height);
       const maxScene = shapes.length-1;
       const p = Math.max(0,Math.min(maxScene,progress));
@@ -139,9 +137,9 @@ export default function HomeParticleWorld() {
         const tx=p1.x+(p2.x-p1.x)*mix, ty=p1.y+(p2.y-p1.y)*mix;
         const particle=particles[i];
         const x=originX+tx*900*scale, y=originY+ty*700*scale;
-        const dx=particle.x-x, dy=particle.y-y;
-        particle.x += (x-particle.x)*0.075;
-        particle.y += (y-particle.y)*0.075;
+        const easing = reduced.matches ? 1 : 0.075;
+        particle.x += (x-particle.x)*easing;
+        particle.y += (y-particle.y)*easing;
         const distance=Math.hypot(x-pointer.x,y-pointer.y);
         const repel=distance<90 && !reduced.matches ? (90-distance)/90*8 : 0;
         const angle=Math.atan2(y-pointer.y,x-pointer.x);
