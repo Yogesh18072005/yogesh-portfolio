@@ -35,14 +35,16 @@ export default function MotionEnhancer() {
     main.classList.add("route-enter");
 
     const targets = Array.from(main.querySelectorAll<HTMLElement>(revealSelector));
-    targets.forEach((element, index) => {
+    // Keep the first viewport visible immediately; only reveal content below it.
+    const deferredTargets = targets.filter((element) => element.getBoundingClientRect().top > window.innerHeight * 0.88);
+    deferredTargets.forEach((element, index) => {
       element.dataset.motionState = "hidden";
-      element.style.setProperty("--motion-delay", `${Math.min(index % 5, 4) * 75}ms`);
+      element.style.setProperty("--motion-delay", `${Math.min(index % 3, 2) * 45}ms`);
     });
 
     let observer: IntersectionObserver | undefined;
     if (reducedMotion || !("IntersectionObserver" in window)) {
-      targets.forEach((element) => {
+      deferredTargets.forEach((element) => {
         element.dataset.motionState = "visible";
       });
     } else {
@@ -55,23 +57,13 @@ export default function MotionEnhancer() {
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
 
-      targets.forEach((element) => observer?.observe(element));
-    }
-
-    const onPointerMove = (event: PointerEvent) => {
-      root.style.setProperty("--pointer-x", `${(event.clientX / Math.max(window.innerWidth, 1)) * 100}%`);
-      root.style.setProperty("--pointer-y", `${(event.clientY / Math.max(window.innerHeight, 1)) * 100}%`);
-    };
-
-    if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      deferredTargets.forEach((element) => observer?.observe(element));
     }
 
     return () => {
       observer?.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
       main.classList.remove("route-enter");
-      targets.forEach((element) => {
+      deferredTargets.forEach((element) => {
         delete element.dataset.motionState;
         element.style.removeProperty("--motion-delay");
       });
