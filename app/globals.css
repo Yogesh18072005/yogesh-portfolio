@@ -2658,3 +2658,6 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 .page-wrap .section-kicker{color:var(--text-primary);opacity:1;font-size:13px}
 
 .page-wrap .architecture-detail-top span:last-child{color:var(--text-primary)}
+
+/* Dark gradient stops preserve readable contrast on the light theme. */
+.gradient-type{background-image:linear-gradient(105deg,#49338f 0%,#326c8a 100%)}
