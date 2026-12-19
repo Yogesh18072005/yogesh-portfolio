@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Line, Sparkles, Text } from "@react-three/drei";
+import { Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
 type MotionState = {
@@ -70,42 +70,8 @@ const shards = Array.from({ length: 9 }, (_, index) => {
   };
 });
 
-function ProjectScreen({ name, number, description, position }: {
-  name: string; number: string; description: string; position: [number, number, number]; href: string;
-}) {
-  return (
-    <group position={position}>
-      <mesh position={[0, 0, -0.035]}>
-        <planeGeometry args={[2.05, 1.38]} />
-        <meshBasicMaterial color="#11121b" transparent opacity={0.94} />
-      </mesh>
-      <mesh position={[0, 0, -0.02]}>
-        <planeGeometry args={[2.09, 1.42]} />
-        <meshBasicMaterial color="#a99aff" wireframe transparent opacity={0.24} />
-      </mesh>
-      <Text position={[-0.88, 0.48, 0.015]} anchorX="left" anchorY="middle" fontSize={0.095} letterSpacing={0.12} color="#d9ff9b" maxWidth={1.8}>
-        {"PROJECT / " + number}
-      </Text>
-      <Text position={[-0.88, 0.12, 0.015]} anchorX="left" anchorY="middle" fontSize={0.22} color="#f2efff" maxWidth={1.8}>
-        {name}
-      </Text>
-      <Text position={[-0.88, -0.2, 0.015]} anchorX="left" anchorY="middle" fontSize={0.09} lineHeight={1.35} color="#aaa6bd" maxWidth={1.75}>
-        {description}
-      </Text>
-      <mesh position={[-0.79, -0.49, 0.018]}>
-        <planeGeometry args={[0.18, 0.012]} />
-        <meshBasicMaterial color="#d9ff9b" />
-      </mesh>
-      <Text position={[-0.88, -0.64, 0.015]} anchorX="left" anchorY="middle" fontSize={0.075} letterSpacing={0.08} color="#d9ff9b" maxWidth={1.8}>
-        {"OPEN PROJECT  →"}
-      </Text>
-    </group>
-  );
-}
-
 function World({ progress, pointer, reduced }: MotionState) {
   const hero = useRef<THREE.Group>(null!);
-  const projects = useRef<THREE.Group>(null!);
   const network = useRef<THREE.Group>(null!);
   const portal = useRef<THREE.Group>(null!);
   const cameraTarget = useRef(new THREE.Vector3());
@@ -130,12 +96,6 @@ function World({ progress, pointer, reduced }: MotionState) {
       hero.current.position.y = -0.08 + Math.sin(clock.elapsedTime * 0.7) * 0.11 * drift;
       hero.current.rotation.x = THREE.MathUtils.damp(hero.current.rotation.x, mouse.y * 0.1, 2, delta);
       hero.current.rotation.z = THREE.MathUtils.damp(hero.current.rotation.z, -mouse.x * 0.06, 2, delta);
-    }
-    if (projects.current) {
-      const visible = smooth(p, 0.28, 0.43) * (1 - smooth(p, 0.62, 0.76));
-      projects.current.scale.setScalar(Math.max(0.001, visible));
-      projects.current.rotation.y = THREE.MathUtils.damp(projects.current.rotation.y, (p - 0.48) * 0.5 + mouse.x * 0.08, 2, delta);
-      projects.current.position.y = Math.sin(p * Math.PI * 2) * 0.12;
     }
     if (network.current) {
       const visible = smooth(p, 0.59, 0.73) * (1 - smooth(p, 0.82, 0.94));
@@ -200,16 +160,6 @@ function World({ progress, pointer, reduced }: MotionState) {
         <mesh position={[0, 0, -1.8]}>
           <sphereGeometry args={[2.85, 32, 32]} />
           <meshBasicMaterial color="#7761c6" transparent opacity={0.035} side={THREE.BackSide} />
-        </mesh>
-      </group>
-
-      <group ref={projects}>
-        <ProjectScreen number="01" name="AutoTubeAI" description="AI video production orchestration" position={[-2.55, 0.08, 0]} href="#project-autotube" />
-        <ProjectScreen number="02" name="BrandPulse" description="Evidence-led AI visibility intelligence" position={[0, 0.18, 0.35]} href="#project-brandpulse" />
-        <ProjectScreen number="03" name="ViralCut" description="AI-assisted short-form editing" position={[2.55, 0.08, 0]} href="#project-viralcut" />
-        <mesh position={[0, -1.45, -0.5]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[3.65, 0.009, 8, 180]} />
-          <meshBasicMaterial color="#a78bfa" transparent opacity={0.42} />
         </mesh>
       </group>
 
