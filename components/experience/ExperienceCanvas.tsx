@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
@@ -10,6 +10,42 @@ type MotionState = {
   pointer: MutableRefObject<{ x: number; y: number }>;
   reduced: MutableRefObject<boolean>;
 };
+
+function createSignalCore() {
+  const geometry = new THREE.BufferGeometry();
+  const vertices: number[] = [];
+  const indices: number[] = [];
+  const rings = 42;
+  const segments = 72;
+  for (let y = 0; y <= rings; y++) {
+    const v = y / rings;
+    const phi = v * Math.PI;
+    for (let x = 0; x <= segments; x++) {
+      const u = x / segments;
+      const theta = u * Math.PI * 2;
+      const ripple = 1 + 0.075 * Math.sin(theta * 5 + phi * 3) * Math.sin(phi * 4)
+        + 0.035 * Math.cos(theta * 9 - phi * 2)
+        + 0.025 * Math.sin(phi * 11);
+      const radius = 1.08 * ripple;
+      vertices.push(
+        radius * Math.sin(phi) * Math.cos(theta),
+        radius * Math.cos(phi) * 0.92,
+        radius * Math.sin(phi) * Math.sin(theta),
+      );
+    }
+  }
+  for (let y = 0; y < rings; y++) {
+    for (let x = 0; x < segments; x++) {
+      const a = y * (segments + 1) + x;
+      const b = a + segments + 1;
+      indices.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const range = (value: number, start: number, end: number) => clamp01((value - start) / (end - start));
@@ -55,6 +91,7 @@ function World({ progress, pointer, reduced }: MotionState) {
   const network = useRef<THREE.Group>(null!);
   const portal = useRef<THREE.Group>(null!);
   const cameraTarget = useRef(new THREE.Vector3());
+  const signalCoreGeometry = useMemo(() => createSignalCore(), []);
 
   useFrame(({ camera, clock }, delta) => {
     const p = reduced.current ? 0 : progress.current;
@@ -105,7 +142,7 @@ function World({ progress, pointer, reduced }: MotionState) {
 
       <group ref={hero} position={[2.2, 0, 0]}>
         <mesh>
-          <icosahedronGeometry args={[1.12, 5]} />
+          <primitive object={signalCoreGeometry} attach="geometry" />
           <meshPhysicalMaterial color="#81799a" metalness={0.9} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} emissive="#39265f" emissiveIntensity={0.62} />
         </mesh>
         <mesh scale={1.025}>
