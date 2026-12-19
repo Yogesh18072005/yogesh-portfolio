@@ -1,8 +1,10 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphere from "@/components/PageAtmosphere";
+import CommandPalette from "@/components/navigation/CommandPalette";
 
 const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/lab", "Tech Lab"], ["/contact", "Contact"]];
 
@@ -35,6 +37,7 @@ export default function SiteNav() {
             </Link>
           ))}
         </nav>
+        <CommandPalette />
         <a className="nav-availability" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer"><i /> OPEN TO OPPORTUNITIES</a>
         <button
           type="button"
