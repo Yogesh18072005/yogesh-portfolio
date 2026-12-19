@@ -1,14 +1,17 @@
 # Yogesh Portfolio
 
-An immersive, scroll-driven developer portfolio built with Next.js, React, TypeScript and React Three Fiber.
+An immersive, scroll-driven portfolio designed as a creative-engineering experience rather than a conventional project gallery.
 
-## Experience
+## Creative direction
 
-- Continuous 3D environment with scroll-driven camera movement.
-- Orbital hero object that transitions into project screens, a technology network and a contact portal.
-- Cursor-reactive camera parallax and a live atmospheric background that changes colour with scroll progress.
-- Section navigation, vertical scene markers and a scroll progress indicator.
-- Responsive content and reduced-motion support.
+**Digital Universe · High-intensity motion · Creative technologist + full-stack engineer**
+
+- A cinematic 3D hero centerpiece with layered metallic geometry, orbit systems, floating shards and a spatial grid.
+- Scroll-driven camera movement that transforms the environment from the hero scene into project screens, a connected technology field and a closing portal.
+- Cursor-reactive camera parallax and atmospheric lighting that shifts throughout the experience.
+- A clear identity around computer science, full-stack engineering, AI/ML and creative coding.
+- Responsive navigation, scroll progress, keyboard focus states and reduced-motion support.
+- Project cards remain supporting evidence; the visual experience is designed to make a strong first impression before visitors reach them.
 
 ## Stack
 
@@ -27,36 +30,25 @@ An immersive, scroll-driven developer portfolio built with Next.js, React, TypeS
 
 ```bash
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-If port 3000 is already occupied, use:
-
-```bash
 npm run dev -- -p 3001
 ```
 
-## Production build
+Open [http://localhost:3001](http://localhost:3001).
+
+## Production checks
 
 ```bash
 npm run lint
 npm run build
-npm start
 ```
 
 ## Before publishing
 
-- Replace the placeholder contact email with a monitored address.
-- Replace the generic LinkedIn URL with the correct profile.
-- Add verified product screenshots and demo links to the case studies.
+- Add a real contact email and the correct LinkedIn profile when ready.
+- Add verified product screenshots, demos and case studies.
 - Add a current resume.
 - Verify every feature and personal contribution before presenting it as completed.
 - Configure the production canonical URL and social preview image.
+- Test on mobile and integrated-graphics devices; the WebGL scene uses a capped pixel ratio and low-power preference.
 
-## Performance notes
-
-The WebGL scene is dynamically loaded on the client, uses a capped device pixel ratio and low-power WebGL preference, and has a reduced-motion fallback. Test on target mobile and integrated-graphics devices before deployment.
-
-The repository changes have not yet been validated with a local production build.
+The latest repository changes have not yet been validated with a local production build.
