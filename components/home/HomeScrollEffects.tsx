@@ -36,7 +36,7 @@ export default function HomeScrollEffects() {
         const element = entry.target as HTMLElement;
         if (element.hasAttribute("data-scroll-reveal") && entry.isIntersecting) {
           element.dataset.revealed = "true";
-          observer.unobserve(element);
+          if (!stageByElement.has(element)) observer.unobserve(element);
         }
 
         const stageId = stageByElement.get(element);
