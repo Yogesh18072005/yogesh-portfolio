@@ -70,7 +70,7 @@ const shards = Array.from({ length: 9 }, (_, index) => {
   };
 });
 
-function ProjectScreen({ name, number, description, position, href }: {
+function ProjectScreen({ name, number, description, position }: {
   name: string; number: string; description: string; position: [number, number, number]; href: string;
 }) {
   return (
