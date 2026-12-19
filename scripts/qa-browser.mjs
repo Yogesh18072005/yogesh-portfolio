@@ -99,11 +99,13 @@ for (const size of sizes) {
       ]).filter(([x,y])=>x>=0&&x<screenshot.width&&y>=0&&y<screenshot.height);
       const samples=candidates.map(([x,y])=>{
         const px=Math.round(x),py=Math.round(y),index=(py*screenshot.width+px)*4;
-        const bg=[screenshot.data[index],screenshot.data[index+1],screenshot.data[index+2]];
-        const blended=fg.rgb.map((channel,i)=>channel*alpha+bg[i]*(1-alpha));
-        return contrastRatio(blended,bg);
+        return [screenshot.data[index],screenshot.data[index+1],screenshot.data[index+2]];
       });
-      const minimum=Math.min(...samples);
+      const foregrounds=item.gradientForeground?item.gradientColors:[fg.rgb];
+      const minimum=Math.min(...samples.flatMap(bg=>foregrounds.map(color=>{
+        const blended=color.map((channel,i)=>channel*alpha+bg[i]*(1-alpha));
+        return contrastRatio(blended,bg);
+      })));
       if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,opacity:item.opacity,color:item.color,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
     }
     results.push({
