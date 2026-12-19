@@ -22,17 +22,33 @@ for (const id of ["understand", "connect", "build", "evaluate"]) {
     const target = document.querySelector(`[data-scroll-stage="${stageId}"]`);
     const button = document.querySelector(`.home-stage-indicator button[aria-label="Go to ${stageId[0].toUpperCase() + stageId.slice(1)} stage"]`);
     if (!target || !button) return { active: false, switchMs: null };
-    const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
+    const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.2;
     const started = performance.now();
-    window.scrollTo({ top, behavior: "instant" });
     const active = await new Promise((resolve) => {
-      const deadline = performance.now() + 1800;
-      const check = () => {
-        if (button.getAttribute("aria-current") === "step") return resolve(true);
-        if (performance.now() > deadline) return resolve(false);
-        requestAnimationFrame(check);
-      };
-      check();
+      const observer = new MutationObserver(() => {
+        if (button.getAttribute("aria-current") === "step") {
+          observer.disconnect();
+          resolve(true);
+        }
+      });
+      if (button.getAttribute("aria-current") === "step") {
+        observer.disconnect();
+        resolve(true);
+        return;
+      }
+      observer.observe(button, { attributes: true, attributeFilter: ["aria-current"] });
+      window.scrollTo({ top, behavior: "instant" });
+      const timeout = setTimeout(() => {
+        observer.disconnect();
+        resolve(button.getAttribute("aria-current") === "step");
+      }, 1500);
+      Promise.resolve().then(() => {
+        if (button.getAttribute("aria-current") === "step") {
+          clearTimeout(timeout);
+          observer.disconnect();
+          resolve(true);
+        }
+      });
     });
     return { active, switchMs: Number((performance.now() - started).toFixed(2)) };
   }, id);
