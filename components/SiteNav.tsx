@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import PageAtmosphere from "@/components/PageAtmosphere";
 import CommandPalette from "@/components/navigation/CommandPalette";
 
-const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/lab", "Tech Lab"], ["/contact", "Contact"]];
+const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/lab", "Tech Lab"], ["/contact", "Contact"], ["/build", "Build Notes"]];
 
 export default function SiteNav() {
   const path = usePathname();
