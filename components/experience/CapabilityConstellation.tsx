@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 const layers = [
   { id: "client", index: "01", name: "Product interface", kind: "CLIENT", title: "Where people interact.", copy: "The browser owns presentation, navigation, input validation and interaction state. It calls the application API rather than reaching into data stores directly.", details: ["Component boundaries", "Accessible interaction", "Loading and error states"], tools: ["Next.js", "React", "TypeScript"] },
@@ -14,15 +13,14 @@ const layers = [
 
 export default function CapabilityConstellation() {
   const [active, setActive] = useState("api");
-  const reduceMotion = useReducedMotion();
   const selected = layers.find((layer) => layer.id === active) ?? layers[1];
 
   return <section className="capability-scene scene-section" id="capabilities">
     <div className="section-content content-shell">
-      <motion.div className="capability-heading architecture-heading" initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: .25 }} variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7 } } }}>
+      <div className="capability-heading architecture-heading">
         <div><div className="section-kicker"><span>02</span> / HOW SOFTWARE FITS TOGETHER</div><h2>From interface<br/>to <span className="gradient-type">intelligence.</span></h2></div>
         <p>A practical map of the layers behind a modern application. Select a layer to inspect its responsibility, design concerns and the tools commonly used to implement it.</p>
-      </motion.div>
+      </div>
 
       <div className="architecture-layout">
         <div className="architecture-flow" aria-label="Application architecture layers">
@@ -36,7 +34,7 @@ export default function CapabilityConstellation() {
           <div className="architecture-flow-foot"><span>MODULARITY</span><span>OBSERVABILITY</span><span>RELIABILITY</span></div>
         </div>
 
-        <motion.aside className="architecture-detail" key={selected.id} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
+        <aside className="architecture-detail" key={selected.id}>
           <div className="architecture-detail-top"><span>COMPONENT / {selected.index}</span><span><i/> INSPECTING LAYER</span></div>
           <div className="architecture-detail-title"><small>{selected.kind}</small><h3>{selected.title}</h3></div>
           <p>{selected.copy}</p>
@@ -44,7 +42,7 @@ export default function CapabilityConstellation() {
           <div className="architecture-tools-label">RELATED TECHNOLOGIES</div>
           <div className="architecture-tools">{selected.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
           <div className="architecture-note">REFERENCE ARCHITECTURE · NOT A CLAIM THAT EVERY PROJECT USES EVERY LAYER</div>
-        </motion.aside>
+        </aside>
       </div>
     </div>
   </section>;
