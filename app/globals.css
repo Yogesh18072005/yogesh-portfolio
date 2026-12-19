@@ -2122,3 +2122,58 @@ body{min-width:0}
 .page-wrap .matrix-controls input{color:#f4efff!important;background:#171622!important;border-color:rgba(218,205,248,.25)!important}
 .page-wrap .lab-loading-surface{background:rgba(24,22,36,.9)!important;border-color:rgba(218,205,248,.2)!important}
 @media(prefers-reduced-motion:reduce){.page-wrap *{scroll-behavior:auto}}
+
+
+/* CRISP PRESENTATION PASS
+   Keep atmospheric depth in the background; never blur readable interface content. */
+.scene-atmosphere{filter:blur(22px)!important;opacity:.34!important}
+.atmosphere-orb{filter:blur(34px)!important;opacity:.14!important}
+.page-wrap .page-atmosphere{background:transparent!important}
+.page-wrap .site-nav{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.page-wrap .content-panel,
+.page-wrap .project-row,
+.page-wrap .lab-shell,
+.page-wrap .capability-detail,
+.page-wrap .world-screen,
+.page-wrap .toolkit-card,
+.page-wrap .orbit-node,
+.page-wrap .art-label{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.page-wrap .content-panel,
+.page-wrap .project-row{background:linear-gradient(145deg,rgba(27,25,39,.98),rgba(14,15,23,.98))!important}
+.page-wrap .lab-shell{background:rgba(15,16,25,.98)!important}
+.page-wrap .lab-main{background:transparent!important}
+.page-wrap .lab-visual,
+.page-wrap .rag-experiment,
+.page-wrap .evaluation-experiment,
+.page-wrap .retrieval-result,
+.page-wrap .computed-metric,
+.page-wrap .lab-formula{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Reveal elements with position and opacity only. Blur-based entrance filters
+   made text look soft during scrolling and on slower integrated GPUs. */
+[data-motion-state="hidden"]{filter:none!important}
+[data-motion-state="visible"]{
+  animation:crispElementReveal .62s cubic-bezier(.16,.8,.2,1) var(--motion-delay,0ms) both!important;
+  filter:none!important;
+  will-change:opacity,transform;
+}
+@keyframes crispElementReveal{
+  from{opacity:0;transform:translate3d(0,18px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.route-enter{animation:fastRouteReveal .22s cubic-bezier(.2,.75,.25,1) both!important;filter:none!important}
+@keyframes fastRouteReveal{
+  from{opacity:.86;transform:translate3d(0,4px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.immersive-home .hero-art[data-motion-state="visible"]{
+  animation:crispSculptureEntrance .9s cubic-bezier(.16,.8,.2,1) var(--motion-delay,0ms) both!important;
+  filter:none!important;
+}
+@keyframes crispSculptureEntrance{
+  from{opacity:0;transform:translate3d(20px,22px,0) scale(.9) rotateY(-12deg)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1) rotateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-motion-state="visible"],.route-enter,.immersive-home .hero-art[data-motion-state="visible"]{animation:none!important;filter:none!important}
+}
