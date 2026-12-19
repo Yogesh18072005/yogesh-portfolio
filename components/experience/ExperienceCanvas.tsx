@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Html, Line, Sparkles } from "@react-three/drei";
+import { Line, Sparkles, Text } from "@react-three/drei";
 import * as THREE from "three";
 
 type MotionState = {
@@ -74,14 +74,32 @@ function ProjectScreen({ name, number, description, position, href }: {
   name: string; number: string; description: string; position: [number, number, number]; href: string;
 }) {
   return (
-    <Html transform distanceFactor={7.5} position={position} center>
-      <a className="world-screen" href={href}>
-        <span className="world-screen-index">PROJECT / {number}</span>
-        <strong>{name}<i>.</i></strong>
-        <span className="world-screen-description">{description}</span>
-        <span className="world-screen-open">EXPLORE BUILD ↗</span>
-      </a>
-    </Html>
+    <group position={position}>
+      <mesh position={[0, 0, -0.035]}>
+        <planeGeometry args={[2.05, 1.38]} />
+        <meshBasicMaterial color="#11121b" transparent opacity={0.94} />
+      </mesh>
+      <mesh position={[0, 0, -0.02]}>
+        <planeGeometry args={[2.09, 1.42]} />
+        <meshBasicMaterial color="#a99aff" wireframe transparent opacity={0.24} />
+      </mesh>
+      <Text position={[-0.88, 0.48, 0.015]} anchorX="left" anchorY="middle" fontSize={0.095} letterSpacing={0.12} color="#d9ff9b" maxWidth={1.8}>
+        {"PROJECT / " + number}
+      </Text>
+      <Text position={[-0.88, 0.12, 0.015]} anchorX="left" anchorY="middle" fontSize={0.22} color="#f2efff" maxWidth={1.8}>
+        {name}
+      </Text>
+      <Text position={[-0.88, -0.2, 0.015]} anchorX="left" anchorY="middle" fontSize={0.09} lineHeight={1.35} color="#aaa6bd" maxWidth={1.75}>
+        {description}
+      </Text>
+      <mesh position={[-0.79, -0.49, 0.018]}>
+        <planeGeometry args={[0.18, 0.012]} />
+        <meshBasicMaterial color="#d9ff9b" />
+      </mesh>
+      <Text position={[-0.88, -0.64, 0.015]} anchorX="left" anchorY="middle" fontSize={0.075} letterSpacing={0.08} color="#d9ff9b" maxWidth={1.8}>
+        {"OPEN PROJECT  →"}
+      </Text>
+    </group>
   );
 }
 
