@@ -1863,3 +1863,5 @@ body{min-width:0}
 @media(prefers-reduced-motion:reduce){
  .immersive-home>.experience-canvas{opacity:.32}
 }
+
+.immersive-home .home-hero{grid-template-columns:minmax(0,1fr)}
