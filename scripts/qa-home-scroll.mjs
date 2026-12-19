@@ -21,7 +21,7 @@ for (const id of ["understand", "connect", "build", "evaluate"]) {
   const result = await page.evaluate(async (stageId) => {
     const target = document.querySelector(`[data-scroll-stage="${stageId}"]`);
     const button = document.querySelector(`.home-stage-indicator button[aria-label="Go to ${stageId[0].toUpperCase() + stageId.slice(1)} stage"]`);
-    if (!target || !button) return null;
+    if (!target || !button) return { active: false, switchMs: null };
     const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
     const started = performance.now();
     window.scrollTo({ top, behavior: "instant" });
@@ -40,20 +40,26 @@ for (const id of ["understand", "connect", "build", "evaluate"]) {
 }
 
 const scroll = await page.evaluate(async () => {
-  const startY = 0;
   const maxY = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const durationMs = 2600;
   let frames = 0;
   let firstFrame = 0;
   let lastFrame = 0;
-  let direction = 1;
-  let position = startY;
   let cls = 0;
   const shifts = [];
   const observer = new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
       if (!entry.hadRecentInput) {
         cls += entry.value;
-        shifts.push({ value: entry.value, startTime: entry.startTime, sources: (entry.sources ?? []).map(source => ({ node: source.node?.outerHTML?.slice(0, 180), previousRect: source.previousRect, currentRect: source.currentRect })) });
+        shifts.push({
+          value: entry.value,
+          startTime: entry.startTime,
+          sources: (entry.sources ?? []).map((source) => ({
+            node: source.node?.outerHTML?.slice(0, 180),
+            previousRect: source.previousRect,
+            currentRect: source.currentRect,
+          })),
+        });
       }
     }
   });
@@ -64,53 +70,78 @@ const scroll = await page.evaluate(async () => {
       if (!firstFrame) firstFrame = time;
       lastFrame = time;
       frames += 1;
-      position += 10 * direction;
-      if (position >= maxY || position <= 0) direction *= -1;
-      window.scrollTo(0, Math.max(0, Math.min(maxY, position)));
-      if (time - started < 2200) requestAnimationFrame(tick);
+      const progress = Math.min(1, (time - started) / durationMs);
+      const travel = progress <= 0.5 ? progress * 2 : (1 - progress) * 2;
+      window.scrollTo(0, Math.round(maxY * travel));
+      if (progress < 1) requestAnimationFrame(tick);
       else resolve();
     };
     requestAnimationFrame(tick);
   });
   observer.disconnect();
-  const duration = lastFrame - firstFrame;
+  const measuredDuration = lastFrame - firstFrame;
   return {
-    durationMs: Number(duration.toFixed(2)),
+    scriptedScrollDurationMs: durationMs,
+    measuredDurationMs: Number(measuredDuration.toFixed(2)),
     frames,
-    fps: Number((frames / (duration / 1000)).toFixed(2)),
+    fps: Number((frames / (measuredDuration / 1000)).toFixed(2)),
     cls: Number(cls.toFixed(5)),
     layoutShifts: shifts,
     scrollHeight: document.documentElement.scrollHeight,
+    maxScrollY: maxY,
   };
 });
 
-const revealStates = await page.evaluate(() => ({
-  strip: document.querySelector(".home-strip")?.getAttribute("data-revealed"),
-  projects: document.querySelector(".featured-home")?.getAttribute("data-revealed"),
-  approach: document.querySelector(".home-invite")?.getAttribute("data-revealed"),
-  footerOpacity: getComputedStyle(document.querySelector(".site-footer")).opacity,
-  footerTransform: getComputedStyle(document.querySelector(".site-footer")).transform,
-  heroWords: [...document.querySelectorAll(".hero-word")].map((word) => ({
-    opacity: getComputedStyle(word).opacity,
-    transform: getComputedStyle(word).transform,
-    animationDelay: getComputedStyle(word).animationDelay,
-    animationDuration: getComputedStyle(word).animationDuration,
-  })),
-  heroWordMaxEndMs: Math.max(...[...document.querySelectorAll(".hero-word")].map((word) => {
-    const style = getComputedStyle(word);
-    const toMs = (value) => value.trim().endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
-    return toMs(word.style.animationDelay || "0ms") + toMs(style.getPropertyValue("--hero-word-duration") || "0ms");
-  })),
-}));
+const revealStates = await page.evaluate(() => {
+  const visibleText = [...document.querySelectorAll("body *")].filter((element) => {
+    if (![...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) return false;
+    const style = getComputedStyle(element);
+    const rect = element.getBoundingClientRect();
+    let opacity = 1;
+    for (let node = element; node && node !== document.documentElement; node = node.parentElement) {
+      opacity *= Number(getComputedStyle(node).opacity);
+    }
+    return style.display !== "none" && style.visibility !== "hidden" && opacity > 0 && rect.width > 0 && rect.height > 0;
+  });
+  const sub12pxText = visibleText.filter((element) => parseFloat(getComputedStyle(element).fontSize) < 12)
+    .map((element) => ({ text: (element.innerText || "").trim().slice(0, 90), fontSize: getComputedStyle(element).fontSize }));
+  const footer = document.querySelector(".site-footer");
+  return {
+    strip: document.querySelector(".home-strip")?.getAttribute("data-revealed"),
+    projects: document.querySelector(".featured-home")?.getAttribute("data-revealed"),
+    approach: document.querySelector(".home-invite")?.getAttribute("data-revealed"),
+    footerOpacity: footer ? getComputedStyle(footer).opacity : "missing",
+    footerTransform: footer ? getComputedStyle(footer).transform : "missing",
+    heroWords: [...document.querySelectorAll(".hero-word")].map((word) => ({
+      opacity: getComputedStyle(word).opacity,
+      transform: getComputedStyle(word).transform,
+      animationDelay: getComputedStyle(word).animationDelay,
+      animationDuration: getComputedStyle(word).animationDuration,
+      filter: getComputedStyle(word).filter,
+    })),
+    heroWordMaxEndMs: Math.max(0, ...[...document.querySelectorAll(".hero-word")].map((word) => {
+      const style = getComputedStyle(word);
+      const toMs = (value) => value.trim().endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
+      return toMs(word.style.animationDelay || "0ms") + toMs(style.getPropertyValue("--hero-word-duration") || "0ms");
+    })),
+    sub12pxText,
+  };
+});
 
 await page.emulateMedia({ reducedMotion: "reduce" });
 await page.reload({ waitUntil: "networkidle" });
 const reducedMotion = await page.evaluate(() => ({
   indicatorDisplay: getComputedStyle(document.querySelector(".home-stage-indicator")).display,
-  heroWordsVisible: [...document.querySelectorAll(".hero-word")].every((word) => getComputedStyle(word).opacity === "1"),
-  revealSectionsVisible: [".home-strip", ".featured-home", ".home-invite"].every((selector) => {
+  heroWordsVisible: [...document.querySelectorAll(".hero-word")].every((word) =>
+    getComputedStyle(word).opacity === "1" &&
+    getComputedStyle(word).transform === "none" &&
+    getComputedStyle(word).filter === "none"
+  ),
+  revealSectionsVisible: [".home-strip", ".featured-home", ".home-invite", ".site-footer"].every((selector) => {
     const element = document.querySelector(selector);
-    return getComputedStyle(element).opacity === "1" && getComputedStyle(element).transform === "none";
+    return element && getComputedStyle(element).opacity === "1" &&
+      getComputedStyle(element).transform === "none" &&
+      getComputedStyle(element).filter === "none";
   }),
 }));
 
@@ -127,6 +158,10 @@ const mobile = await page.evaluate(() => ({
 const report = {
   viewport: "1440x900",
   cpuThrottle: "4x",
+  baseline: {
+    status: "not measured",
+    reason: "No pre-change production URL or archived Playwright measurements were supplied.",
+  },
   initialLoaderCount,
   headlineVisible,
   indicatorVisible,
@@ -154,7 +189,8 @@ const failed =
   revealStates.footerOpacity !== "1" ||
   revealStates.footerTransform !== "none" ||
   revealStates.heroWordMaxEndMs > 600 ||
-  revealStates.heroWords.some((word) => word.opacity !== "1" || word.transform !== "none") ||
+  revealStates.heroWords.some((word) => word.opacity !== "1" || word.transform !== "none" || word.filter !== "none") ||
+  revealStates.sub12pxText.length > 0 ||
   !reducedMotion.heroWordsVisible ||
   !reducedMotion.revealSectionsVisible ||
   reducedMotion.indicatorDisplay !== "none" ||
