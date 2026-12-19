@@ -2576,9 +2576,7 @@ html,body{background:var(--bg);color:var(--text-primary)}
 /* HOME SCROLL EXPERIENCE — one observer, one background layer, no scroll handler. */
 .home-scroll-atmosphere{
   position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 78% 24%,rgba(87,66,165,.055),transparent 38%),
-    linear-gradient(135deg,rgba(247,248,252,.12),rgba(238,235,248,.18));
+  background:radial-gradient(ellipse at 78% 24%,rgba(87,66,165,.055),transparent 62%);
   transform:translate3d(0,0,0);
   transition:transform 220ms ease-out;
   will-change:transform;
