@@ -59,17 +59,37 @@ export default function ImmersiveCanvas() {
       return () => { active = false; };
     }
 
-    // Import only after the page is mounted. A failed chunk or WebGL setup
-    // must never prevent the portfolio content from rendering.
-    import("@/components/experience/ExperienceCanvas")
-      .then((module) => {
-        if (active) setCanvasScene(() => module.default);
-      })
-      .catch(() => {
-        if (active) setFailed(true);
-      });
+    // Wait until the browser has painted the real page and has spare time.
+    // This keeps Three.js out of the critical first-render path.
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    const win = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const loadScene = () => {
+      if (!active) return;
+      import("@/components/experience/ExperienceCanvas")
+        .then((module) => {
+          if (active) setCanvasScene(() => module.default);
+        })
+        .catch(() => {
+          if (active) setFailed(true);
+        });
+    };
+    const schedule = () => {
+      if (win.requestIdleCallback) idleId = win.requestIdleCallback(loadScene, { timeout: 1800 });
+      else timeoutId = window.setTimeout(loadScene, 900);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.removeEventListener("load", schedule);
+      if (idleId !== undefined) win.cancelIdleCallback?.(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
   }, []);
 
   if (failed || !CanvasScene) {
