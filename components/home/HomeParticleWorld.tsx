@@ -150,11 +150,12 @@ export default function HomeParticleWorld() {
         ctx.arc(px,py, i%11===0?2.1:1.25,0,Math.PI*2);
         ctx.fill();
       }
-      const targetScene = Math.round(p);
-      canvas.dataset.scene = String(targetScene);
+      canvas.dataset.scene = String(Math.round(p));
       const moving = particles.some((particle,i) => {
-        const point=(shapes[targetScene][i % shapes[targetScene].length] || {x:.5,y:.5});
-        const tx=originX+point.x*900*scale, ty=originY+point.y*700*scale;
+        const p1=s1[i % s1.length] || {x:.5,y:.5};
+        const p2=s2[i % s2.length] || p1;
+        const tx=originX+(p1.x+(p2.x-p1.x)*mix)*900*scale;
+        const ty=originY+(p1.y+(p2.y-p1.y)*mix)*700*scale;
         return Math.abs(particle.x-tx)+Math.abs(particle.y-ty)>1.2;
       });
       if (moving && !reduced.matches) frame=window.requestAnimationFrame(draw);
