@@ -64,7 +64,17 @@ export default function Home() {
           <div className="hero-footnote"><span>01 / 05</span><span>FROM PROBLEM DEFINITION TO TESTED PRODUCT</span></div>
         </div>
 
-        <HomeSystemVisual />
+        <div className="hero-art" role="img" aria-label="A softly floating geometric sculpture surrounded by moving orbital rings, representing ideas becoming engineered products">
+          <div className="art-ring ring-a" />
+          <div className="art-ring ring-b" />
+          <div className="art-orb"><div className="orb-core">Y<span>.</span></div></div>
+          <div className="art-cross cross-a" />
+          <div className="art-cross cross-b" />
+          <div className="art-label label-a">SYSTEMS / 001</div>
+          <div className="art-label label-b">IDEAS IN MOTION ↗</div>
+          <div className="art-satellite sat-a" />
+          <div className="art-satellite sat-b" />
+        </div>
       </section>
 
       <section className="home-strip" aria-label="Areas of interest" data-scroll-stage="plan" data-scroll-reveal>
@@ -72,6 +82,10 @@ export default function Home() {
         <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
         <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
       </section>
+
+      <div className="home-process-section" data-scroll-reveal>
+        <HomeSystemVisual />
+      </div>
 
       <section className="featured-home" data-scroll-stage="build" data-scroll-reveal>
         <div className="section-topline"><span>SELECTED WORK / PROJECTS</span><Link href="/projects">EXPLORE ALL PROJECTS <ArrowUpRight size={14} /></Link></div>
