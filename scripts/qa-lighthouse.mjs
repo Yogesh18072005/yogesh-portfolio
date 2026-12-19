@@ -21,6 +21,8 @@ for (const route of ["/", "/projects", "/lab", "/build"]) {
   if (result.status !== 0) process.exit(result.status ?? 1);
   const report = JSON.parse(readFileSync(output, "utf8"));
   const scores = Object.fromEntries(["performance", "accessibility", "best-practices", "seo"].map(key => [key, Math.round((report.categories?.[key]?.score ?? 0) * 100)]));
-  console.log(name, JSON.stringify(scores));
+  const metrics = Object.fromEntries(["first-contentful-paint","largest-contentful-paint","speed-index","total-blocking-time","cumulative-layout-shift"].map(key => [key, report.audits?.[key]?.displayValue ?? "unavailable"]));
+  const lcpElement = report.audits?.["largest-contentful-paint-element"]?.details?.items?.[0]?.node?.snippet ?? "unavailable";
+  console.log(name, JSON.stringify({ scores, metrics, lcpElement }));
   if (scores.performance < 90 || scores.accessibility < 95) process.exitCode = 1;
 }
