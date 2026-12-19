@@ -2634,7 +2634,7 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
   .home-stage-indicator{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .home-scroll-atmosphere{transform:none!important;transition:none}
+  .home-scroll-atmosphere{transform:none;transition:none}
   .home-stage-indicator{display:none}
   .home-page [data-scroll-reveal],
   html.has-home-scroll-effects .home-page [data-scroll-reveal],
