@@ -2038,3 +2038,87 @@ body{min-width:0}
 .lab-loading-line.short{width:min(250px,55%)}
 @keyframes labLoading{to{background-position:-220% 0}}
 @media(prefers-reduced-motion:reduce){.lab-loading-line{animation:none}}
+
+
+/* CONTRAST REPAIR — route pages use a dark cinematic surface, never the legacy light palette. */
+.page-wrap,.page-wrap *{color-scheme:dark}
+.page-wrap .page-kicker,
+.page-wrap .section-kicker,
+.page-wrap .lab-intro .section-kicker{color:#c8b7f2!important}
+.page-wrap .page-title,
+.page-wrap .page-body h1,
+.page-wrap .page-body h2,
+.page-wrap .page-body h3,
+.page-wrap .content-panel h2,
+.page-wrap .contact-prompt h3,
+.page-wrap .capability-card h2{color:#f6f2ff!important}
+.page-wrap .page-title em{background:linear-gradient(105deg,#d8c8ff,#b6d7ff 56%,#ffc2a5);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+.page-wrap .page-lede,
+.page-wrap .page-body p,
+.page-wrap .content-panel p,
+.page-wrap .timeline-item p,
+.page-wrap .project-row p,
+.page-wrap .contact-prompt p,
+.page-wrap .capability-card p,
+.page-wrap .architecture-detail>p,
+.page-wrap .lab-explanation p{color:#c9c3d4!important}
+.page-wrap .timeline-item strong,
+.page-wrap .architecture-node-copy strong,
+.page-wrap .architecture-detail h3,
+.page-wrap .lab-explanation h3{color:#f2edff!important}
+.page-wrap .timeline-item span,
+.page-wrap .project-row small,
+.page-wrap .project-row-meta,
+.page-wrap .project-row-index,
+.page-wrap .architecture-node-copy small,
+.page-wrap .architecture-flow-label,
+.page-wrap .architecture-flow-foot,
+.page-wrap .architecture-detail-top,
+.page-wrap .architecture-concerns>span,
+.page-wrap .architecture-tools-label,
+.page-wrap .architecture-note,
+.page-wrap .lab-main-top,
+.page-wrap .lab-output>span,
+.page-wrap .lab-output>small,
+.page-wrap .lab-formula,
+.page-wrap .lab-explanation>div:first-child>span,
+.page-wrap .lab-loading-kicker{color:#aaa1bd!important}
+.page-wrap .architecture-node{color:#eee9f8!important;background:rgba(23,22,34,.96)!important;border-color:rgba(211,197,245,.22)!important}
+.page-wrap .architecture-node.is-active,
+.page-wrap .architecture-node:hover{color:#fff!important;background:rgba(83,68,117,.34)!important;border-color:#c9b6ff!important}
+.page-wrap .architecture-concerns div,
+.page-wrap .architecture-tools span,
+.page-wrap .lab-tags span,
+.page-wrap .calculation-readout,
+.page-wrap .computed-metric,
+.page-wrap .retrieval-result,
+.page-wrap .matrix-cell{color:#e5def1!important}
+.page-wrap .skill-chip,
+.page-wrap .detail-meta span{color:#e6dcff!important;background:rgba(173,151,255,.1)!important;border-color:rgba(207,192,255,.25)!important}
+.page-wrap .inline-link,
+.page-wrap .detail-links a,
+.page-wrap .contact-links a{color:#e0ffab!important}
+.page-wrap .site-footer,
+.page-wrap .site-footer a{color:#f2eff9!important}
+.page-wrap .site-footer>span{color:#aaa3b5!important}
+.page-wrap .lab-shell{background:rgba(15,16,25,.94)!important;color:#eee9f8!important}
+.page-wrap .lab-sidebar{background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.13)!important}
+.page-wrap .lab-sidebar button{color:#c8c0d5!important}
+.page-wrap .lab-sidebar button[aria-selected=true]{color:#efffc8!important;background:rgba(214,255,118,.1)!important}
+.page-wrap .lab-main,.page-wrap .lab-main p{color:#e5def1!important;background:transparent!important}
+.page-wrap .lab-visual,
+.page-wrap .rag-experiment,
+.page-wrap .evaluation-experiment,
+.page-wrap .retrieval-result,
+.page-wrap .computed-metric,
+.page-wrap .lab-formula{background:rgba(25,24,37,.88)!important;border-color:rgba(218,205,248,.16)!important}
+.page-wrap .rag-experiment label,
+.page-wrap .retrieval-meta,
+.page-wrap .retrieval-result-top,
+.page-wrap .matrix-axis,
+.page-wrap .matrix-cell small,
+.page-wrap .matrix-controls label{color:#c7bdd8!important}
+.page-wrap .rag-experiment input,
+.page-wrap .matrix-controls input{color:#f4efff!important;background:#171622!important;border-color:rgba(218,205,248,.25)!important}
+.page-wrap .lab-loading-surface{background:rgba(24,22,36,.9)!important;border-color:rgba(218,205,248,.2)!important}
+@media(prefers-reduced-motion:reduce){.page-wrap *{scroll-behavior:auto}}
