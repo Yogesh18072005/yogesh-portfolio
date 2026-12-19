@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import InitialLoader from "@/components/InitialLoader";
+import MotionEnhancer from "@/components/MotionEnhancer";
 
 export const metadata: Metadata = {
   title: "Yogesh Chhikara — Full-Stack Developer & AI/ML Enthusiast",
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><InitialLoader />{children}</body></html>;
+  return <html lang="en"><body><InitialLoader /><MotionEnhancer />{children}</body></html>;
 }
