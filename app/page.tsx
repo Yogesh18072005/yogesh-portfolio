@@ -64,26 +64,39 @@ export default function Home() {
           <div className="hero-footnote"><span>01 / 05</span><span>FROM PROBLEM DEFINITION TO TESTED PRODUCT</span></div>
         </div>
 
-        <div className="hero-art" role="img" aria-label="A softly floating geometric sculpture surrounded by moving orbital rings, representing ideas becoming engineered products">
-          <div className="art-ring ring-a" />
-          <div className="art-ring ring-b" />
-          <div className="art-orb"><div className="orb-core">Y<span>.</span></div></div>
-          <div className="art-cross cross-a" />
-          <div className="art-cross cross-b" />
-          <div className="art-label label-a">SYSTEMS / 001</div>
-          <div className="art-label label-b">IDEAS IN MOTION ↗</div>
-          <div className="art-satellite sat-a" />
-          <div className="art-satellite sat-b" />
+        <div className="hero-art" aria-label="An example video workflow, from research through final review">
+          <div className="hero-workflow-card">
+            <div className="hero-workflow-head">
+              <span><i /> A VIDEO, FROM IDEA TO REVIEW</span>
+              <b>WORKFLOW / 01</b>
+            </div>
+            <div className="hero-workflow-body">
+              <div className="workflow-source">
+                <span className="workflow-source-icon">01</span>
+                <div><b>Start with an idea</b><small>Choose a topic worth explaining</small></div>
+              </div>
+              <div className="workflow-route" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+              <div className="workflow-stages">
+                <div className="workflow-stage stage-done"><span>02</span><b>Research</b><small>Find useful facts</small></div>
+                <div className="workflow-stage stage-done"><span>03</span><b>Script</b><small>Shape the story</small></div>
+                <div className="workflow-stage stage-active"><span>04</span><b>Voice & visuals</b><small>Make it engaging</small></div>
+                <div className="workflow-stage"><span>05</span><b>Render</b><small>Put it together</small></div>
+                <div className="workflow-stage"><span>06</span><b>Review</b><small>Check the result</small></div>
+              </div>
+            </div>
+            <div className="hero-workflow-foot"><span>ONE CONNECTED PROCESS</span><strong>IDEA <i /> FINISHED VIDEO</strong></div>
+          </div>
+          <p className="hero-art-caption">A REAL EXAMPLE FROM AUTOTUBEAI</p>
         </div>
       </section>
 
-      <section className="home-strip" aria-label="Areas of interest" data-scroll-stage="plan" data-scroll-reveal>
+      <section className="home-strip" aria-label="Areas of interest" data-scroll-reveal>
         <div><span className="strip-number">01</span><strong>Build</strong><small>PRODUCTS WITH PURPOSE</small></div>
         <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
         <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
       </section>
 
-      <div className="home-process-section" data-scroll-reveal>
+      <div className="home-process-section" data-scroll-stage="plan" data-scroll-reveal>
         <HomeSystemVisual />
       </div>
 
