@@ -1,54 +1,92 @@
-# Yogesh Portfolio
+# Yogesh Chhikara — Portfolio
 
-An immersive, scroll-driven portfolio designed as a creative-engineering experience rather than a conventional project gallery.
+A multi-page personal portfolio focused on software engineering, full-stack development, practical AI/ML exploration and thoughtful digital experiences.
 
-## Creative direction
+The portfolio is designed to make the engineering approach visible before visitors reach the project repositories: a clear personal introduction, selected builds, detailed case studies, background and a direct contact path.
 
-**Digital Universe · High-intensity motion · Creative technologist + full-stack engineer**
+## Routes
 
-- A cinematic 3D hero centerpiece with layered metallic geometry, orbit systems, floating shards and a spatial grid.
-- Scroll-driven camera movement that transforms the environment from the hero scene into project screens, a connected technology field and a closing portal.
-- Cursor-reactive camera parallax and atmospheric lighting that shifts throughout the experience.
-- A clear identity around computer science, full-stack engineering, AI/ML and creative coding.
-- Responsive navigation, scroll progress, keyboard focus states and reduced-motion support.
-- Project cards remain supporting evidence; the visual experience is designed to make a strong first impression before visitors reach them.
+| Route | Purpose |
+| --- | --- |
+| `/` | Introduction, engineering approach and selected projects |
+| `/about` | Background, education, experience and technical interests |
+| `/projects` | Project index with repository-backed summaries |
+| `/projects/autotubeai` | AutoTubeAI case study |
+| `/projects/brandpulse` | BrandPulse case study |
+| `/projects/viralcut` | ViralCut case study |
+| `/lab` | Existing interactive Tech Lab |
+| `/contact` | Verified public contact path and collaboration topics |
 
-## Stack
+## Featured projects
+
+- **AutoTubeAI-Advanced** — local-first AI-assisted content production workflow. The case study distinguishes the documented starter renderer from a full nonlinear editor.
+- **BrandPulse** — evidence-backed AI visibility and business-intelligence workflow with five connected audit stages.
+- **ViralCut** — short-form editing workflow combining transcription, AI-assisted moment discovery, reframing, captions and FFmpeg exports.
+
+Each project card uses its repository logo. Case-study descriptions are based on the project READMEs and call out important implementation boundaries rather than presenting every planned integration as a verified live feature.
+
+## Technology
 
 - Next.js 15 / React 19 / TypeScript
-- Three.js / React Three Fiber / Drei
-- GSAP ScrollTrigger / Lenis
-- Framer Motion / Lucide
+- ESLint 9 with Next.js Core Web Vitals and TypeScript rules
+- Lucide icons
+- CSS-led visual system and a first-visit engineering-style intro
+- Three.js / React Three Fiber / Drei and animation libraries are available for the existing Tech Lab experience; they are not imported into the standard content pages.
 
-## Featured work
+## Local development
 
-- **AutoTubeAI-Advanced** — AI-assisted video production orchestration.
-- **BrandPulse** — evidence-led AI visibility analysis.
-- **ViralCut** — AI-assisted short-form video editing.
+Requirements: Node.js 22 or later and npm.
 
-## Getting started
-
-```bash
+```powershell
+git clone https://github.com/Yogesh18072005/yogesh-portfolio.git
+cd yogesh-portfolio
 npm install
 npm run dev -- -p 3001
 ```
 
 Open [http://localhost:3001](http://localhost:3001).
 
-## Production checks
+## Quality checks
 
-```bash
+Run the complete local verification sequence:
+
+```powershell
 npm run lint
+npm run typecheck
 npm run build
 ```
 
-## Before publishing
+Or run all three with one command:
 
-- Add a real contact email and the correct LinkedIn profile when ready.
-- Add verified product screenshots, demos and case studies.
-- Add a current resume.
-- Verify every feature and personal contribution before presenting it as completed.
-- Configure the production canonical URL and social preview image.
-- Test on mobile and integrated-graphics devices; the WebGL scene uses a capped pixel ratio and low-power preference.
+```powershell
+npm run check
+```
 
-The latest repository changes have not yet been validated with a local production build.
+GitHub Actions runs linting, TypeScript validation and an optimized production build on pushes and pull requests to `main`.
+
+For a local production preview after a successful build:
+
+```powershell
+npm run start -- -p 3001
+```
+
+## Deployment
+
+The project is a standard Next.js application and is ready to be imported into a Next.js-compatible host such as Vercel.
+
+1. Push the latest `main` branch to GitHub.
+2. In Vercel, import `Yogesh18072005/yogesh-portfolio`.
+3. Keep the detected framework as **Next.js**.
+4. Use `npm run build` as the build command and leave the output directory at the Next.js default.
+5. Deploy. The host will provide a public `*.vercel.app` URL; a custom domain is optional.
+
+No application environment variables are currently required for the portfolio pages. The linked project repositories have their own setup and provider requirements; those are not runtime dependencies of this portfolio.
+
+## Before sharing publicly
+
+- Verify the deployed routes and repository links.
+- Check desktop, tablet and mobile layouts.
+- Test keyboard navigation and reduced-motion behavior.
+- Confirm the case-study wording still matches the current state of each linked repository.
+- Add a verified professional email or other contact method only when ready.
+- Add real project screenshots or live demos when available; do not substitute mock metrics for evidence.
