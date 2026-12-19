@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Yogesh Chhikara — Developer & Creative Technologist",
     description: "Full-stack engineering, AI/ML and interactive digital experiences.",
-    images: ["/twitter-image"],
+    images: [{ url: "/opengraph-image" }],
   },
 };
 
