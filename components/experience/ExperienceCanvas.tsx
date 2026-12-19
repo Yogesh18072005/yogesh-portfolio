@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -15,8 +15,8 @@ function createSignalCore() {
   const geometry = new THREE.BufferGeometry();
   const vertices: number[] = [];
   const indices: number[] = [];
-  const rings = 42;
-  const segments = 72;
+  const rings = 28;
+  const segments = 48;
   for (let y = 0; y <= rings; y++) {
     const v = y / rings;
     const phi = v * Math.PI;
@@ -70,6 +70,24 @@ const shards = Array.from({ length: 9 }, (_, index) => {
   };
 });
 
+function RenderScheduler() {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    let lastRender = 0;
+    let raf = 0;
+    const tick = (time: number) => {
+      if (document.visibilityState === "visible" && time - lastRender >= 1000 / 30) {
+        lastRender = time;
+        invalidate();
+      }
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [invalidate]);
+  return null;
+}
+
 function World({ progress, pointer, reduced }: MotionState) {
   const hero = useRef<THREE.Group>(null!);
   const network = useRef<THREE.Group>(null!);
@@ -116,7 +134,7 @@ function World({ progress, pointer, reduced }: MotionState) {
       <pointLight position={[3, 4, 5]} intensity={30} color="#a78bfa" />
       <pointLight position={[-4, -2, -3]} intensity={22} color="#8ab9ff" />
       <pointLight position={[2, -3, 1]} intensity={9} color="#d9ff9b" />
-      <Sparkles count={64} scale={[14, 9, 9]} size={1.7} speed={0.16} opacity={0.5} color="#d2caff" />
+      <Sparkles count={32} scale={[14, 9, 9]} size={1.7} speed={0.16} opacity={0.5} color="#d2caff" />
 
       <group ref={hero} position={[2.2, 0, 0]}>
         <mesh>
@@ -177,7 +195,7 @@ function World({ progress, pointer, reduced }: MotionState) {
           <icosahedronGeometry args={[0.28, 2]} />
           <meshStandardMaterial color="#d4d0ff" emissive="#7060d4" emissiveIntensity={1.5} metalness={0.65} roughness={0.2} />
         </mesh>
-        <Sparkles count={28} scale={[7, 4, 4]} size={2} speed={0.25} color="#b4a6ff" />
+        <Sparkles count={12} scale={[7, 4, 4]} size={2} speed={0.25} color="#b4a6ff" />
       </group>
 
       <group ref={portal}>
@@ -193,7 +211,7 @@ function World({ progress, pointer, reduced }: MotionState) {
           <circleGeometry args={[1.35, 64]} />
           <meshBasicMaterial color="#8f80d8" transparent opacity={0.09} side={THREE.DoubleSide} />
         </mesh>
-        <Sparkles count={36} scale={[5, 5, 2]} size={2.2} speed={0.2} color="#e5ddff" />
+        <Sparkles count={16} scale={[5, 5, 2]} size={2.2} speed={0.2} color="#e5ddff" />
       </group>
 
       <gridHelper args={[30, 40, "#655b88", "#393448"]} position={[0, -3.15, 0]} />
@@ -253,12 +271,13 @@ export default function ExperienceCanvas() {
 
   return (
     <div className="experience-canvas" aria-hidden="true">
-      <Canvas frameloop={pageVisible ? "always" : "never"} camera={{ position: [0, 0, 8.8], fov: 42 }} dpr={[1, 1.15]} gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
+      <Canvas frameloop={pageVisible ? "always" : "never"} camera={{ position: [0, 0, 8.8], fov: 42 }} frameloop="demand" dpr={[1, 1]} gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
         onCreated={({ gl }) => {
           gl.setClearColor("#08090d", 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.15;
         }}>
+        <RenderScheduler />
         <World progress={progress} pointer={pointer} reduced={reduced} />
       </Canvas>
     </div>
