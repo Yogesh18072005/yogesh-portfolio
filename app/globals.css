@@ -2023,3 +2023,11 @@ body{min-width:0}
  .page-wrap:after,.page-wrap .atmosphere-grid,.page-wrap .atmosphere-orb{animation:none!important}
  .capability-line,.page-wrap .content-panel,.page-wrap .project-row{transition:none!important}
 }
+
+
+/* Fast route changes: keep the shared scene mounted and avoid stacked entrance delays. */
+.route-enter{animation:fastRouteReveal .24s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes fastRouteReveal{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page-wrap .page-hero,.page-wrap .page-body>*,.page-wrap .page-title,.page-wrap .page-lede{animation:none!important}
+.page-wrap .page-atmosphere{background:radial-gradient(ellipse at 50% -20%,rgba(40,33,60,.16),transparent 56%),linear-gradient(135deg,rgba(250,249,255,.78),rgba(255,255,255,.62) 48%,rgba(255,248,244,.62))}
+@media(prefers-reduced-motion:reduce){.route-enter{animation:none!important}}
