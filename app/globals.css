@@ -2622,6 +2622,9 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]{
 html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed="true"]){
   opacity:0;transform:translateY(12px);
 }
+
+/* The footer is deliberately never part of the reveal system. */
+.home-page .site-footer{opacity:1;transform:none;filter:none}
 .immersive-home .hero-copy h1 .hero-word{
   --hero-word-duration:140ms;
   display:inline-block;opacity:1;transform:none;
