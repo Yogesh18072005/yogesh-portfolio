@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:3000";
@@ -17,7 +18,6 @@ const indicatorVisible = await page.locator(".home-stage-indicator").isVisible()
 
 const stageSwitches = [];
 for (const id of ["understand", "connect", "build", "evaluate"]) {
-  const section = page.locator(`[data-scroll-stage="${id}"]`);
   const result = await page.evaluate(async (stageId) => {
     const target = document.querySelector(`[data-scroll-stage="${stageId}"]`);
     const button = document.querySelector(`.home-stage-indicator button[aria-label="Go to ${stageId[0].toUpperCase() + stageId.slice(1)} stage"]`);
@@ -96,6 +96,10 @@ const revealStates = await page.evaluate(() => ({
     animationDelay: getComputedStyle(word).animationDelay,
     animationDuration: getComputedStyle(word).animationDuration,
   })),
+  heroWordMaxEndMs: Math.max(...[...document.querySelectorAll(".hero-word")].map((word) => {
+    const style = getComputedStyle(word);
+    return parseFloat(style.animationDelay) * 1000 + parseFloat(style.animationDuration) * 1000;
+  })),
 }));
 
 await page.emulateMedia({ reducedMotion: "reduce" });
@@ -132,6 +136,8 @@ const report = {
   mobile,
   pageErrors: errors,
 };
+mkdirSync("qa-reports", { recursive: true });
+writeFileSync("qa-reports/home-scroll.json", JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 
 const failed =
@@ -146,6 +152,8 @@ const failed =
   revealStates.approach !== "true" ||
   revealStates.footerOpacity !== "1" ||
   revealStates.footerTransform !== "none" ||
+  revealStates.heroWordMaxEndMs > 600 ||
+  revealStates.heroWords.some((word) => word.opacity !== "1" || word.transform !== "none") ||
   !reducedMotion.heroWordsVisible ||
   !reducedMotion.revealSectionsVisible ||
   reducedMotion.indicatorDisplay !== "none" ||
