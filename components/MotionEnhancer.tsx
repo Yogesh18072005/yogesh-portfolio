@@ -3,67 +3,64 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+const REVEAL_SELECTOR = [
+  ".home-strip",
+  ".featured-home",
+  ".home-invite",
+  ".page-body > *",
+  ".lab-intro",
+  ".engineering-lab",
+  ".capability-scene",
+].join(",");
+
 export default function MotionEnhancer() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (pathname === "/lab") return;
-    const main = document.querySelector<HTMLElement>("main.site-shell, main.page-wrap:not(.lab-page)");
+    const main = document.querySelector<HTMLElement>("main.site-shell, main.page-wrap");
     if (!main) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const revealSelector = [
-      ".hero-copy",
-      ".hero-art",
-      ".home-strip > div",
-      ".featured-heading",
-      ".home-project",
-      ".home-invite > div",
-      ".page-hero > *",
-      ".page-body > .about-grid",
-      ".page-body > .projects-list",
-      ".page-body > .content-panel",
-      ".page-body .content-panel",
-      ".project-row",
-      ".project-detail > *",
-    ].join(",");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
 
-    main.classList.remove("route-enter");
-    void main.offsetWidth;
-    main.classList.add("route-enter");
+    const targets = Array.from(main.querySelectorAll<HTMLElement>(REVEAL_SELECTOR))
+      .filter((element) => element.getBoundingClientRect().top > window.innerHeight * 0.9);
 
-    const targets = Array.from(main.querySelectorAll<HTMLElement>(revealSelector));
-    // Keep the first viewport visible immediately; only reveal content below it.
-    const deferredTargets = targets.filter((element) => element.getBoundingClientRect().top > window.innerHeight * 0.88);
-    deferredTargets.forEach((element, index) => {
+    if (!targets.length) return;
+
+    targets.forEach((element) => {
+      element.classList.add("motion-reveal");
       element.dataset.motionState = "hidden";
-      element.style.setProperty("--motion-delay", `${Math.min(index % 3, 2) * 45}ms`);
     });
 
-    let observer: IntersectionObserver | undefined;
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      deferredTargets.forEach((element) => {
+    let fallbackTimer = 0;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target as HTMLElement;
         element.dataset.motionState = "visible";
+        observer.unobserve(element);
       });
-    } else {
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const element = entry.target as HTMLElement;
-          element.dataset.motionState = "visible";
-          observer?.unobserve(element);
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 12% 0px" });
 
-      deferredTargets.forEach((element) => observer?.observe(element));
-    }
+    targets.forEach((element) => observer.observe(element));
+
+    // Fail open if the browser never delivers an intersection callback.
+    fallbackTimer = window.setTimeout(() => {
+      targets.forEach((element) => {
+        if (element.dataset.motionState === "hidden") {
+          element.dataset.motionState = "visible";
+        }
+      });
+      observer.disconnect();
+    }, 1800);
 
     return () => {
-      observer?.disconnect();
-      main.classList.remove("route-enter");
-      deferredTargets.forEach((element) => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+      targets.forEach((element) => {
+        element.classList.remove("motion-reveal");
         delete element.dataset.motionState;
-        element.style.removeProperty("--motion-delay");
       });
     };
   }, [pathname]);
