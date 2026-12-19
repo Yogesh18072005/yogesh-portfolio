@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import ExperienceNavigation from "@/components/experience/ExperienceNavigation";
 import CapabilityConstellation from "@/components/experience/CapabilityConstellation";
+import EngineeringLab from "@/components/experience/EngineeringLab";
 
 const ExperienceCanvas = dynamic(
   () => import("@/components/experience/ExperienceCanvas"),
@@ -130,10 +131,12 @@ export default function Home() {
 
       <CapabilityConstellation />
 
+      <EngineeringLab />
+
       <section className="work-scene scene-section" id="work">
         <div className="section-content content-shell">
           <motion.div className="work-heading" initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal}>
-            <div><div className="section-kicker"><span>02</span> / SELECTED WORK</div><h2>Ideas, made <span className="gradient-type">tangible.</span></h2></div>
+            <div><div className="section-kicker"><span>04</span> / SELECTED ENGINEERING BUILDS</div><h2>Ideas, made <span className="gradient-type">tangible.</span></h2></div>
             <p>Three focused builds. Different problems. One consistent curiosity for making complex things useful.</p>
           </motion.div>
           <div className="project-grid">
@@ -164,7 +167,7 @@ export default function Home() {
       <section className="toolkit-scene scene-section" id="stack">
         <div className="section-content content-shell">
           <motion.div initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={reveal}>
-            <div className="section-kicker"><span>03</span> / THE TOOLKIT</div>
+            <div className="section-kicker"><span>05</span> / ENGINEERING TOOLCHAIN</div>
             <h2>Different tools.<br /><span className="gradient-type">Connected thinking.</span></h2>
             <p className="toolkit-intro">The network is a metaphor for how I approach building: connect the right technologies to solve the right problem.</p>
           </motion.div>
@@ -182,7 +185,7 @@ export default function Home() {
       <section className="contact-scene scene-section" id="contact">
         <div className="contact-content content-shell">
           <motion.div initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={reveal}>
-            <div className="section-kicker"><span>04</span> / THE NEXT CONNECTION</div>
+            <div className="section-kicker"><span>06</span> / THE NEXT CONNECTION</div>
             <h2>Have a problem<br />worth <span className="gradient-type">solving?</span></h2>
             <p>I&apos;m open to internships, collaborations and conversations about building useful things.</p>
             <div className="contact-actions">
