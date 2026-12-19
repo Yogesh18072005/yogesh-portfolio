@@ -2875,3 +2875,17 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
   .home-scroll-atmosphere .tech-scene-build,
   .home-scroll-atmosphere .tech-scene-improve{opacity:0}
 }
+
+
+/* Let the fixed technical scene remain visible through the homepage sections. */
+.home-page{background:transparent}
+.home-page .home-hero{
+  background:linear-gradient(115deg,rgba(248,248,252,.94) 0%,rgba(241,240,248,.86) 64%,rgba(247,245,242,.92) 100%);
+}
+.home-page .home-strip{
+  background:linear-gradient(105deg,rgba(33,26,53,.96),rgba(48,35,76,.94) 55%,rgba(58,43,78,.96));
+}
+.home-page .featured-home{background:linear-gradient(180deg,rgba(251,250,255,.91),rgba(244,242,250,.88))}
+.home-page .home-invite{background:rgba(247,248,252,.91)}
+.home-page .site-footer{background:rgba(255,255,255,.94)}
+.home-tech-glow{filter:none}
