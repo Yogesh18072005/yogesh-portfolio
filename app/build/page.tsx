@@ -14,7 +14,7 @@ const decisions = [
   { number: "01", title: "Separate routes, connected experience", choice: "Keep Home, About, Projects, Tech Lab and Contact as distinct pages, with shared navigation and a consistent visual language.", reason: "Visitors can go directly to the information they need without traversing one long page." },
   { number: "02", title: "CSS-led visual system", choice: "Use plain CSS and small, purposeful interactions instead of adding a component framework or animation dependency.", reason: "The interface remains inspectable and avoids unnecessary runtime and bundle cost." },
   { number: "03", title: "Load experiments when needed", choice: "Keep the heavier interactive Lab modules behind dynamic imports.", reason: "The standard portfolio routes should not pay the initial loading cost of technical demonstrations." },
-  { number: "04", title: "Local-first portfolio assistant", choice: "Start with a small, transparent keyword index in the browser.", reason: "No browser API key, external model request or unsupported generated claim is needed for basic portfolio questions." },
+  { number: "04", title: "Local portfolio guide", choice: "Start with a small, transparent keyword index in the browser.", reason: "No browser API key, external model request or unsupported generated claim is needed for basic portfolio questions." },
 ];
 
 const quality = [
@@ -33,7 +33,7 @@ export default function BuildNotes() {
       <div className="route-hero-meta"><span>BUILD NOTES / 05</span><span>DECISIONS · TRADE-OFFS · EVIDENCE</span><span>INSPECT THE SYSTEM ↓</span></div>
     </header>
     <section className="page-body">
-      <InspectPanel eyebrow="PORTFOLIO ARCHITECTURE" title="Why this site is built this way" decision="Prioritize clear information architecture and fast access to verified work over visual effects that do not explain the engineering." tradeoff="A CSS-led, multi-page site gives up some cinematic 3D spectacle in exchange for lower runtime complexity and more predictable rendering." implementation="Next.js App Router, React, TypeScript, plain CSS, route-level metadata and dynamically loaded Lab experiments." evidence="The source repository and its CI workflow are inspectable. Performance and accessibility scores remain unreported until measured."/>
+      <InspectPanel eyebrow="PORTFOLIO ARCHITECTURE" title="Why this site is built this way" decision="Prioritize clear information architecture and fast access to verified work over visual effects that do not explain the engineering." tradeoff="A CSS-led, multi-page site gives up some cinematic 3D spectacle in exchange for lower runtime complexity and more predictable rendering." implementation="Next.js App Router, React, TypeScript, plain CSS, route-level metadata and dynamically loaded Lab experiments." evidence="Source: https://github.com/Yogesh18072005/yogesh-portfolio/tree/feat/inspectable-system. Browser and accessibility measurements: not measured yet."/>
       <section className="build-section">
         <div className="section-kicker">01 / TECHNOLOGY & RATIONALE</div>
         <h2>A small stack with clear jobs.</h2>
@@ -54,7 +54,7 @@ export default function BuildNotes() {
           <article><span>LCP</span><strong>≤ 1.5 s</strong><small>Target · fast connection test profile</small></article>
           <article><span>ROUTE INTERACTION</span><strong>≤ 300 ms</strong><small>Target · 4× CPU throttle, measured in browser</small></article>
         </div>
-        <div className="evidence-placeholder"><div><span>MEASUREMENT STATUS</span><strong>Awaiting real browser evidence</strong><p>No Lighthouse JSON, Web Vitals export or reproducible 4× CPU timing is attached to this repository revision. Add those reports before publishing measured claims.</p></div><span className="evidence-stamp">NOT YET MEASURED</span></div>
+        <div className="evidence-placeholder"><div><span>MEASUREMENT STATUS</span><strong>Browser measurements not recorded yet</strong><p>This page separates target thresholds from actual measurements. Lighthouse reports, browser contrast results and 4× CPU route timings will be added only after the production-browser QA workflow completes.</p></div><span className="evidence-stamp">NOT YET MEASURED</span></div>
       </section>
       <section className="build-section">
         <div className="section-kicker">03 / DECISION LOG</div>
