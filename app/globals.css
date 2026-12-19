@@ -2929,3 +2929,35 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 @media(prefers-reduced-motion:reduce){
   .home-tech-graphic .tech-scene{transition:none}
 }
+
+
+/* MORNING REFERENCE MOTION — homepage only; retain the current colour system. */
+.home-process-section{
+  position:relative;z-index:3;
+  padding:clamp(64px,8vw,112px) clamp(22px,7vw,108px);
+}
+.home-process-section .home-system-visual{width:min(100%,1160px);margin-inline:auto}
+.home-page .hero-art{min-height:clamp(360px,42vw,560px);width:min(100%,560px);justify-self:center}
+.home-page .hero-art:before{filter:none;opacity:.8}
+.home-page .hero-art:after{opacity:.8}
+.home-page .hero-art .art-orb{
+  animation:sculptureFloat 7.5s ease-in-out infinite,sculptureTurn 26s ease-in-out infinite;
+}
+.home-page .hero-art .art-ring{animation:orbitSpin 23s linear infinite}
+.home-page .hero-art .ring-b{animation-duration:31s;animation-direction:reverse}
+.home-page .hero-art .art-satellite{animation:satelliteDrift 10s ease-in-out infinite}
+.home-page .hero-art .sat-b{animation-delay:-4s;animation-duration:13s}
+.home-page .hero-art .art-label{color:var(--text-secondary);}
+.home-page .hero-art .label-b{color:var(--accent-strong)}
+@media(max-width:900px){
+  .home-page .hero-art{min-height:390px;width:100%;max-width:480px}
+}
+@media(max-width:650px){
+  .home-page .hero-art{min-height:320px;width:min(100%,390px);margin:0 auto}
+  .home-process-section{padding:58px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .hero-art:before,.home-page .hero-art:after,
+  .home-page .hero-art .art-orb,.home-page .hero-art .art-ring,
+  .home-page .hero-art .art-satellite{animation:none!important}
+}
