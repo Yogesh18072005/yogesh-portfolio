@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="viralcut" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#111018"/>
+  <path d="M13 17h8l11 29 11-29h8L35 53h-6L13 17Z" fill="url(#viralcut)"/>
+  <path d="m39 24 13 8-13 8V24Z" fill="#fff"/>
+</svg>
