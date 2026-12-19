@@ -22,7 +22,9 @@ for (const id of ["understand", "connect", "build", "evaluate"]) {
     const target = document.querySelector(`[data-scroll-stage="${stageId}"]`);
     const button = document.querySelector(`.home-stage-indicator button[aria-label="Go to ${stageId[0].toUpperCase() + stageId.slice(1)} stage"]`);
     if (!target || !button) return { active: false, switchMs: null };
-    const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.2;
+    // Place the target inside the observer band (35%–60% of the viewport).
+    // Aligning at 20% can leave the short Connect strip entirely above that band.
+    const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.34;
     const started = performance.now();
     const active = await new Promise((resolve) => {
       const observer = new MutationObserver(() => {
