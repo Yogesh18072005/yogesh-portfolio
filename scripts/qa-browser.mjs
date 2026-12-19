@@ -24,7 +24,8 @@ const contrastRatio = (a,b) => {
 
 for (const size of sizes) {
   for (const route of routes) {
-    const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const response = await page.goto(base + route, { waitUntil: "networkidle" });
@@ -105,11 +106,12 @@ for (const size of sizes) {
       hamburgerVisible:audit.hamburgerVisible,
       pageErrors:errors
     });
-    await page.close();
+    await context.close();
   }
 }
 
-const page=await browser.newPage({viewport:{width:1440,height:900}});
+const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await desktopContext.newPage();
 await page.goto(base,{waitUntil:"networkidle"});
 await page.keyboard.press("Control+k");
 const dialog=page.getByRole("dialog");
@@ -128,7 +130,8 @@ if(dialogExists){
 await page.keyboard.press("Control+k");
 await page.keyboard.press("Escape");
 const focusReturned=await page.locator(".command-palette-trigger").evaluate(el=>document.activeElement===el);
-const mobile=await browser.newPage({viewport:{width:390,height:844}});
+const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const mobile = await mobileContext.newPage();
 await mobile.goto(base,{waitUntil:"networkidle"});
 const toggle=mobile.locator(".site-nav-toggle");
 await toggle.click();
@@ -137,7 +140,7 @@ const hamburgerMenuVisible=await mobile.locator("#primary-navigation").isVisible
 await mobile.keyboard.press("Escape");
 const hamburgerEscapeClosed=await toggle.getAttribute("aria-expanded")==="false";
 const hamburgerFocusReturned=await toggle.evaluate(el=>document.activeElement===el);
-await mobile.close();
+await mobileContext.close();
 const skipLink=page.locator(".skip-link");
 await skipLink.focus();
 const skipLinkVisible=await skipLink.evaluate(el=>el.getBoundingClientRect().top>=0);
@@ -150,5 +153,5 @@ console.log(JSON.stringify({results,keyboard:{dialogExists,ariaModal,focusInside
 const failed=results.some(r=>r.status!==200||r.horizontalOverflow||r.sub12pxText.length||r.pixelSampledContrastFailures.length||r.axeViolations.length||r.pageErrors.length)||
   !dialogExists||ariaModal!=="true"||!focusInside||!focusTrapHeld||!enterNavigated||!focusReturned||!hamburgerOpened||!hamburgerMenuVisible||!hamburgerEscapeClosed||!hamburgerFocusReturned||!skipLinkVisible||!inspectCollapsedByDefault||!inspectOpens;
 if(failed)process.exitCode=1;
-await page.close();
+await desktopContext.close();
 await browser.close();
