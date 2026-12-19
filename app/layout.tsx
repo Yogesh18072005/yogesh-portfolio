@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import InitialLoader from "@/components/InitialLoader";
 import MotionEnhancer from "@/components/MotionEnhancer";
 
 export const metadata: Metadata = {
@@ -19,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><InitialLoader /><MotionEnhancer />{children}</body></html>;
+  return <html lang="en"><body><MotionEnhancer />{children}</body></html>;
 }
