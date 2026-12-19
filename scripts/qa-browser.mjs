@@ -99,8 +99,24 @@ if (dialogExists) {
   await page.keyboard.press("Escape");
 }
 const focusReturned = await page.locator(".command-palette-trigger").evaluate(el => document.activeElement === el);
-console.log(JSON.stringify({ results, keyboard: { dialogExists, ariaModal, focusInside, focusReturned } }, null, 2));
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await mobile.goto(base, { waitUntil: "networkidle" });
+const toggle = mobile.locator(".site-nav-toggle");
+await toggle.click();
+const hamburgerOpened = await toggle.getAttribute("aria-expanded") === "true";
+await mobile.keyboard.press("Escape");
+const hamburgerEscapeClosed = await toggle.getAttribute("aria-expanded") === "false";
+const hamburgerFocusReturned = await toggle.evaluate(el => document.activeElement === el);
+await mobile.close();
+const skipLink = page.locator(".skip-link");
+await skipLink.focus();
+const skipLinkVisible = await skipLink.evaluate(el => el.getBoundingClientRect().top >= 0);
+const inspect = page.locator(".inspect-panel-trigger").first();
+const inspectCollapsedByDefault = await inspect.getAttribute("aria-expanded") === "false";
+await inspect.click();
+const inspectOpens = await inspect.getAttribute("aria-expanded") === "true";
+console.log(JSON.stringify({ results, keyboard: { dialogExists, ariaModal, focusInside, focusReturned, hamburgerOpened, hamburgerEscapeClosed, hamburgerFocusReturned, skipLinkVisible, inspectCollapsedByDefault, inspectOpens } }, null, 2));
 const failed = results.some(r => r.status !== 200 || r.horizontalOverflow || r.smallText.length || r.solidBackgroundContrastFailures.length || r.axeViolations.length || r.pageErrors.length) ||
-  !dialogExists || ariaModal !== "true" || !focusInside || !focusReturned;
+  !dialogExists || ariaModal !== "true" || !focusInside || !focusReturned || !hamburgerOpened || !hamburgerEscapeClosed || !hamburgerFocusReturned || !skipLinkVisible || !inspectCollapsedByDefault || !inspectOpens;
 if (failed) process.exitCode = 1;
 await browser.close();
