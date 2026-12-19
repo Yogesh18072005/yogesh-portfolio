@@ -78,7 +78,7 @@ export default function Home() {
         </div>
         <div className="home-project-grid">
           {projects.map((project, index) => (
-            <Link href={project.href} className={"home-project " + project.tone} key={project.name}>
+            <Link href={project.href} className={"home-project " + project.tone} key={project.name} data-scroll-reveal>
               <div className="home-project-top"><span>0{index + 1} / SELECTED BUILD</span><ArrowUpRight size={18} /></div>
               <div className="home-project-logo"><Image src={project.logo} alt={project.name + " logo"} width={74} height={74} /></div>
               <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p></div>
@@ -99,7 +99,7 @@ export default function Home() {
         <div className="approach-content">
           <div className="approach-grid">
             {principles.map((item) => (
-              <article className="approach-card" key={item.number}>
+              <article className="approach-card" key={item.number} data-scroll-reveal>
                 <span className="approach-number">{item.number}<i /></span>
                 <span className="approach-kicker">PRINCIPLE</span>
                 <h3>{item.title}</h3>
