@@ -2099,8 +2099,9 @@ button,input,textarea,select{font:inherit}
 .site-footer{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- [data-motion-state="hidden"],[data-motion-state="visible"],.motion-reveal{opacity:1!important;transform:none!important}
+ *,*::before,*::after{transition:none;scroll-behavior:auto}
+ :root .motion-reveal[data-motion-state="hidden"],
+ :root .motion-reveal[data-motion-state="visible"]{opacity:1;transform:none}
 }
 html,body{background:var(--bg);color:var(--text-primary)}
 :where(p,li,.page-lede,.hero-summary,.approach-intro,.lab-intro p){color:var(--text-secondary)}
