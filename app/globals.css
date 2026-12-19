@@ -2656,3 +2656,5 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 .page-build .build-section .section-kicker{color:var(--text-primary);opacity:1}
 
 .page-wrap .section-kicker{color:var(--text-primary);opacity:1;font-size:13px}
+
+.page-wrap .architecture-detail-top span:last-child{color:var(--text-primary)}
