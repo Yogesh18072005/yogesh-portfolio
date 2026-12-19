@@ -39,3 +39,18 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Production route smoke test
+        run: |
+          npm run start -- --hostname 127.0.0.1 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 2
+          done
+          for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
+            echo "$route -> $status"
+            test "$status" = "200"
+          done
