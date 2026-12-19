@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import MotionEnhancer from "@/components/MotionEnhancer";
+import ImmersiveCanvas from "@/components/ImmersiveCanvas";
 
 export const metadata: Metadata = {
   title: "Yogesh Chhikara — Full-Stack Developer & AI/ML Enthusiast",
@@ -18,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><MotionEnhancer />{children}</body></html>;
+  return <html lang="en"><body><ImmersiveCanvas /><MotionEnhancer />{children}</body></html>;
 }
