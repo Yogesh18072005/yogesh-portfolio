@@ -2623,11 +2623,12 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
   opacity:0;transform:translateY(12px);
 }
 .immersive-home .hero-copy h1 .hero-word{
+  --hero-word-duration:180ms;
   display:inline-block;opacity:1;transform:none;
 }
 .immersive-home .hero-copy h1:not([data-hero-revealed="true"]) .hero-word{
   opacity:0;transform:translateY(10px);
-  animation:home-hero-word-in 180ms cubic-bezier(.2,.75,.25,1) both;
+  animation:home-hero-word-in var(--hero-word-duration) cubic-bezier(.2,.75,.25,1) both;
 }
 @keyframes home-hero-word-in{
   from{opacity:0;transform:translateY(10px)}
