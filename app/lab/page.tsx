@@ -2,6 +2,12 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import LabExperiments from "@/components/LabExperiments";
 import InspectPanel from "@/components/inspect/InspectPanel";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Tech Lab — Yogesh Chhikara",
+  description: "Interactive, educational experiments exploring system architecture, retrieval and model evaluation concepts.",
+};
 
 export default function Lab() {
   return (
