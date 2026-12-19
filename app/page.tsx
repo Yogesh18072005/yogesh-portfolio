@@ -40,7 +40,7 @@ const principles = [
 
 export default function Home() {
   return (
-    <main className="site-shell home-page portfolio-world immersive-home">
+    <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
       <SiteNav />
 
       <section className="home-hero">
