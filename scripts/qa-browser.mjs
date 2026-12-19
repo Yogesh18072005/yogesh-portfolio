@@ -40,22 +40,26 @@ for (const size of sizes) {
         const fg = getComputedStyle(element).color.match(/rgba?\(([^)]+)\)/);
         if (!fg) return null;
         const f = fg[1].split(",").map(Number);
-        let node = element, bg = [247, 248, 252], gradient = false;
-        while (node && node !== document.documentElement) {
+        let bg = [247, 248, 252], gradient = false;
+        const ancestors = [];
+        for (let node = element; node && node !== document.documentElement; node = node.parentElement) ancestors.push(node);
+        for (const node of ancestors.reverse()) {
           const style = getComputedStyle(node);
           if (style.backgroundImage !== "none") gradient = true;
           const match = style.backgroundColor.match(/rgba?\(([^)]+)\)/);
           if (match) {
             const p = match[1].split(",").map(Number);
-            if (p.length < 4 || p[3] >= 0.99) { bg = p.slice(0, 3); break; }
+            const alpha = p.length > 3 ? p[3] : 1;
+            bg = bg.map((channel, index) => p[index] * alpha + channel * (1 - alpha));
           }
-          node = node.parentElement;
         }
+        const foregroundAlpha = f.length > 3 ? f[3] : 1;
+        const blendedForeground = f.slice(0, 3).map((channel, index) => channel * foregroundAlpha + bg[index] * (1 - foregroundAlpha));
         const lum = rgb => {
           const c = rgb.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
           return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
         };
-        const a = lum(f.slice(0, 3)), b = lum(bg);
+        const a = lum(blendedForeground), b = lum(bg);
         const large = parseFloat(getComputedStyle(element).fontSize) >= 24 ||
           (parseFloat(getComputedStyle(element).fontSize) >= 18.66 && Number(getComputedStyle(element).fontWeight) >= 700);
         const value = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
