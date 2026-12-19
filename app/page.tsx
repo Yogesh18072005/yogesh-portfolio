@@ -1,7 +1,13 @@
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+
+const ExperienceCanvas = dynamic(() => import("@/components/experience/ExperienceCanvas"), {
+  ssr: false,
+  loading: () => <div className="canvas-fallback" aria-hidden="true" />,
+});
 
 const projects = [
   {
@@ -38,7 +44,10 @@ const principles = [
 
 export default function Home() {
   return (
-    <main className="site-shell home-page">
+    <main className="site-shell home-page portfolio-world immersive-home">
+      <ExperienceCanvas />
+      <div className="scene-atmosphere" aria-hidden="true" />
+      <div className="world-vignette" aria-hidden="true" />
       <SiteNav />
 
       <section className="home-hero">
