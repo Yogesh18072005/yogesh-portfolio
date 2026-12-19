@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* Local system font stacks avoid a blocking third-party font request. */
 
 :root{--bg:#08090d;--ink:#f4f2f8;--muted:#a09dab;--line:rgba(222,216,255,.15);--violet:#b5a2ff;--lime:#dcff9b;--blue:#8cbcff}
 *{box-sizing:border-box}
@@ -1035,3 +1035,30 @@ body{background:linear-gradient(135deg,#fbfbff 0%,#f2f1f8 52%,#fff8f3 100%)!impo
 @keyframes floatOrb{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-12deg) translateY(-13px)}}
 @keyframes satelliteOrbit{from{transform:rotate(0deg) translateX(125px) rotate(0deg)}to{transform:rotate(360deg) translateX(125px) rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.art-orb,.art-ring,.art-satellite,.page-hero .page-title,.page-lede,.content-panel,.project-row{animation:none!important}}
+
+
+/* Lightweight, non-blocking engineering atmosphere shared by every route. */
+.page-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,rgba(250,249,255,.88),rgba(255,255,255,.72) 48%,rgba(255,248,244,.72))}
+.atmosphere-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(105,82,164,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(105,82,164,.055) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(180deg,#000 0%,transparent 90%)}
+.atmosphere-orb{position:absolute;width:min(42vw,560px);aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.22;will-change:transform}
+.atmosphere-orb-one{right:-12%;top:4%;background:radial-gradient(circle,#a99aff,transparent 68%);animation:ambientDrift 24s ease-in-out infinite}
+.atmosphere-orb-two{left:-16%;top:42%;background:radial-gradient(circle,#ffc6a9,transparent 68%);animation:ambientDrift 29s ease-in-out infinite reverse}
+.atmosphere-scanline{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(112,91,171,.035) 50%,transparent 100%);background-size:100% 8px;opacity:.3}
+.site-nav{position:relative;z-index:30}
+.site-brand{gap:10px;white-space:nowrap}
+.site-brand>span:last-child{font-size:12px;letter-spacing:1.05px;font-weight:800}
+.brand-glyph{flex:none}
+.home-page .hero-copy{animation:heroCopyAssemble .85s cubic-bezier(.2,.75,.25,1) both}
+.home-page .hero-art{animation:heroStructureAssemble 1.35s cubic-bezier(.16,.8,.2,1) both}
+.home-page .hero-grid-glow{animation:gridResolve 1.8s ease-out both}
+.home-page .hero-art .art-ring{transform-origin:center;will-change:transform}
+.home-page .hero-art .art-orb{box-shadow:0 25px 90px rgba(97,75,153,.2),inset 0 0 40px rgba(255,255,255,.75)}
+.page-wrap .page-hero{animation:pageSectionResolve .55s ease-out both}
+.page-wrap .page-body>*{animation:pageSectionResolve .65s .06s both}
+@keyframes ambientDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5vw,3vh,0) scale(1.12)}}
+@keyframes heroCopyAssemble{from{opacity:0;transform:translate3d(-18px,14px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes heroStructureAssemble{0%{opacity:0;transform:translate3d(0,28px,0) scale(.78) rotate(-7deg);filter:blur(8px)}65%{opacity:1;filter:blur(0)}100%{transform:translate3d(0,0,0) scale(1) rotate(0)}}
+@keyframes gridResolve{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes pageSectionResolve{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.atmosphere-orb,.home-page .hero-copy,.home-page .hero-art,.home-page .hero-grid-glow,.page-wrap .page-hero,.page-wrap .page-body>*{animation:none!important}}
+@media(max-width:650px){.site-brand>span:last-child{font-size:10px;letter-spacing:.55px}}
