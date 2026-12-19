@@ -65,9 +65,11 @@ jobs:
           browser_status=$?
           npm run qa:perf
           perf_status=$?
+          npm run qa:home-scroll
+          home_scroll_status=$?
           npm run qa:lighthouse
           lighthouse_status=$?
-          if [ "$smoke_status" -ne 0 ] || [ "$static_status" -ne 0 ] || [ "$browser_status" -ne 0 ] || [ "$perf_status" -ne 0 ] || [ "$lighthouse_status" -ne 0 ]; then exit 1; fi
+          if [ "$smoke_status" -ne 0 ] || [ "$static_status" -ne 0 ] || [ "$browser_status" -ne 0 ] || [ "$perf_status" -ne 0 ] || [ "$home_scroll_status" -ne 0 ] || [ "$lighthouse_status" -ne 0 ]; then exit 1; fi
 
       - name: Upload browser QA reports
         if: always()
