@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const stages = [
   { id: "understand", label: "Understand" },
@@ -11,7 +11,7 @@ const stages = [
 
 export default function HomeScrollEffects() {
   const atmosphereRef = useRef<HTMLDivElement>(null);
-  const [activeStage, setActiveStage] = useState("understand");
+  const indicatorRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,7 +25,12 @@ export default function HomeScrollEffects() {
         element.dataset.revealed = "true";
       });
       if (atmosphereRef.current) atmosphereRef.current.style.transform = "none";
-      setActiveStage("understand");
+      indicatorRef.current?.querySelectorAll<HTMLButtonElement>("button[data-stage-indicator]").forEach((button) => {
+        const active = button.dataset.stageIndicator === "understand";
+        button.classList.toggle("is-active", active);
+        if (active) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
     };
 
     const startEffects = () => {
@@ -71,7 +76,12 @@ export default function HomeScrollEffects() {
         if (!activeElement) return;
 
         const id = stageByElement.get(activeElement) ?? "understand";
-        setActiveStage((current) => current === id ? current : id);
+        indicatorRef.current?.querySelectorAll<HTMLButtonElement>("button[data-stage-indicator]").forEach((button) => {
+          const active = button.dataset.stageIndicator === id;
+          button.classList.toggle("is-active", active);
+          if (active) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
         const index = stages.findIndex((stage) => stage.id === id);
         if (atmosphereRef.current) {
           atmosphereRef.current.style.transform = `translate3d(0, ${Math.max(0, index) * 2}px, 0)`;
@@ -117,14 +127,15 @@ export default function HomeScrollEffects() {
   return (
     <>
       <div ref={atmosphereRef} className="home-scroll-atmosphere" aria-hidden="true" />
-      <nav className="home-stage-indicator" aria-label="Home page stages">
+      <nav ref={indicatorRef} className="home-stage-indicator" aria-label="Home page stages">
         <ol>
           {stages.map((stage) => (
             <li key={stage.id}>
               <button
                 type="button"
-                className={activeStage === stage.id ? "is-active" : ""}
-                aria-current={activeStage === stage.id ? "step" : undefined}
+                className={stage.id === "understand" ? "is-active" : ""}
+                data-stage-indicator={stage.id}
+                aria-current={stage.id === "understand" ? "step" : undefined}
                 aria-label={`Go to ${stage.label} stage`}
                 onClick={() => goToStage(stage.id)}
               >
