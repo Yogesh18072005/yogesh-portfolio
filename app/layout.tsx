@@ -9,11 +9,13 @@ export const metadata: Metadata = {
     title: "Yogesh Chhikara — Developer & Creative Technologist",
     description: "An interactive digital space for engineering, AI and ideas in motion.",
     type: "website",
+    images: [{ url: "/opengraph-image" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Yogesh Chhikara — Developer & Creative Technologist",
     description: "Full-stack engineering, AI/ML and interactive digital experiences.",
+    images: ["/opengraph-image"],
   },
 };
 
