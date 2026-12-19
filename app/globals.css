@@ -2587,3 +2587,5 @@ html,body{background:var(--bg);color:var(--text-primary)}
   *,*::before,*::after{animation:none;transition:none;scroll-behavior:auto}
   .motion-reveal,.motion-reveal[data-motion-state="hidden"],.motion-reveal[data-motion-state="visible"]{opacity:1;transform:none;filter:none}
 }
+
+.immersive-home .hero-proof-line{margin:18px 0 0;color:var(--text-muted);font-size:12px;font-weight:700;letter-spacing:.07em;line-height:1.6}
