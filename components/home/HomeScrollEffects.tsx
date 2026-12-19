@@ -108,7 +108,7 @@ export default function HomeScrollEffects() {
         }
       }, {
         root: null,
-        rootMargin: "-35% 0px -60% 0px",
+        rootMargin: "-28% 0px -52% 0px",
         threshold: 0,
       });
 
