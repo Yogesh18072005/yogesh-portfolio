@@ -111,6 +111,7 @@ await mobile.close();
 const skipLink = page.locator(".skip-link");
 await skipLink.focus();
 const skipLinkVisible = await skipLink.evaluate(el => el.getBoundingClientRect().top >= 0);
+await page.goto(base + "/about", { waitUntil: "networkidle" });
 const inspect = page.locator(".inspect-panel-trigger").first();
 const inspectCollapsedByDefault = await inspect.getAttribute("aria-expanded") === "false";
 await inspect.click();
