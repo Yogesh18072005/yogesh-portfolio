@@ -22,7 +22,7 @@ for (const id of ["understand", "connect", "build", "evaluate"]) {
     const target = document.querySelector(`[data-scroll-stage="${stageId}"]`);
     const button = document.querySelector(`.home-stage-indicator button[aria-label="Go to ${stageId[0].toUpperCase() + stageId.slice(1)} stage"]`);
     if (!target || !button) return null;
-    const top = target.getBoundingClientRect().top + scrollY + Math.min(target.offsetHeight * 0.35, 240);
+    const top = target.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
     const started = performance.now();
     window.scrollTo({ top, behavior: "instant" });
     const active = await new Promise((resolve) => {
