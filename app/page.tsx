@@ -48,10 +48,10 @@ export default function Home() {
 
       <section className="home-hero identity-hero" data-scroll-stage="understand">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> COMPUTER SCIENCE STUDENT · SRM UNIVERSITY</div>
+          <div className="eyebrow"><i /> B.TECH COMPUTER SCIENCE · SRM UNIVERSITY SONIPAT</div>
           <p className="hero-index">FULL-STACK DEVELOPMENT / PRACTICAL AI &amp; ML / PRODUCT ENGINEERING</p>
           <HeroWordReveal><span className="hero-word">YOGESH</span><br /><em><span className="hero-word">CHHIKARA.</span></em></HeroWordReveal>
-          <p className="hero-summary">I’m a computer science student who enjoys exploring how technology works and turning ideas into useful software. I build across web development, AI and complete product workflows.</p>
+          <p className="hero-summary">I’m a B.Tech Computer Science student at SRM University Sonipat. I enjoy understanding how technology works, experimenting with AI/ML, and building full-stack products that turn ideas into useful tools.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore my projects <ArrowUpRight size={17} /></Link>
             <Link className="text-link" href="/contact">Get in touch <ArrowRight size={16} /></Link>
