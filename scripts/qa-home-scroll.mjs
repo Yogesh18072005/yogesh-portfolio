@@ -98,8 +98,8 @@ const revealStates = await page.evaluate(() => ({
   })),
   heroWordMaxEndMs: Math.max(...[...document.querySelectorAll(".hero-word")].map((word) => {
     const style = getComputedStyle(word);
-    const toMs = (value) => value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
-    return toMs(style.animationDelay) + toMs(style.animationDuration);
+    const toMs = (value) => value.trim().endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
+    return toMs(word.style.animationDelay || "0ms") + toMs(style.getPropertyValue("--hero-word-duration") || "0ms");
   })),
 }));
 
