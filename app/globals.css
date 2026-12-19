@@ -2090,7 +2090,7 @@ button,input,textarea,select{font:inherit}
 .site-nav-toggle{display:none;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:9px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text-primary);cursor:pointer}
 .site-nav-toggle span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
 .site-nav-toggle:focus-visible,.site-nav a:focus-visible{outline:3px solid #8b78c8;outline-offset:3px}
-@media(max-width:760px){.site-nav{position:relative;flex-wrap:wrap;min-height:68px;padding:10px 18px}.site-brand{font-size:14px;min-width:0}.site-nav-toggle{display:inline-flex;flex-direction:column;margin-left:auto}.site-nav .site-nav-menu{display:none;order:4;flex:0 0 100%;width:100%;margin:0;padding:12px 0 4px;border-top:1px solid var(--border);align-items:stretch;flex-direction:column;gap:2px}.site-nav-menu.is-open{display:flex}.site-nav-menu .nav-link{display:block;padding:11px 8px;font-size:14px}.nav-availability{order:3;margin-left:0;padding:9px 11px;font-size:12px;white-space:nowrap}}
+@media(max-width:760px){.site-nav{position:relative;flex-wrap:wrap;min-height:68px;padding:10px 18px}.site-brand{font-size:14px;min-width:0}.site-nav-toggle{display:inline-flex;flex-direction:column;margin-left:auto}.site-nav .site-nav-menu{display:none;order:4;flex:0 0 100%;width:100%;margin:0;padding:12px 0 4px;border-top:1px solid var(--border);align-items:stretch;flex-direction:column;gap:2px}.site-nav .site-nav-menu.is-open{display:flex}.site-nav-menu .nav-link{display:block;padding:11px 8px;font-size:14px}.nav-availability{order:3;margin-left:0;padding:9px 11px;font-size:12px;white-space:nowrap}}
 @media(max-width:390px){.site-nav{padding-inline:12px;gap:8px}.site-brand{font-size:12px;letter-spacing:.01em}.nav-availability{font-size:12px;padding:8px 9px}.site-nav-toggle{width:42px;height:42px}}
 .immersive-home .hero-art{display:grid}
 .immersive-home .home-hero{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);background:linear-gradient(180deg,#f7f8fc 0%,#f2f1f9 78%,#f7f8fc 100%)}
@@ -2134,6 +2134,7 @@ html,body{background:var(--bg);color:var(--text-primary)}
 .page-wrap .lab-main h2,.page-wrap .lab-main h3,.page-wrap .lab-explanation h3{color:var(--text-primary)}
 
 
+/* HOME SECTIONS / ABOUT / PROJECT INDEX / CASE STUDIES / CONTACT */
 /* TECH LAB — light surfaces and readable visualization labels */
 .page-wrap .capability-scene,.page-wrap .engineering-lab{background:transparent;color:var(--text-primary)}
 .page-wrap .capability-heading>p,.page-wrap .lab-heading>p{color:var(--text-secondary)}
