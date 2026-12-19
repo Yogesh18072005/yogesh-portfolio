@@ -2246,8 +2246,8 @@ html,body{background:var(--bg);color:var(--text-primary)}
 
 
 /* COMMAND PALETTE — keyboard-first navigation */
-.command-palette-trigger{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:6px 9px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text-secondary);font:600 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
-.command-palette-trigger kbd,.command-palette-footer kbd,.command-palette-close{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:21px;padding:0 5px;border:1px solid var(--border);border-radius:5px;background:#f7f8fc;color:var(--text-muted);font:600 12px/1 inherit}
+.command-palette-trigger{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:6px 9px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text-secondary);font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
+.command-palette-trigger kbd,.command-palette-footer kbd,.command-palette-close{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:21px;padding:0 5px;border:1px solid var(--border);border-radius:5px;background:#f7f8fc;color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:600;line-height:1}
 .command-palette-trigger:focus-visible,.command-palette-close:focus-visible,.command-palette-result:focus-visible{outline:3px solid #806bc4;outline-offset:3px}
 .command-palette-trigger:hover{border-color:#9b8bc9;color:var(--accent-strong)}
 .shortcut-separator{opacity:.5}
