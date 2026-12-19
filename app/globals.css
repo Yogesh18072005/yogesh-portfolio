@@ -649,3 +649,55 @@ body{background:#08090d;color:var(--ink)}
   .experience-canvas{opacity:.45}
   .project-card,.toolkit-card,.button-primary{transition:none}
 }
+
+
+/* Official project marks sourced from each project's own repository. */
+.project-brand-logo{
+  position:absolute;
+  z-index:4;
+  top:24px;
+  left:26px;
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.28));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.project-card:hover .project-brand-logo{transform:translateY(-4px) rotate(-3deg) scale(1.04)}
+.brandpulse-logo{border-radius:19px;box-shadow:0 12px 36px rgba(70,62,218,.22)}
+.viralcut-logo{border-radius:19px;box-shadow:0 12px 36px rgba(236,72,153,.18)}
+.project-wordmark{
+  position:absolute;
+  z-index:4;
+  top:28px;
+  left:27px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.autotube-wordmark>span{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border:1px solid rgba(197,255,72,.6);
+  border-radius:15px;
+  color:#c5ff48;
+  font:700 17px/1 var(--font-mono,monospace);
+  letter-spacing:-2px;
+}
+.autotube-wordmark b{font-size:14px;letter-spacing:1.8px;color:#fff}
+.autotube-wordmark b span{color:#c5ff48;margin-left:3px}
+.autotube-wordmark small{
+  position:absolute;
+  top:59px;
+  left:60px;
+  color:rgba(255,255,255,.48);
+  font-size:7px;
+  letter-spacing:1.2px;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  .project-brand-logo{width:64px;height:64px;top:18px;left:19px}
+  .project-wordmark{top:20px;left:20px}
+}
