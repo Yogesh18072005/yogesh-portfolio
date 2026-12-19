@@ -9,6 +9,7 @@ const destinations = [
   { label: "Projects", detail: "Explore all three engineering builds", href: "/projects", group: "PAGES", keywords: "work portfolio" },
   { label: "Tech Lab", detail: "Interactive technical experiments", href: "/lab", group: "PAGES", keywords: "experiments systems" },
   { label: "Contact", detail: "Start a conversation", href: "/contact", group: "PAGES", keywords: "connect email github" },
+  { label: "Build Notes", detail: "Technology, decisions and quality evidence", href: "/build", group: "PAGES", keywords: "architecture performance accessibility decisions inspect" },
   { label: "AutoTubeAI", detail: "Local-first video production workflow", href: "/projects/autotubeai", group: "PROJECTS", keywords: "automation research scripting rendering" },
   { label: "BrandPulse", detail: "AI visibility and business intelligence", href: "/projects/brandpulse", group: "PROJECTS", keywords: "ai business intelligence visibility" },
   { label: "ViralCut", detail: "Video moment discovery and vertical clips", href: "/projects/viralcut", group: "PROJECTS", keywords: "video clips editing transcription" },
