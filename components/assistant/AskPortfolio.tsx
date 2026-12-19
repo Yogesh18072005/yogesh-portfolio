@@ -32,7 +32,7 @@ export default function AskPortfolio() {
   }
 
   return <section className="ask-portfolio" aria-labelledby="ask-portfolio-title">
-    <div className="ask-portfolio-heading"><span>LOCAL KNOWLEDGE / NO EXTERNAL MODEL CALL</span><h2 id="ask-portfolio-title">Ask about the work.</h2><p>Search the portfolio&apos;s published information. Answers come from a small, local knowledge index—not a live AI model.</p></div>
+    <div className="ask-portfolio-heading"><span>LOCAL KNOWLEDGE / NO EXTERNAL MODEL CALL</span><h2 id="ask-portfolio-title">Ask this portfolio.</h2><p>This is a local keyword matcher. Answers come only from this site&apos;s published content; no AI model is used.</p></div>
     <form onSubmit={submit}><label htmlFor="portfolio-question">YOUR QUESTION</label><div><Search size={17}/><input id="portfolio-question" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “What does AutoTubeAI do?”" required/><button type="submit" aria-label="Search portfolio"><ArrowRight size={17}/></button></div></form>
     {submitted && <div className="ask-portfolio-answer" role="status"><small>{result ? "MATCHED PORTFOLIO NOTE" : "NO GROUNDED MATCH"}</small><h3>{result?.title ?? "I don't have a verified answer for that yet."}</h3><p>{result?.answer ?? "Try asking about the projects, technologies, engineering approach or contact route."}</p></div>}
   </section>;
