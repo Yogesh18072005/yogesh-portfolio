@@ -2606,7 +2606,7 @@ html,body{background:var(--bg);color:var(--text-primary)}
 .home-stage-dot{
   display:block;flex:none;width:12px;height:12px;border:1px solid #9a96a9;
   border-radius:50%;background:#fff;
-  transition:transform 180ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out;
+  transition:transform 180ms ease-out;
 }
 .home-stage-label{opacity:.82;transition:opacity 180ms ease-out}
 .home-stage-indicator button.is-active{color:var(--text-primary)}
