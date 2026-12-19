@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HomeSystemVisual from "@/components/home/HomeSystemVisual";
 import HomeScrollEffects from "@/components/home/HomeScrollEffects";
+import HeroWordReveal from "@/components/home/HeroWordReveal";
 
 
 const projects = [
@@ -50,12 +51,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
           <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
-          <h1 onAnimationEnd={(event) => {
-            const target = event.target as HTMLElement;
-            if (target.classList.contains("hero-word") && target.textContent === "engineering.") {
-              event.currentTarget.dataset.heroRevealed = "true";
-            }
-          }}><span className="hero-word" style={{ animationDelay: "0ms" }}>Ideas</span>{" "}<span className="hero-word" style={{ animationDelay: "55ms" }}>deserve</span><br /><span className="hero-word" style={{ animationDelay: "110ms" }}>more</span>{" "}<span className="hero-word" style={{ animationDelay: "165ms" }}>than</span>{" "}<em><span className="hero-word" style={{ animationDelay: "220ms" }}>ordinary.</span></em><br /><span className="hero-word" style={{ animationDelay: "275ms" }}>They</span>{" "}<span className="hero-word" style={{ animationDelay: "330ms" }}>deserve</span>{" "}<span className="hero-word" style={{ animationDelay: "385ms" }}>engineering.</span></h1>
+          <HeroWordReveal><span className="hero-word" style={{ animationDelay: "0ms" }}>Ideas</span>{" "}<span className="hero-word" style={{ animationDelay: "55ms" }}>deserve</span><br /><span className="hero-word" style={{ animationDelay: "110ms" }}>more</span>{" "}<span className="hero-word" style={{ animationDelay: "165ms" }}>than</span>{" "}<em><span className="hero-word" style={{ animationDelay: "220ms" }}>ordinary.</span></em><br /><span className="hero-word" style={{ animationDelay: "275ms" }}>They</span>{" "}<span className="hero-word" style={{ animationDelay: "330ms" }}>deserve</span>{" "}<span className="hero-word" style={{ animationDelay: "385ms" }}>engineering.</span></HeroWordReveal>
           <p className="hero-summary">I’m Yogesh Chhikara — a computer science student building full-stack software and practical AI/ML workflows.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
