@@ -11,13 +11,13 @@ export default function SiteNav() {
     <>
       <PageAtmosphere />
       <header className="site-nav">
-        <Link href="/" prefetch className="site-brand" aria-label="Yogesh Chhikara home">
+        <Link href="/" className="site-brand" aria-label="Yogesh Chhikara home">
           <span className="brand-glyph">Y</span>
           <span>YOGESH CHHIKARA<span className="brand-dot">.</span></span>
         </Link>
         <nav aria-label="Main navigation">
           {items.map(([href, label]) => (
-            <Link key={href} href={href} prefetch className={(path === href || (href === "/projects" && path.startsWith("/projects/")) ? "active " : "") + "nav-link"}>
+            <Link key={href} href={href} className={(path === href || (href === "/projects" && path.startsWith("/projects/")) ? "active " : "") + "nav-link"}>
               {label}
             </Link>
           ))}
