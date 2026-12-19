@@ -2677,3 +2677,56 @@ main.page-wrap:has(.capability-scene) .page-title em{
   color:var(--accent-strong);
   -webkit-text-fill-color:var(--accent-strong);
 }
+
+
+/* HOME MOTION REFINEMENT — visible, short, and transform/opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-system-visual .system-node { animation: system-node-arrive 420ms cubic-bezier(.2,.75,.25,1) both; }
+  .home-system-visual .system-flow-step:nth-child(1) .system-node { animation-delay: 80ms; }
+  .home-system-visual .system-flow-step:nth-child(2) .system-node { animation-delay: 150ms; }
+  .home-system-visual .system-flow-step:nth-child(3) .system-node { animation-delay: 220ms; }
+  .home-system-visual .system-flow-step:nth-child(4) .system-node { animation-delay: 290ms; }
+  .home-system-visual .system-connector {
+    animation: system-connector-arrive 300ms ease-out both;
+    transform-origin: left center;
+  }
+  .home-system-visual .system-detail { animation: system-detail-arrive 360ms ease-out both; animation-delay: 260ms; }
+  .home-system-visual .system-node:hover {
+    transform: translateY(-3px);
+    transition: transform 180ms ease-out, border-color 180ms ease-out, background-color 180ms ease-out;
+  }
+  .home-page .home-project[data-scroll-reveal],
+  .home-page .approach-card[data-scroll-reveal] { transition-duration: 280ms; }
+  .home-page .home-project[data-scroll-reveal]:not([data-revealed="true"]),
+  .home-page .approach-card[data-scroll-reveal]:not([data-revealed="true"]) {
+    opacity: 0; transform: translateY(18px);
+  }
+  .home-page .home-project[data-revealed="true"],
+  .home-page .approach-card[data-revealed="true"] { opacity: 1; transform: translateY(0); }
+  .home-page .home-project:nth-child(2),
+  .home-page .approach-card:nth-child(2) { transition-delay: 65ms; }
+  .home-page .home-project:nth-child(3),
+  .home-page .approach-card:nth-child(3) { transition-delay: 130ms; }
+}
+@keyframes system-node-arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes system-connector-arrive {
+  from { opacity: 0; transform: translateY(-50%) scale(.65); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+@keyframes system-detail-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-system-visual .system-node,
+  .home-system-visual .system-connector,
+  .home-system-visual .system-detail { animation: none !important; }
+  .home-system-visual .system-node:hover { transform: none; }
+  .home-page .home-project[data-scroll-reveal],
+  .home-page .approach-card[data-scroll-reveal] {
+    opacity: 1; transform: none; transition: none;
+  }
+}
