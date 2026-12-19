@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, GitBranch, Layers3 } from "lucide-react";
+import InspectPanel from "@/components/inspect/InspectPanel";
 
 const projects = {
   autotubeai: {
