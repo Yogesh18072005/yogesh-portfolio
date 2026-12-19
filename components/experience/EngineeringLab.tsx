@@ -65,7 +65,7 @@ export default function EngineeringLab() {
     return { precision, recall, f1, tn: 100 - tp - fp - fn };
   }, [tp, fp, fn]);
 
-  const changeCount = (setter: (value: number) => void, value: string) => setter(Math.max(0, Math.min(100, Number(value) || 0)));
+  const changeCount = (setter: (value: number) => void, value: string, remaining: number) => setter(Math.max(0, Math.min(remaining, Number(value) || 0)));
 
   return <section className="engineering-lab scene-section" id="lab">
     <div className="section-content content-shell">
@@ -115,9 +115,9 @@ export default function EngineeringLab() {
                 <div className="matrix-cell matrix-label">NEGATIVE</div><div className="matrix-cell matrix-value"><small>FALSE POSITIVE</small><strong>{fp}</strong></div><div className="matrix-cell matrix-value"><small>TRUE NEGATIVE</small><strong>{metrics.tn}</strong></div>
               </div>
               <div className="matrix-controls">
-                <label>TRUE POSITIVE<input type="number" min="0" max="100" value={tp} onChange={(event) => changeCount(setTp,event.target.value)}/></label>
-                <label>FALSE POSITIVE<input type="number" min="0" max="100" value={fp} onChange={(event) => changeCount(setFp,event.target.value)}/></label>
-                <label>FALSE NEGATIVE<input type="number" min="0" max="100" value={fn} onChange={(event) => changeCount(setFn,event.target.value)}/></label>
+                <label>TRUE POSITIVE<input type="number" min="0" max="100" value={tp} onChange={(event) => changeCount(setTp,event.target.value,100-fp-fn)}/></label>
+                <label>FALSE POSITIVE<input type="number" min="0" max="100" value={fp} onChange={(event) => changeCount(setFp,event.target.value,100-tp-fn)}/></label>
+                <label>FALSE NEGATIVE<input type="number" min="0" max="100" value={fn} onChange={(event) => changeCount(setFn,event.target.value,100-tp-fp)}/></label>
                 <small>Each count is capped at 100. True negatives are the remainder of a 100-case example.</small>
               </div>
             </div>
