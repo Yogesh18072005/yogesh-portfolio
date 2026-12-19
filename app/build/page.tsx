@@ -24,7 +24,7 @@ const quality = [
 ];
 
 export default function BuildNotes() {
-  return <main className="page-wrap page-build">
+  return <main id="main-content" className="page-wrap page-build">
     <SiteNav />
     <header className="page-hero">
       <div className="page-kicker">05 / THE ENGINEERING RECORD</div>
