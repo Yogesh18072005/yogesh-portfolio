@@ -33,9 +33,9 @@ export default function SiteNav() {
     <>
       <PageAtmosphere />
       <header className="site-nav">
-        <Link href="/" className="site-brand" aria-label="Yogesh Chhikara home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-glyph">Y</span>
-          <span>YOGESH CHHIKARA<span className="brand-dot">.</span></span>
+        <Link href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
+          <span className="brand-glyph" aria-hidden="true">Y</span>
+          <span>YOGESH CHHIKARA<span className="brand-dot" aria-hidden="true">.</span></span>
         </Link>
         <nav id="primary-navigation" className={"site-nav-menu" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
           {items.map(([href, label]) => (
