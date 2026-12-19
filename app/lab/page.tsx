@@ -5,7 +5,7 @@ import InspectPanel from "@/components/inspect/InspectPanel";
 
 export default function Lab() {
   return (
-    <main className="page-wrap page-techlab">
+    <main id="main-content" className="page-wrap page-techlab">
       <SiteNav />
       <header className="page-hero">
         <div className="page-kicker">03 / EXPERIMENTS & SYSTEMS</div>
