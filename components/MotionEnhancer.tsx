@@ -11,7 +11,6 @@ export default function MotionEnhancer() {
     const main = document.querySelector<HTMLElement>("main.site-shell, main.page-wrap:not(.lab-page)");
     if (!main) return;
 
-    const root = document.documentElement;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealSelector = [
       ".hero-copy",
