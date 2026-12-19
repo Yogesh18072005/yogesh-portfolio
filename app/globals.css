@@ -2649,3 +2649,8 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
     opacity:1;transform:none;animation:none
   }
 }
+
+
+/* Contrast adjustments for small mono labels. */
+.page-wrap .lab-main-top{color:var(--text-primary);opacity:1}
+.page-build .build-section .section-kicker{color:var(--text-primary);opacity:1}
