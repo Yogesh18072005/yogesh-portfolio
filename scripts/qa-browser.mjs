@@ -102,7 +102,7 @@ for (const size of sizes) {
         return contrastRatio(blended,bg);
       });
       const minimum=Math.min(...samples);
-      if(minimum<threshold) contrastFailures.push({text:item.text,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
+      if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,opacity:item.opacity,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
     }
     results.push({
       route,viewport:size.name,status:response?.status(),
@@ -127,18 +127,18 @@ const dialog=page.getByRole("dialog");
 const dialogExists=await dialog.count()===1;
 const ariaModal=dialogExists?await dialog.getAttribute("aria-modal"):null;
 const focusInside=dialogExists?await dialog.evaluate(el=>el.contains(document.activeElement)):false;
-let focusTrapHeld=false,enterNavigated=false;
+let focusTrapHeld=false,enterNavigated=false,focusReturned=false;
 if(dialogExists){
   for(let i=0;i<18;i++) await page.keyboard.press("Tab");
   focusTrapHeld=await dialog.evaluate(el=>el.contains(document.activeElement));
+  await page.keyboard.press("Escape");
+  focusReturned=await page.locator(".command-palette-trigger").evaluate(el=>document.activeElement===el);
+  await page.keyboard.press("Control+k");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.waitForURL(url=>url.pathname==="/about");
   enterNavigated=true;
 }
-await page.keyboard.press("Control+k");
-await page.keyboard.press("Escape");
-const focusReturned=await page.locator(".command-palette-trigger").evaluate(el=>document.activeElement===el);
 const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const mobile = await mobileContext.newPage();
 await mobile.goto(base,{waitUntil:"networkidle"});
@@ -150,10 +150,10 @@ await mobile.keyboard.press("Escape");
 const hamburgerEscapeClosed=await toggle.getAttribute("aria-expanded")==="false";
 const hamburgerFocusReturned=await toggle.evaluate(el=>document.activeElement===el);
 await mobileContext.close();
-const skipLink=page.locator(".skip-link");
-await skipLink.focus();
-const skipLinkVisible=await skipLink.evaluate(el=>el.getBoundingClientRect().top>=0);
 await page.goto(base+"/about",{waitUntil:"networkidle"});
+await page.keyboard.press("Tab");
+const skipLink=page.locator(".skip-link");
+const skipLinkVisible=await skipLink.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0);
 const inspect=page.locator(".inspect-panel-trigger").first();
 const inspectCollapsedByDefault=await inspect.getAttribute("aria-expanded")==="false";
 await inspect.click();
