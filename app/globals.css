@@ -706,3 +706,6 @@ body{background:#08090d;color:var(--ink)}
   border-radius:19px;
   box-shadow:0 12px 36px rgba(255,111,61,.24);
 }
+
+/* Multi-page navigation overrides: routed pages own their content and pacing. */
+.capability-scene,.engineering-lab{min-height:unset;padding:65px clamp(22px,10vw,160px);background:transparent}.capability-scene .section-content,.engineering-lab .section-content{width:100%;max-width:none;margin:0}.capability-scene .section-caption,.engineering-lab .scene-caption{display:none}.page-wrap .capability-scene,.page-wrap .engineering-lab{padding-left:clamp(22px,10vw,160px);padding-right:clamp(22px,10vw,160px);padding-top:45px;padding-bottom:65px}.page-wrap .capability-heading h2,.page-wrap .lab-heading h2{font-size:clamp(34px,5vw,58px)}.page-wrap .architecture-layout,.page-wrap .lab-shell{max-width:1280px}
