@@ -2661,3 +2661,6 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 
 /* Dark gradient stops preserve readable contrast on the light theme. */
 .gradient-type{background-image:linear-gradient(105deg,#49338f 0%,#326c8a 100%)}
+
+.home-project.orange{--accent:#a94425}
+.home-project.lime{--accent:#536d1d}
