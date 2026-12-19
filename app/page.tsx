@@ -94,15 +94,22 @@ export default function Home() {
       </section>
 
       <section className="home-invite">
-        <div><span className="eyebrow">THE ENGINEERING APPROACH</span><h2>Think clearly.<br /><em>Build deliberately.</em></h2></div>
-        <div>
-          <p>Good software is more than a working screen. It is a chain of decisions — from understanding a problem to designing a dependable system and making the result feel effortless to use.</p>
-          <div className="about-grid">
+        <div className="approach-heading">
+          <div className="approach-title">
+            <span className="eyebrow">THE ENGINEERING APPROACH</span>
+            <h2>Think clearly.<br /><em>Build deliberately.</em></h2>
+          </div>
+          <p className="approach-intro">Good software is more than a working screen. It is a chain of decisions — from understanding a problem to designing a dependable system and making the result feel effortless to use.</p>
+        </div>
+        <div className="approach-content">
+          <div className="approach-grid">
             {principles.map((item) => (
-              <article className="content-panel" key={item.number}>
-                <span className="page-kicker">{item.number} / PRINCIPLE</span>
+              <article className="approach-card" key={item.number}>
+                <span className="approach-number">{item.number}<i /></span>
+                <span className="approach-kicker">PRINCIPLE</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                <span className="approach-card-index">ENGINEERING / {item.number}</span>
               </article>
             ))}
           </div>
