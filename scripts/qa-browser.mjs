@@ -43,7 +43,8 @@ for (const size of sizes) {
         const style=getComputedStyle(element), rect=element.getBoundingClientRect();
         let opacity=1;
         for(let node=element;node&&node!==document.documentElement;node=node.parentElement) opacity*=Number(getComputedStyle(node).opacity);
-        return style.display!=="none" && style.visibility!=="hidden" && opacity>0 && rect.width>0 && rect.height>0;
+        const insidePage = rect.bottom>0 && rect.top<document.body.scrollHeight && rect.right>0 && rect.left<innerWidth;
+        return style.display!=="none" && style.visibility!=="hidden" && opacity>0 && rect.width>0 && rect.height>0 && insidePage;
       };
       const elements=[...document.querySelectorAll("body *")].filter(element=>
         [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim()) && visible(element)
@@ -52,7 +53,12 @@ for (const size of sizes) {
         const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
         let opacity=1;
         for(let node=element;node&&node!==document.documentElement;node=node.parentElement) opacity*=Number(getComputedStyle(node).opacity);
-        const fill=style.webkitTextFillColor && style.webkitTextFillColor!=="currentcolor" ? style.webkitTextFillColor : style.color;
+        const fill=style.color;
+        let gradientForeground=false;
+        for(let node=element;node&&node!==document.documentElement;node=node.parentElement){
+          const ancestorStyle=getComputedStyle(node);
+          if(ancestorStyle.backgroundImage!=="none"&&(ancestorStyle.backgroundClip==="text"||ancestorStyle.webkitBackgroundClip==="text")) gradientForeground=true;
+        }
         return {
           text:(element.innerText||"").trim().slice(0,90),
           fontSize:parseFloat(style.fontSize),
@@ -60,7 +66,7 @@ for (const size of sizes) {
           color:fill,
           opacity,
           x:rect.left+scrollX,y:rect.top+scrollY,width:rect.width,height:rect.height,
-          gradientForeground:style.backgroundClip==="text"||style.webkitBackgroundClip==="text"
+          gradientForeground
         };
       });
       const smallText=text.filter(item=>item.fontSize<12);
@@ -102,7 +108,7 @@ for (const size of sizes) {
       sub12pxText:audit.smallText,
       pixelSampledContrastFailures:contrastFailures,
       gradientForegroundNeedsSeparateAudit:audit.gradientForegroundCount,
-      axeViolations:axe.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,help:v.help})),
+      axeViolations:axe.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,help:v.help,nodes:v.nodes.map(node=>({target:node.target,html:node.html,summary:node.failureSummary}))})),
       hamburgerVisible:audit.hamburgerVisible,
       pageErrors:errors
     });
