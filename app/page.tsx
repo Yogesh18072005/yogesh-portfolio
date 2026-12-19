@@ -49,7 +49,7 @@ export default function Home() {
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
           <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
           <h1>Ideas deserve<br />more than <em>ordinary.</em><br /><span>They deserve engineering.</span></h1>
-          <p className="hero-summary">I’m Yogesh Chhikara — a computer science student exploring how thoughtful software, intelligent workflows and strong interfaces can turn useful ideas into real products.</p>
+          <p className="hero-summary">I’m Yogesh Chhikara — a computer science student building full-stack software and practical AI/ML workflows.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
             <Link className="text-link" href="/about">How I think and build <ArrowRight size={16} /></Link>
