@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphere from "@/components/PageAtmosphere";
@@ -10,7 +10,7 @@ const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["
 
 export default function SiteNav() {
   const path = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
