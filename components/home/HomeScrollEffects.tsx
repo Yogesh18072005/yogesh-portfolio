@@ -16,6 +16,33 @@ export default function HomeScrollEffects() {
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | null = null;
+    let activeStageId = "understand";
+
+    const buttons = new Map<string, HTMLButtonElement>();
+    indicatorRef.current
+      ?.querySelectorAll<HTMLButtonElement>("button[data-stage-indicator]")
+      .forEach((button) => {
+        const id = button.dataset.stageIndicator;
+        if (id) buttons.set(id, button);
+      });
+
+    const setActiveStage = (id: string) => {
+      if (id === activeStageId) return;
+      const previousButton = buttons.get(activeStageId);
+      const nextButton = buttons.get(id);
+      if (!nextButton) return;
+
+      previousButton?.classList.remove("is-active");
+      previousButton?.removeAttribute("aria-current");
+      nextButton.classList.add("is-active");
+      nextButton.setAttribute("aria-current", "step");
+      activeStageId = id;
+
+      const index = stages.findIndex((stage) => stage.id === id);
+      if (atmosphereRef.current) {
+        atmosphereRef.current.style.transform = `translate3d(0, ${Math.max(0, index) * 2}px, 0)`;
+      }
+    };
 
     const stopEffects = () => {
       observer?.disconnect();
@@ -25,12 +52,13 @@ export default function HomeScrollEffects() {
         element.dataset.revealed = "true";
       });
       if (atmosphereRef.current) atmosphereRef.current.style.transform = "none";
-      indicatorRef.current?.querySelectorAll<HTMLButtonElement>("button[data-stage-indicator]").forEach((button) => {
-        const active = button.dataset.stageIndicator === "understand";
+      buttons.forEach((button, id) => {
+        const active = id === "understand";
         button.classList.toggle("is-active", active);
         if (active) button.setAttribute("aria-current", "step");
         else button.removeAttribute("aria-current");
       });
+      activeStageId = "understand";
     };
 
     const startEffects = () => {
@@ -54,49 +82,30 @@ export default function HomeScrollEffects() {
         stageElements.map((element) => [element, element.dataset.scrollStage ?? "understand"]),
       );
 
-      const updateActiveStage = () => {
-        const readingLine = window.innerHeight * 0.375;
-        let activeElement: HTMLElement | null = null;
-        let nearestElement: HTMLElement | null = null;
-        let nearestDistance = Number.POSITIVE_INFINITY;
-
-        for (const element of stageElements) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= readingLine && rect.bottom >= readingLine) {
-            activeElement = element;
-          }
-          const distance = rect.top > readingLine ? rect.top - readingLine : readingLine - rect.bottom;
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            nearestElement = element;
-          }
-        }
-
-        activeElement ??= nearestElement;
-        if (!activeElement) return;
-
-        const id = stageByElement.get(activeElement) ?? "understand";
-        indicatorRef.current?.querySelectorAll<HTMLButtonElement>("button[data-stage-indicator]").forEach((button) => {
-          const active = button.dataset.stageIndicator === id;
-          button.classList.toggle("is-active", active);
-          if (active) button.setAttribute("aria-current", "step");
-          else button.removeAttribute("aria-current");
-        });
-        const index = stages.findIndex((stage) => stage.id === id);
-        if (atmosphereRef.current) {
-          atmosphereRef.current.style.transform = `translate3d(0, ${Math.max(0, index) * 2}px, 0)`;
-        }
-      };
-
       observer = new IntersectionObserver((entries) => {
+        let nearestStage: IntersectionObserverEntry | null = null;
+        const readingLine = window.innerHeight * 0.375;
+
         for (const entry of entries) {
           const element = entry.target as HTMLElement;
           if (element.hasAttribute("data-scroll-reveal") && entry.isIntersecting) {
             element.dataset.revealed = "true";
             if (!stageByElement.has(element)) observer?.unobserve(element);
           }
+
+          if (stageByElement.has(element) && entry.isIntersecting) {
+            const distance = Math.abs(entry.boundingClientRect.top - readingLine);
+            const nearestDistance = nearestStage
+              ? Math.abs(nearestStage.boundingClientRect.top - readingLine)
+              : Number.POSITIVE_INFINITY;
+            if (distance < nearestDistance) nearestStage = entry;
+          }
         }
-        updateActiveStage();
+
+        if (nearestStage) {
+          const id = stageByElement.get(nearestStage.target as HTMLElement);
+          if (id) setActiveStage(id);
+        }
       }, {
         root: null,
         rootMargin: "-35% 0px -60% 0px",
