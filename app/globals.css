@@ -2803,3 +2803,75 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
  .home-stage-indicator button,.home-stage-label,.home-stage-number{transition:none}
  .home-stage-indicator button:hover{transform:none}
 }
+
+/* SCROLL-REACTIVE TECH BACKGROUND — replaces the fixed side wayfinder. */
+.home-scroll-atmosphere{
+  position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(92,113,255,.13),transparent 48%),
+    radial-gradient(ellipse at 90% 82%,rgba(48,192,219,.08),transparent 42%);
+  opacity:1;transform:none;transition:background 650ms ease;
+  isolation:isolate;
+}
+.home-scroll-atmosphere[data-stage="understand"]{
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(135,105,255,.17),transparent 48%),
+    radial-gradient(ellipse at 90% 82%,rgba(48,192,219,.07),transparent 42%);
+}
+.home-scroll-atmosphere[data-stage="plan"]{
+  background:
+    radial-gradient(ellipse at 82% 38%,rgba(80,154,255,.16),transparent 49%),
+    radial-gradient(ellipse at 92% 82%,rgba(105,125,255,.09),transparent 42%);
+}
+.home-scroll-atmosphere[data-stage="build"]{
+  background:
+    radial-gradient(ellipse at 82% 40%,rgba(39,190,210,.15),transparent 49%),
+    radial-gradient(ellipse at 92% 82%,rgba(128,103,255,.11),transparent 42%);
+}
+.home-scroll-atmosphere[data-stage="improve"]{
+  background:
+    radial-gradient(ellipse at 82% 38%,rgba(147,119,255,.16),transparent 49%),
+    radial-gradient(ellipse at 92% 82%,rgba(173,220,104,.08),transparent 42%);
+}
+.home-tech-glow{position:absolute;width:36vw;max-width:560px;aspect-ratio:1;border-radius:50%;filter:blur(1px);opacity:.5;transition:transform 700ms ease,opacity 700ms ease}
+.home-tech-glow-one{right:8%;top:12%;background:radial-gradient(circle,rgba(110,91,255,.16),transparent 68%)}
+.home-tech-glow-two{right:20%;bottom:0;background:radial-gradient(circle,rgba(48,192,219,.10),transparent 68%)}
+.home-tech-graphic{position:absolute;inset:0;width:100%;height:100%;color:#8b82c5;opacity:.38;transition:opacity 500ms ease}
+.home-tech-graphic .tech-grid{opacity:.11}
+.home-tech-graphic .tech-scene{opacity:0;transform:translateY(16px) scale(.985);transform-origin:center;transition:opacity 560ms ease,transform 700ms cubic-bezier(.2,.75,.25,1)}
+.home-scroll-atmosphere[data-stage="understand"] .tech-scene-understand,
+.home-scroll-atmosphere[data-stage="plan"] .tech-scene-plan,
+.home-scroll-atmosphere[data-stage="build"] .tech-scene-build,
+.home-scroll-atmosphere[data-stage="improve"] .tech-scene-improve{opacity:1;transform:translateY(0) scale(1)}
+.home-scroll-atmosphere[data-stage="understand"] .home-tech-glow-one{transform:translate(-4vw,2vh) scale(1.08)}
+.home-scroll-atmosphere[data-stage="plan"] .home-tech-glow-one{transform:translate(-1vw,0) scale(.96)}
+.home-scroll-atmosphere[data-stage="build"] .home-tech-glow-two{transform:translate(-5vw,-2vh) scale(1.15)}
+.home-scroll-atmosphere[data-stage="improve"] .home-tech-glow-one{transform:translate(-7vw,-3vh) scale(1.12)}
+.home-tech-caption{
+  position:absolute;right:clamp(22px,6vw,90px);bottom:24px;display:flex;align-items:center;gap:13px;
+  color:rgba(214,220,255,.54);font:10px/1.2 'DM Mono',monospace;letter-spacing:.12em;
+  opacity:.75;transition:color 500ms ease;
+}
+.home-tech-caption b{display:flex;align-items:center;gap:8px;font-weight:600}
+.home-tech-caption i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#8b82c5}
+.home-stage-indicator{display:none}
+.home-page .site-nav,.home-page .home-hero,.home-page .home-strip,.home-page .featured-home,
+.home-page .home-invite,.home-page .site-footer{position:relative;z-index:3}
+.home-page .home-tech-caption{z-index:2}
+@media(max-width:900px){
+  .home-tech-graphic{width:125%;left:-5%;opacity:.25}
+  .home-tech-caption{right:20px;bottom:14px;font-size:9px}
+}
+@media(max-width:680px){
+  .home-tech-graphic{width:165%;left:-32%;opacity:.16}
+  .home-tech-glow{width:70vw;opacity:.28}
+  .home-tech-caption{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-scroll-atmosphere,.home-tech-glow,.home-tech-graphic,.home-tech-graphic .tech-scene{transition:none}
+  .home-tech-graphic .tech-scene{transform:none}
+  .home-scroll-atmosphere .tech-scene-understand{opacity:1}
+  .home-scroll-atmosphere .tech-scene-plan,
+  .home-scroll-atmosphere .tech-scene-build,
+  .home-scroll-atmosphere .tech-scene-improve{opacity:0}
+}
