@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphere from "@/components/PageAtmosphere";
@@ -7,22 +8,44 @@ const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["
 
 export default function SiteNav() {
   const path = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [path]);
+
   return (
     <>
       <PageAtmosphere />
       <header className="site-nav">
-        <Link href="/" className="site-brand" aria-label="Yogesh Chhikara home">
+        <Link href="/" className="site-brand" aria-label="Yogesh Chhikara home" onClick={() => setMenuOpen(false)}>
           <span className="brand-glyph">Y</span>
           <span>YOGESH CHHIKARA<span className="brand-dot">.</span></span>
         </Link>
-        <nav aria-label="Main navigation">
+        <nav id="primary-navigation" className={"site-nav-menu" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
           {items.map(([href, label]) => (
-            <Link key={href} href={href} className={(path === href || (href === "/projects" && path.startsWith("/projects/")) ? "active " : "") + "nav-link"}>
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href || (href === "/projects" && path.startsWith("/projects/")) ? "page" : undefined}
+              className={(path === href || (href === "/projects" && path.startsWith("/projects/")) ? "active " : "") + "nav-link"}
+              onClick={() => setMenuOpen(false)}
+            >
               {label}
             </Link>
           ))}
         </nav>
         <a className="nav-availability" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer"><i /> OPEN TO OPPORTUNITIES</a>
+        <button
+          type="button"
+          className="site-nav-toggle"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span /><span /><span />
+        </button>
       </header>
     </>
   );
