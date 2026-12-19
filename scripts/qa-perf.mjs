@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:3000";
-const routes = ["/about", "/projects", "/lab", "/contact", "/build", "/projects/autotubeai", "/projects/brandpulse", "/projects/viralcut"];
+const routes = ["/about", "/projects", "/lab", "/contact", "/build"];
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const client = await page.context().newCDPSession(page);
@@ -10,24 +10,22 @@ const transitions = [];
 await page.goto(base, { waitUntil: "networkidle" });
 
 for (const route of routes) {
-  const label = route === "/about" ? "About" : route === "/projects" ? "Projects" : route === "/lab" ? "Tech Lab" : route === "/contact" ? "Contact" : route === "/build" ? "Build Notes" : "Projects";
+  const label = route === "/about" ? "About" : route === "/projects" ? "Projects" : route === "/lab" ? "Tech Lab" : route === "/contact" ? "Contact" : "Build Notes";
   const link = page.locator(".site-nav-menu a").filter({ hasText: label }).first();
-  if (await link.count()) {
-    const start = await page.evaluate(() => performance.now());
-    await link.click();
-    await page.waitForURL(url => url.pathname === route);
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const end = await page.evaluate(() => performance.now());
-    const fps = await page.evaluate(async () => {
-      let frames = 0, running = true;
-      const tick = () => { frames++; if (running) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      running = false;
-      return frames;
-    });
-    transitions.push({ route, switchMs: Number((end - start).toFixed(1)), fpsApprox: fps });
-  }
+  const start = await page.evaluate(() => performance.now());
+  await link.click();
+  await page.waitForURL(url => url.pathname === route);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const end = await page.evaluate(() => performance.now());
+  const fps = await page.evaluate(async () => {
+    let frames = 0, running = true;
+    const tick = () => { frames++; if (running) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    running = false;
+    return frames;
+  });
+  transitions.push({ route, switchMs: Number((end - start).toFixed(1)), fpsApprox: fps });
 }
 const chunks = await page.evaluate(() => performance.getEntriesByType("resource")
   .filter(entry => entry.name.includes("/_next/static/chunks/") && entry.name.endsWith(".js"))
