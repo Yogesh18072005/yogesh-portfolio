@@ -18,7 +18,7 @@ const focusAreas = ["Frontend engineering & interaction design","Backend APIs an
 
 export default function About() {
   return (
-    <main className="page-wrap page-about">
+    <main id="main-content" className="page-wrap page-about">
       <SiteNav />
       <header className="page-hero">
         <div className="page-kicker">01 / THE PERSON BEHIND THE BUILDS</div>
