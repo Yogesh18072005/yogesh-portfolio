@@ -67,10 +67,15 @@ export default function HomeScrollEffects() {
       revealElements.forEach((element) => observer?.observe(element));
     };
 
+    let progressFrame = 0;
     const updateProgress = () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        progressFrame = 0;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+      });
     };
 
     updateProgress();
@@ -83,6 +88,7 @@ export default function HomeScrollEffects() {
       motionPreference.removeEventListener("change", startEffects);
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
+      if (progressFrame) window.cancelAnimationFrame(progressFrame);
       observer?.disconnect();
       document.documentElement.classList.remove("has-home-scroll-effects");
     };
