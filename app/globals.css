@@ -701,3 +701,8 @@ body{background:#08090d;color:var(--ink)}
   .project-brand-logo{width:64px;height:64px;top:18px;left:19px}
   .project-wordmark{top:20px;left:20px}
 }
+
+.autotube-logo{
+  border-radius:19px;
+  box-shadow:0 12px 36px rgba(255,111,61,.24);
+}
