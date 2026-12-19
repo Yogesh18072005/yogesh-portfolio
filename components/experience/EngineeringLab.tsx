@@ -15,7 +15,7 @@ function NetworkDiagram({ signal }: { signal: number }) {
   return <svg className="lab-network-svg" viewBox="0 0 390 220" role="img" aria-label="Custom animated neural network diagram">
     <defs><linearGradient id="signal-gradient"><stop stopColor="#a99aff"/><stop offset="1" stopColor="#dfff9c"/></linearGradient></defs>
     {points.slice(0, -1).map((layer, x) => layer.flatMap((point, a) => points[x + 1].map((next, b) => <line key={point.key + next.key} x1={point.x} y1={point.y} x2={next.x} y2={next.y} stroke="url(#signal-gradient)" strokeWidth={strength(a,b,x) * 2.2} opacity={strength(a,b,x) * .68}/>)))}
-    {points.flatMap((layer, x) => layer.map((point, y) => <g key={point.key}><circle cx={point.x} cy={point.y} r={x === 3 ? 8 : 6.5} fill="#11131c" stroke={x === 3 ? "#dfff9c" : "#b7a8ff"} strokeWidth="1.5"/><circle cx={point.x} cy={point.y} r={2 + strength(x,y,signal) * 2.5} fill={x === 3 ? "#dfff9c" : "#b7a8ff"} opacity={.35 + strength(x,y,signal) * .65}/></g>)))}
+    {points.flatMap((layer, x) => layer.map((point, y) => <g key={point.key}><circle cx={point.x} cy={point.y} r={x === 3 ? 8 : 6.5} fill="#11131c" stroke={x === 3 ? "#dfff9c" : "#b7a8ff"} strokeWidth="1.5"/><circle cx={point.x} cy={point.y} r={2 + strength(x,y,signal) * 2.5} fill={x === 3 ? "#dfff9c" : "#b7a8ff"} opacity={.35 + strength(x,y,signal) * .65}/></g>))}
     {["INPUT","HIDDEN 01","HIDDEN 02","OUTPUT"].map((label, i) => <text key={label} x={38 + i * 112} y="207" textAnchor="middle" fill="#918ba2" fontSize="8" letterSpacing="1.1">{label}</text>)}
   </svg>;
 }
