@@ -59,7 +59,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .inline-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:11px;font-weight:800;color:var(--lime)}
 .scene-caption{position:absolute;right:max(36px,calc((100% - 1200px)/2));bottom:38px;font-size:8px;color:#716d7d}
 .work-scene{background:linear-gradient(180deg,rgba(8,9,13,.18),rgba(8,9,13,.82) 15%,rgba(8,9,13,.88) 88%,rgba(8,9,13,.25))}
-.work-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:46px}
+.work-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:46px}
 .work-heading>p{max-width:350px;color:#a5a0af;font-size:12px;line-height:1.9;margin:0 0 5px}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .project-card{position:relative;overflow:hidden;min-width:0;border:1px solid rgba(220,214,255,.17);background:linear-gradient(145deg,rgba(28,26,39,.94),rgba(12,13,19,.96));box-shadow:0 25px 80px #0005;transform-style:preserve-3d;transition:border-color .3s,box-shadow .3s}
@@ -133,7 +133,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Interactive capability constellation */
 .capability-scene{background:radial-gradient(ellipse at 70% 48%,rgba(70,63,112,.18),transparent 52%),linear-gradient(180deg,rgba(8,9,13,.28),rgba(10,11,18,.86) 18%,rgba(10,11,18,.82) 86%,rgba(8,9,13,.25))}
-.capability-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:48px}
+.capability-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:48px}
 .capability-heading>p{max-width:350px;color:#a5a0af;font-size:12px;line-height:1.9;margin:0 0 5px}
 .capability-interface{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:52px;align-items:center;min-height:430px}
 .capability-orbit{position:relative;min-height:420px;display:grid;place-items:center;isolation:isolate}
@@ -221,7 +221,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Original engineering visual language: instrument panels, circuit geometry and technical demonstrations */
 :root{--signal:#dfff9c;--trace:#b7a8ff;--panel:rgba(13,15,23,.94)}
 .capability-scene{background:radial-gradient(ellipse at 70% 48%,rgba(70,63,112,.18),transparent 52%),linear-gradient(180deg,rgba(8,9,13,.28),rgba(10,11,18,.86) 18%,rgba(10,11,18,.82) 86%,rgba(8,9,13,.25))}
-.capability-heading,.lab-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:42px}
+.capability-heading,.lab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:42px}
 .capability-heading>p,.lab-heading>p{max-width:360px;color:#a5a0af;font-size:12px;line-height:1.9;margin:0 0 5px}
 .capability-interface{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:45px;align-items:center;min-height:440px}
 .capability-orbit{position:relative;min-height:440px;display:grid;place-items:center;isolation:isolate}
