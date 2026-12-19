@@ -93,10 +93,14 @@ for (const size of sizes) {
       if(!fg) continue;
       const alpha=fg.alpha*item.opacity;
       const threshold=item.fontSize>=24||(item.fontSize>=18.66&&item.weight>=700)?3:4.5;
-      const samples=[.25,.5,.75].map(fraction=>{
-        const x=Math.max(0,Math.min(screenshot.width-1,Math.round((item.x+item.width*fraction))));
-        const y=Math.max(0,Math.min(screenshot.height-1,Math.round(item.y+item.height*.5)));
-        const index=(y*screenshot.width+x)*4;
+      const candidates=[
+        [item.x-2,item.y+item.height*.5],
+        [item.x+item.width+2,item.y+item.height*.5],
+        [item.x+item.width*.5,item.y-2],
+        [item.x+item.width*.5,item.y+item.height+2],
+      ].filter(([x,y])=>x>=0&&x<screenshot.width&&y>=0&&y<screenshot.height);
+      const samples=candidates.map(([x,y])=>{
+        const px=Math.round(x),py=Math.round(y),index=(py*screenshot.width+px)*4;
         const bg=[screenshot.data[index],screenshot.data[index+1],screenshot.data[index+2]];
         const blended=fg.rgb.map((channel,i)=>channel*alpha+bg[i]*(1-alpha));
         return contrastRatio(blended,bg);
@@ -152,6 +156,7 @@ const hamburgerFocusReturned=await toggle.evaluate(el=>document.activeElement===
 await mobileContext.close();
 await page.goto(base+"/about",{waitUntil:"networkidle"});
 await page.keyboard.press("Tab");
+await page.waitForTimeout(160);
 const skipLink=page.locator(".skip-link");
 const skipLinkVisible=await skipLink.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0);
 const inspect=page.locator(".inspect-panel-trigger").first();
