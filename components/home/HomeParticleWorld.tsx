@@ -126,7 +126,7 @@ export default function HomeParticleWorld() {
       const maxScene = shapes.length-1;
       const p = Math.max(0,Math.min(maxScene,progress));
       const a = Math.floor(p), b = Math.min(maxScene,a+1), mix = p-a;
-      const left = width > 760 ? width*0.61 : width*0.5;
+      const left = width > 760 ? width*0.72 : width*0.5;
       const scale = Math.min(width*0.00083, height*0.0009, 0.82);
       const originX = left - 450*scale;
       const originY = height*0.5 - 350*scale;
