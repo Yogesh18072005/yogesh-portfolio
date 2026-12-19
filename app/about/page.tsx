@@ -27,7 +27,7 @@ export default function About() {
         <div className="route-hero-meta"><span>PROFILE / 2026</span><span>ENGINEERING · SYSTEMS · EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
       </header>
       <section className="page-body">
-        <InspectPanel eyebrow="ABOUT / ENGINEERING PHILOSOPHY" title="How I approach a problem" decision="Start with the user, the friction and the intended outcome before selecting a framework or model." tradeoff="Explore broadly, then reduce the solution to the smallest system that meets the need." implementation="Break the work into clear interface, API, data and background-processing responsibilities." evidence="The portfolio links to project repositories and describes known constraints; claims should be checked against each current README and implementation."/>
+        <InspectPanel eyebrow="ABOUT / ENGINEERING PHILOSOPHY" title="How I approach a problem" decision="Start with the user, the friction and the intended outcome before selecting a framework or model." tradeoff="Explore broadly, then reduce the solution to the smallest system that meets the need." implementation="Break the work into clear interface, API, data and background-processing responsibilities." evidence="Project source links are available on the Projects page. Independent browser, usage and performance measurements: not measured yet."/>
         <div className="about-grid about-main-grid">
           <article className="content-panel about-story">
             <div className="page-kicker">THE WAY I APPROACH SOFTWARE</div>
