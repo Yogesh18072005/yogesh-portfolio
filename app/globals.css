@@ -2582,37 +2582,40 @@ html,body{background:var(--bg);color:var(--text-primary)}
   will-change:transform;
 }
 .home-stage-indicator{
-  position:fixed;z-index:80;top:50%;right:18px;
-  transform:translateY(-50%);
-  padding:9px 8px;border:1px solid rgba(217,219,231,.88);
-  border-radius:12px;background:rgba(255,255,255,.94);
-  box-shadow:0 8px 28px rgba(31,35,65,.07);
+  position:fixed;z-index:80;top:50%;right:22px;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:13px 9px;border:1px solid rgba(217,219,231,.9);border-radius:18px;
+  background:rgba(255,255,255,.88);box-shadow:0 12px 34px rgba(31,35,65,.09);
 }
-.home-stage-indicator ol{
-  position:relative;display:grid;gap:7px;margin:0;padding:0;list-style:none;
+.home-stage-rail-caption{
+  writing-mode:vertical-rl;transform:rotate(180deg);margin-bottom:3px;
+  color:var(--text-muted);font:700 9px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em;
 }
+.home-stage-indicator ol{position:relative;display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .home-stage-indicator ol:before{
-  content:"";position:absolute;top:17px;bottom:17px;left:13px;
-  width:1px;background:#d9dbe7;
+  content:"";position:absolute;top:25px;bottom:25px;left:50%;width:1px;
+  background:linear-gradient(to bottom,#d9dbe7 0%,#b9b1d2 50%,#d9dbe7 100%);
 }
 .home-stage-indicator button{
-  position:relative;z-index:1;display:flex;align-items:center;gap:9px;
-  min-height:30px;padding:3px 7px;border:0;border-radius:7px;
-  background:transparent;color:var(--text-muted);cursor:pointer;
-  font:600 12px/1.2 Arial,Helvetica,sans-serif;text-align:left;
+  position:relative;z-index:1;display:grid;place-items:center;width:39px;height:39px;
+  padding:0;border:1px solid transparent;border-radius:12px;background:#fff;
+  color:#777286;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 180ms ease;
 }
-.home-stage-dot{
-  display:block;flex:none;width:12px;height:12px;border:1px solid #9a96a9;
-  border-radius:50%;background:#fff;
-  transition:transform 180ms ease-out;
+.home-stage-icon{display:grid;place-items:center;width:20px;height:20px}
+.home-stage-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.home-stage-label{
+  position:absolute;right:48px;top:50%;transform:translate(5px,-50%);
+  padding:8px 11px;border:1px solid var(--border);border-radius:8px;
+  background:#fff;color:var(--text-primary);font:650 12px/1.2 Arial,Helvetica,sans-serif;
+  white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 5px 18px rgba(31,35,65,.08);
+  transition:opacity 160ms ease,transform 160ms ease;
 }
-.home-stage-label{opacity:1;transition:opacity 180ms ease-out}
-.home-stage-indicator button.is-active{color:var(--text-primary)}
-.home-stage-indicator button.is-active .home-stage-dot{
-  transform:scale(1.16);border-color:var(--accent);background:var(--accent);
-}
-.home-stage-indicator button.is-active .home-stage-label{opacity:1}
-.home-stage-indicator button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home-stage-number{position:absolute;right:-4px;top:-5px;font:700 9px/1 Arial,Helvetica,sans-serif;color:var(--accent-strong);opacity:0;transition:opacity 160ms ease}
+.home-stage-indicator button:hover,.home-stage-indicator button:focus-visible{border-color:#d8d1e9;background:#f6f3fc;color:var(--accent-strong);transform:scale(1.06)}
+.home-stage-indicator button.is-active{border-color:#c9bee5;background:linear-gradient(145deg,#f3effb,#fff);color:var(--accent-strong);box-shadow:0 3px 12px rgba(87,66,165,.12)}
+.home-stage-indicator button.is-active .home-stage-number{opacity:1}
+.home-stage-indicator button:hover .home-stage-label,.home-stage-indicator button:focus-visible .home-stage-label{opacity:1;transform:translate(0,-50%)}
+.home-stage-indicator button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 html.has-home-scroll-effects .home-page [data-scroll-reveal]{
   opacity:1;transform:none;
   transition:opacity 200ms ease-out,transform 200ms ease-out;
@@ -2792,4 +2795,11 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
     opacity:1;transform:none;transition:none;
   }
   .home-stage-indicator button{transition:none}
+}
+
+/* ICON-LED HOME WAYFINDER */
+@media(max-width:767px){.home-stage-indicator{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .home-stage-indicator button,.home-stage-label,.home-stage-number{transition:none}
+ .home-stage-indicator button:hover{transform:none}
 }
