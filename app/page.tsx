@@ -8,6 +8,7 @@ import {
   Code2, Layers3, Sparkles, Boxes, ExternalLink, Cpu, Workflow, Palette
 } from "lucide-react";
 import ExperienceNavigation from "@/components/experience/ExperienceNavigation";
+import CapabilityConstellation from "@/components/experience/CapabilityConstellation";
 
 const ExperienceCanvas = dynamic(
   () => import("@/components/experience/ExperienceCanvas"),
@@ -126,6 +127,8 @@ export default function Home() {
         </div>
         <div className="scene-caption">THE ORBIT BECOMES A FIELD OF IDEAS</div>
       </section>
+
+      <CapabilityConstellation />
 
       <section className="work-scene scene-section" id="work">
         <div className="section-content content-shell">
