@@ -8,7 +8,7 @@ const sizes = [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", 
 const browser = await chromium.launch({ headless: true });
 const results = [];
 const parseColor = value => {
-  const match = value.match(/rgba?\\(([^)]+)\\)/);
+  const match = value.match(/rgba?\(([^)]+)\)/);
   if (!match) return null;
   const values = match[1].split(",").map(Number);
   return { rgb: values.slice(0, 3), alpha: values.length > 3 ? values[3] : 1 };
@@ -61,8 +61,8 @@ for (const size of sizes) {
           const ancestorStyle=getComputedStyle(node);
           if(ancestorStyle.backgroundImage!=="none"&&(ancestorStyle.backgroundClip==="text"||ancestorStyle.webkitBackgroundClip==="text")){
             gradientNodes.push(node);
-            const matches=[...ancestorStyle.backgroundImage.matchAll(/rgba?\\([^)]+\\)/g)];
-            gradientColors=matches.map(match=>match[0].match(/[\\d.]+/g).slice(0,3).map(Number));
+            const matches=[...ancestorStyle.backgroundImage.matchAll(/rgba?\([^)]+\)/g)];
+            gradientColors=matches.map(match=>match[0].match(/[\d.]+/g).slice(0,3).map(Number));
           }
         }
         gradientNodes.forEach(node=>node.style.setProperty("background-image","none","important"));
