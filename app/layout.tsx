@@ -3,8 +3,8 @@ import "./globals.css";
 import MotionEnhancer from "@/components/MotionEnhancer";
 
 export const metadata: Metadata = {
-  title: "Yogesh Chhikara — Full-Stack Developer & AI/ML Enthusiast",
-  description: "Computer science student building full-stack products, AI-powered workflows and interactive digital experiences.",
+  title: { default: "Yogesh Chhikara — Full-Stack Developer & AI/ML", template: "%s | Yogesh Chhikara" },
+  description: "Computer science student exploring full-stack engineering, practical AI/ML, useful workflows and thoughtful product experiences.",\n  applicationName: "Yogesh Chhikara Portfolio",\n  category: "technology",
   openGraph: {
     title: "Yogesh Chhikara — Developer & Creative Technologist",
     description: "An interactive digital space for engineering, AI and ideas in motion.",
