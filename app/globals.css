@@ -1204,7 +1204,7 @@ body{min-width:0}
 @keyframes heroHalo{from{transform:translateY(-8px) rotate(-5deg);opacity:.55}to{transform:translateY(12px) rotate(8deg);opacity:1}}
 
 /* First-visit loader: decorative only; page content is already rendered beneath it. */
-.initial-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 42%,#f1edff 0%,#fbfaff 45%,#fff 100%);animation:loaderFadeOut .45s 0.62s ease forwards}
+.initial-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 42%,#f1edff 0%,#fbfaff 45%,#fff 100%);animation:loaderFadeOut .32s .34s ease forwards}
 .loader-blueprint{position:relative;width:112px;height:112px;display:grid;place-items:center}
 .loader-core{z-index:2;width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#211b36;color:white;font-size:27px;font-weight:800;box-shadow:0 12px 32px rgba(65,47,120,.2);animation:loaderCoreIn .55s var(--motion-ease) both}
 .loader-core span{color:#b7a1ff}
@@ -1215,7 +1215,7 @@ body{min-width:0}
 .loader-wordmark{font-size:11px;font-weight:800;letter-spacing:2px;color:#29233c}
 .loader-caption{font:8px ui-monospace,monospace;letter-spacing:1.8px;color:#82769f}
 .loader-track{width:124px;height:2px;overflow:hidden;background:rgba(121,91,208,.13);border-radius:4px}
-.loader-track span{display:block;width:45%;height:100%;background:linear-gradient(90deg,#8060d8,#e88967);animation:loaderProgress .85s ease-out forwards}
+.loader-track span{display:block;width:45%;height:100%;background:linear-gradient(90deg,#8060d8,#e88967);animation:loaderProgress .62s ease-out forwards}
 @keyframes loaderOrbit{to{transform:rotate(336deg) scaleY(.48)}}
 @keyframes loaderCoreIn{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes loaderProgress{to{width:100%}}
