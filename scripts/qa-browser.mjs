@@ -93,12 +93,10 @@ for (const size of sizes) {
       if(!fg) continue;
       const alpha=fg.alpha*item.opacity;
       const threshold=item.fontSize>=24||(item.fontSize>=18.66&&item.weight>=700)?3:4.5;
-      const candidates=[
-        [item.x-2,item.y+item.height*.5],
-        [item.x+item.width+2,item.y+item.height*.5],
-        [item.x+item.width*.5,item.y-2],
-        [item.x+item.width*.5,item.y+item.height+2],
-      ].filter(([x,y])=>x>=0&&x<screenshot.width&&y>=0&&y<screenshot.height);
+      const candidates=[.2,.5,.8].map(fraction=>[
+        item.x+item.width*fraction,
+        item.y+item.height*.5,
+      ]).filter(([x,y])=>x>=0&&x<screenshot.width&&y>=0&&y<screenshot.height);
       const samples=candidates.map(([x,y])=>{
         const px=Math.round(x),py=Math.round(y),index=(py*screenshot.width+px)*4;
         const bg=[screenshot.data[index],screenshot.data[index+1],screenshot.data[index+2]];
@@ -106,7 +104,7 @@ for (const size of sizes) {
         return contrastRatio(blended,bg);
       });
       const minimum=Math.min(...samples);
-      if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,opacity:item.opacity,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
+      if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,opacity:item.opacity,color:item.color,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
     }
     results.push({
       route,viewport:size.name,status:response?.status(),
