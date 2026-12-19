@@ -107,13 +107,13 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   if (!project) notFound();
 
   return (
-    <main className="page-wrap">
+    <main className="page-wrap page-case-study">
       <SiteNav />
       <header className="page-hero">
         <Link className="back-link" href="/projects"><ArrowLeft size={14} /> ALL PROJECTS</Link>
         <div className="page-kicker">CASE STUDY / {project.tag}</div>
         <h1 className="page-title">{project.name}<em>.</em></h1>
-        <p className="page-lede">{project.description}</p>
+        <p className="page-lede">{project.description}</p><div className="route-hero-meta"><span>CASE STUDY / VERIFIED REPOSITORY</span><span>{project.stack.slice(0, 3).join(" · ")}</span><span>INSPECT THE SYSTEM ↓</span></div>
       </header>
 
       <section className="page-body">
