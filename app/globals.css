@@ -1161,3 +1161,65 @@ body{min-width:0}
  .page-wrap .project-detail{grid-template-columns:minmax(0,1fr)}
  .page-wrap .detail-logo{min-height:120px}
 }
+
+
+/* Intentional micro-interactions: depth, response and clear focus states. */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.site-nav .nav-link{position:relative;transition:color .22s ease,transform .22s ease}
+.site-nav .nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8060d8,#e88967);transition:right .28s var(--motion-ease)}
+.site-nav .nav-link:hover{color:#795bd0;transform:translateY(-2px)}
+.site-nav .nav-link:hover:after,.site-nav .nav-link.active:after{right:0}
+.site-brand{transition:transform .25s var(--motion-ease)}
+.site-brand:hover{transform:translateY(-2px)}
+.site-brand:hover .brand-glyph{transform:rotate(-8deg) scale(1.06)}
+.brand-glyph{transition:transform .3s var(--motion-ease)}
+.button-bright,.detail-links a,.contact-links a{transition:transform .25s var(--motion-ease),box-shadow .25s ease,background .25s ease}
+.button-bright:hover,.detail-links a:hover,.contact-links a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(78,57,139,.2)}
+.text-link,.inline-link,.section-topline a,.site-footer a{transition:color .2s ease,transform .2s ease}
+.text-link:hover,.inline-link:hover,.section-topline a:hover,.site-footer a:hover{color:#e07858;transform:translateX(3px)}
+.home-project{position:relative;isolation:isolate;transition:transform .38s var(--motion-ease),box-shadow .38s ease,border-color .3s ease}
+.home-project:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(circle at 80% 10%,rgba(153,127,229,.2),transparent 45%);transition:opacity .35s ease}
+.home-project:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 28px 70px rgba(62,47,105,.16);border-color:rgba(121,91,208,.48)}
+.home-project:hover:before{opacity:1}
+.home-project-logo img{transition:transform .45s var(--motion-ease),filter .35s ease}
+.home-project:hover .home-project-logo img{transform:scale(1.12) rotate(-5deg);filter:drop-shadow(0 8px 12px rgba(88,65,153,.16))}
+.project-enter{transition:letter-spacing .25s ease,color .25s ease}
+.home-project:hover .project-enter{letter-spacing:1.2px;color:#795bd0}
+.project-row{transition:transform .3s var(--motion-ease),border-color .3s ease,box-shadow .3s ease,background .3s ease}
+.project-row:hover{transform:translateY(-6px);box-shadow:0 24px 58px rgba(51,42,86,.12);background:#fff!important}
+.project-row>img{transition:transform .35s var(--motion-ease),box-shadow .35s ease}
+.project-row:hover>img{transform:scale(1.08) rotate(-4deg);box-shadow:0 9px 22px rgba(75,55,130,.13)}
+.content-panel{transition:transform .32s var(--motion-ease),box-shadow .32s ease,border-color .32s ease}
+.content-panel:hover{transform:translateY(-4px);border-color:rgba(121,91,208,.3);box-shadow:0 25px 65px rgba(51,42,86,.11)}
+.skill-chip{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.skill-chip:hover{transform:translateY(-3px);background:#eee8ff;border-color:rgba(121,91,208,.48)}
+.timeline-item{transition:padding-left .25s ease,border-color .25s ease}
+.timeline-item:hover{padding-left:10px;border-color:rgba(121,91,208,.42)}
+.contact-panel .contact-links a:hover{transform:translateY(-4px) scale(1.02)}
+.art-ring{will-change:transform}
+.art-satellite{box-shadow:0 0 0 5px rgba(125,99,194,.08),0 0 24px rgba(125,99,194,.25)}
+.home-page .hero-art:hover .art-orb{filter:saturate(1.18);transform:scale(1.035)}
+.home-page .hero-art .art-orb{transition:transform .45s var(--motion-ease),filter .45s ease}
+.page-wrap .page-hero:after{animation:heroHalo 8s ease-in-out infinite alternate}
+@keyframes heroHalo{from{transform:translateY(-8px) rotate(-5deg);opacity:.55}to{transform:translateY(12px) rotate(8deg);opacity:1}}
+
+/* First-visit loader: decorative only; page content is already rendered beneath it. */
+.initial-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:radial-gradient(ellipse at 50% 42%,#f1edff 0%,#fbfaff 45%,#fff 100%);animation:loaderFadeOut .45s 0.62s ease forwards}
+.loader-blueprint{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.loader-core{z-index:2;width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#211b36;color:white;font-size:27px;font-weight:800;box-shadow:0 12px 32px rgba(65,47,120,.2);animation:loaderCoreIn .55s var(--motion-ease) both}
+.loader-core span{color:#b7a1ff}
+.loader-orbit{position:absolute;inset:5px;border:1px solid rgba(121,91,208,.3);border-radius:50%;transform:rotate(-24deg) scaleY(.48);animation:loaderOrbit 1.3s linear infinite}
+.loader-orbit-b{inset:17px;border-color:rgba(224,137,103,.45);transform:rotate(58deg) scaleY(.55);animation-duration:1.8s;animation-direction:reverse}
+.loader-node{position:absolute;width:7px;height:7px;border-radius:50%;background:#8b6cda;box-shadow:0 0 0 5px rgba(139,108,218,.1)}
+.loader-node-a{top:10px;left:52px}.loader-node-b{right:9px;bottom:28px;background:#e28c6d}.loader-node-c{left:8px;bottom:25px;background:#76a8c9}
+.loader-wordmark{font-size:11px;font-weight:800;letter-spacing:2px;color:#29233c}
+.loader-caption{font:8px ui-monospace,monospace;letter-spacing:1.8px;color:#82769f}
+.loader-track{width:124px;height:2px;overflow:hidden;background:rgba(121,91,208,.13);border-radius:4px}
+.loader-track span{display:block;width:45%;height:100%;background:linear-gradient(90deg,#8060d8,#e88967);animation:loaderProgress .85s ease-out forwards}
+@keyframes loaderOrbit{to{transform:rotate(336deg) scaleY(.48)}}
+@keyframes loaderCoreIn{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes loaderProgress{to{width:100%}}
+@keyframes loaderFadeOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+:focus-visible{outline:2px solid #8a6bd7!important;outline-offset:4px}
+@media(hover:none){.home-project:hover,.project-row:hover,.content-panel:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.site-nav .nav-link,.site-brand,.button-bright,.detail-links a,.contact-links a,.home-project,.project-row,.content-panel,.skill-chip,.timeline-item{transition:none!important}.page-wrap .page-hero:after{animation:none}.initial-loader{animation:none}.loader-orbit,.loader-core,.loader-track span{animation:none}}
