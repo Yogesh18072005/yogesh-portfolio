@@ -152,7 +152,7 @@ export default function Home() {
                   <div className="project-art-grid" />
                   {project.visual === "brandpulse" && <Image className="project-brand-logo brandpulse-logo" src="/project-logos/brandpulse.svg" alt="BrandPulse official repository logo" width={76} height={76} />}
                   {project.visual === "viralcut" && <Image className="project-brand-logo viralcut-logo" src="/project-logos/viralcut.svg" alt="ViralCut official repository logo" width={76} height={76} />}
-                  {project.visual === "autotube" && <div className="project-wordmark autotube-wordmark"><span>AT</span><b>AUTOTUBE<span>AI</span></b><small>NO LOGO ASSET IN REPOSITORY</small></div>}
+                  {project.visual === "autotube" && <Image className="project-brand-logo autotube-logo" src="/project-logos/autotubeai.svg" alt="AutoTubeAI official project logo" width={76} height={76} />}
                   {project.visual === "autotube" && <><div className="art-core art-core-orbit"><span>A</span></div><div className="art-track track-one" /><div className="art-track track-two" /><div className="art-node node-one" /><div className="art-node node-two" /></>}
                   {project.visual === "brandpulse" && <><div className="pulse-radar"><i /><i /><i /><b /></div><div className="pulse-data"><span>VISIBILITY</span><strong>INSIGHT / 01</strong></div></>}
                   {project.visual === "viralcut" && <><div className="timeline-visual"><i /><i /><i /><i /><i /><span /></div><div className="cut-play">▶</div></>}
