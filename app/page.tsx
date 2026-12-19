@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import HomeSystemVisual from "@/components/home/HomeSystemVisual";
 
 
 const projects = [
@@ -56,18 +57,7 @@ export default function Home() {
           <div className="hero-footnote"><span>01 / 05</span><span>BUILT AROUND REAL PROBLEMS</span></div>
         </div>
 
-        <div className="hero-art" role="img" aria-label="Abstract geometric engineering sculpture">
-          <div className="art-ring ring-a" />
-          <div className="art-ring ring-b" />
-          <div className="art-orb"><div className="orb-core">Y<span>.</span></div></div>
-          <div className="art-cross cross-a" />
-          <div className="art-cross cross-b" />
-          <div className="art-label label-a">SYSTEMS / 001</div>
-          <div className="art-label label-b">IDEAS IN MOTION ↗</div>
-          <div className="art-satellite sat-a" />
-          <div className="art-satellite sat-b" />
-        </div>
-        <div className="hero-vertical">DESIGN × ENGINEERING × CURIOSITY</div>
+        <HomeSystemVisual />
       </section>
 
       <section className="home-strip" aria-label="Areas of interest">
