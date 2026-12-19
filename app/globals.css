@@ -2623,7 +2623,7 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
   opacity:0;transform:translateY(12px);
 }
 .immersive-home .hero-copy h1 .hero-word{
-  --hero-word-duration:180ms;
+  --hero-word-duration:140ms;
   display:inline-block;opacity:1;transform:none;
 }
 .immersive-home .hero-copy h1:not([data-hero-revealed="true"]) .hero-word{
