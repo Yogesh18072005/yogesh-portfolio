@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">AutoTubeAI</title>
+  <desc id="desc">A gradient motion-frame mark with a play symbol and signal trails.</desc>
+  <defs>
+    <linearGradient id="a" x1="28" y1="24" x2="222" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB347"/><stop offset=".48" stop-color="#FF5B3D"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="b" x1="80" y1="62" x2="184" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7ED"/><stop offset="1" stop-color="#FFD5C2"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="66" fill="#101018"/>
+  <path d="M78 48h72c14 0 26 7 34 19l33 49c9 13 9 30 0 43l-33 49c-8 12-20 19-34 19H78c-15 0-28-8-36-21l-22-37c-8-13-8-29 0-42l22-58c7-13 21-21 36-21Z" fill="none" stroke="url(#a)" stroke-width="10" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M105 87c0-9 10-14 18-9l66 42c8 5 8 17 0 22l-66 42c-8 5-18 0-18-9V87Z" fill="url(#b)"/>
+  <path d="M36 91h34M27 128h34M36 165h34" stroke="url(#a)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="208" cy="58" r="7" fill="#FFB347"/>
+  <circle cx="218" cy="198" r="5" fill="#A78BFA"/>
+</svg>
