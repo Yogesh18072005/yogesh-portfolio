@@ -10,7 +10,7 @@ await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 await page.goto(base, { waitUntil: "networkidle" });
-await page.evaluate(() => document.fonts.ready);
+await page.evaluate(() => document.fonts.ready.then(() => true));
 
 const initialLoaderCount = await page.locator(".initial-loader").count();
 const headlineVisible = await page.locator(".home-hero h1").isVisible();
