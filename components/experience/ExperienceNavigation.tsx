@@ -6,9 +6,10 @@ import { ArrowUpRight } from "lucide-react";
 const sections = [
   { id: "top", label: "INTRO", number: "01" },
   { id: "about", label: "ABOUT", number: "02" },
-  { id: "work", label: "WORK", number: "03" },
-  { id: "stack", label: "TOOLKIT", number: "04" },
-  { id: "contact", label: "CONTACT", number: "05" },
+  { id: "capabilities", label: "CAPABILITIES", number: "03" },
+  { id: "work", label: "WORK", number: "04" },
+  { id: "stack", label: "TOOLKIT", number: "05" },
+  { id: "contact", label: "CONTACT", number: "06" },
 ];
 
 export default function ExperienceNavigation() {
