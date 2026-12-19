@@ -26,7 +26,6 @@ export default function MotionEnhancer() {
       ".page-body .content-panel",
       ".project-row",
       ".project-detail > *",
-      ".site-footer",
     ].join(",");
 
     main.classList.remove("route-enter");
