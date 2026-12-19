@@ -3,7 +3,7 @@ import "./globals.css";
 import MotionEnhancer from "@/components/MotionEnhancer";
 
 export const metadata: Metadata = {
-  title: { default: "Yogesh Chhikara — Full-Stack Developer & AI/ML", template: "%s | Yogesh Chhikara" },
+  title: "Yogesh Chhikara — Full-Stack Developer & AI/ML",
   description: "Computer science student exploring full-stack engineering, practical AI/ML, useful workflows and thoughtful product experiences.",
   applicationName: "Yogesh Chhikara Portfolio",
   category: "technology",
