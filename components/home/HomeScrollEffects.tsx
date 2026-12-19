@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 const stages = [
-  { id: "understand", label: "Understand" },
-  { id: "plan", label: "Plan" },
-  { id: "build", label: "Build" },
-  { id: "improve", label: "Test & improve" },
+  { id: "understand", label: "Understand", number: "01" },
+  { id: "plan", label: "Plan", number: "02" },
+  { id: "build", label: "Build", number: "03" },
+  { id: "improve", label: "Test & improve", number: "04" },
 ];
 
 export default function HomeScrollEffects() {
@@ -165,8 +165,14 @@ export default function HomeScrollEffects() {
                 aria-label={`Go to ${stage.label} stage`}
                 onClick={() => goToStage(stage.id)}
               >
-                <span className="home-stage-dot" aria-hidden="true" />
+                <span className="home-stage-icon" aria-hidden="true">
+                  {stage.id === "understand" && <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.2" /><path d="m15.4 15.4 4.2 4.2M8.3 10.8h5M10.8 8.3v5" /></svg>}
+                  {stage.id === "plan" && <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5 12 3l8 2.5v13L12 21l-8-2.5v-13Z" /><path d="M4 5.5 12 8l8-2.5M12 8v13M8 4.25v5.5M16 6.25v5.5" /></svg>}
+                  {stage.id === "build" && <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12.1V21" /></svg>}
+                  {stage.id === "improve" && <svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 5L20 6.5" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></svg>}
+                </span>
                 <span className="home-stage-label">{stage.label}</span>
+                <span className="home-stage-number" aria-hidden="true">{stage.number}</span>
               </button>
             </li>
           ))}
