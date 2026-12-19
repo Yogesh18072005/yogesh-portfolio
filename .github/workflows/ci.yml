@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Chromium for production-browser QA
+        run: npx playwright install --with-deps chromium
+
       - name: Dependency audit
         run: npm audit --audit-level=moderate
 
@@ -49,6 +52,25 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 2
           done
+
+          for route in /robots.txt /sitemap.xml /icon.svg /opengraph-image; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
+            echo "$route -> $status"
+            test "$status" = "200"
+          done
+
+          npm run qa:static
+          npm run qa:browser
+          npm run qa:perf
+          npm run qa:lighthouse
+
+      - name: Upload browser QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-qa
+          path: qa-reports/
+          if-no-files-found: ignore
           for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut; do
             status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
             echo "$route -> $status"
