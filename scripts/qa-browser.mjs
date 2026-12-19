@@ -47,7 +47,7 @@ for (const size of sizes) {
         return style.display!=="none" && style.visibility!=="hidden" && opacity>0 && rect.width>0 && rect.height>0 && insidePage;
       };
       const elements=[...document.querySelectorAll("body *")].filter(element=>
-        [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim()) && visible(element)
+        [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim()) && (element.innerText||"").trim().length>0 && visible(element)
       );
       const text=elements.map(element=>{
         const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
@@ -61,7 +61,10 @@ for (const size of sizes) {
         }
         return {
           text:(element.innerText||"").trim().slice(0,90),
+          tag:element.tagName.toLowerCase(),
+          className:typeof element.className==="string"?element.className:"",
           fontSize:parseFloat(style.fontSize),
+          opacity,
           weight:Number(style.fontWeight)||400,
           color:fill,
           opacity,
