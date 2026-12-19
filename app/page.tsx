@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
-import ImmersiveCanvas from "@/components/ImmersiveCanvas";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 
 
@@ -41,9 +40,6 @@ const principles = [
 export default function Home() {
   return (
     <main className="site-shell home-page portfolio-world immersive-home">
-      <ImmersiveCanvas />
-      <div className="scene-atmosphere" aria-hidden="true" />
-      <div className="world-vignette" aria-hidden="true" />
       <SiteNav />
 
       <section className="home-hero">
