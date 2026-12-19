@@ -10,11 +10,24 @@ const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["
 
 export default function SiteNav() {
   const path = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);\n  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [path]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
     <>
@@ -40,6 +53,7 @@ export default function SiteNav() {
         <CommandPalette />
         <a className="nav-availability" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer"><i /> OPEN TO OPPORTUNITIES</a>
         <button
+          ref={toggleRef}
           type="button"
           className="site-nav-toggle"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
