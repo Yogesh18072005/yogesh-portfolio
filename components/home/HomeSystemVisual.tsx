@@ -1,101 +1,97 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const stages = [
+const steps = [
   {
-    id: "01",
+    number: "01",
     name: "Understand",
-    label: "PROBLEM",
-    title: "Start with the friction.",
-    detail: "Identify who the workflow serves, what slows them down and what a useful outcome should look like.",
-    output: "A clearly framed problem",
+    label: "THE PROBLEM",
+    question: "Who needs this, and what are they struggling to do?",
+    work: "I identify the user, the friction in their current process and what a useful result should look like.",
+    example: "For AutoTubeAI: making video production easier to manage from research through final review.",
+    output: "A clear problem and a defined outcome",
   },
   {
-    id: "02",
-    name: "Connect",
-    label: "SYSTEM",
-    title: "Make the parts work together.",
-    detail: "Shape the data, interfaces, APIs and background work into a flow with clear responsibilities.",
-    output: "A coherent system",
+    number: "02",
+    name: "Plan",
+    label: "THE SYSTEM",
+    question: "What needs to happen, and how do the parts connect?",
+    work: "I map the user journey, data, screens, APIs and background tasks before deciding how to build them.",
+    example: "For AutoTubeAI: connecting research, scripting, narration, visuals, rendering and review into one workflow.",
+    output: "A workflow and technical plan",
   },
   {
-    id: "03",
+    number: "03",
     name: "Build",
-    label: "INTERFACE",
-    title: "Make complexity feel usable.",
-    detail: "Turn system behaviour into clear screens, meaningful feedback and interactions that explain what is happening.",
-    output: "A usable product experience",
+    label: "THE PRODUCT",
+    question: "How does the idea become something people can use?",
+    work: "I build the interface and backend, connect services and data, and make system progress understandable to the user.",
+    example: "Using a web interface, APIs and background processing to coordinate longer-running production steps.",
+    output: "Working features connected end to end",
   },
   {
-    id: "04",
-    name: "Evaluate",
-    label: "EVIDENCE",
-    title: "Check the result, not the promise.",
-    detail: "Use tests, accessibility checks and performance measurements to understand what works and what needs to improve.",
-    output: "Evidence for the next decision",
+    number: "04",
+    name: "Test & improve",
+    label: "THE RESULT",
+    question: "Does it work reliably for the person using it?",
+    work: "I run complete workflows, check edge cases and improve clarity, accessibility and performance.",
+    example: "Checking that each production stage completes and the resulting video can be reviewed.",
+    output: "A tested product and a list of next improvements",
   },
 ];
 
 export default function HomeSystemVisual() {
-  const [active, setActive] = useState(1);
-  const [inspecting, setInspecting] = useState(false);
-  const stage = stages[active];
+  const [active, setActive] = useState(0);
+  const step = steps[active];
 
   return (
-    <section className="home-system-visual" aria-label="Interactive engineering process">
+    <section className="home-system-visual" aria-label="How I turn an idea into a working product">
       <div className="system-visual-top">
-        <span><i /> SYSTEM MAP / 001</span>
-        <span className="system-visual-status"><Check size={12} /> HUMAN-LED · ITERATIVE</span>
+        <span><i /> HOW I WORK</span>
+        <span className="system-visual-status"><CheckCircle2 size={13} /> PROBLEM TO PRODUCT</span>
       </div>
 
-      <div className="system-map">
-        <div className="system-map-axis" aria-hidden="true"><span>INPUT</span><span>OUTPUT</span></div>
-        <div className="system-flow" role="group" aria-label="Select an engineering stage">
-          {stages.map((item, index) => (
-            <div className="system-flow-step" key={item.id}>
-              <button
-                type="button"
-                className={"system-node" + (active === index ? " is-active" : "")}
-                aria-pressed={active === index}
-                onClick={() => setActive(index)}
-              >
-                <span className="system-node-index">{item.id}</span>
-                <span className="system-node-name">{item.name}</span>
-                <span className="system-node-label">{item.label}</span>
-              </button>
-              {index < stages.length - 1 && <span className="system-connector" aria-hidden="true"><ChevronRight size={15} /></span>}
-            </div>
-          ))}
-        </div>
-        <div className="system-map-baseline"><span>DEFINE</span><span>DESIGN</span><span>IMPLEMENT</span><span>VERIFY</span></div>
+      <div className="process-intro">
+        <h2>How an idea becomes a working product</h2>
+        <p>A practical example, using my AutoTubeAI project.</p>
+      </div>
+
+      <div className="system-flow" role="group" aria-label="Choose a step in my development process">
+        {steps.map((item, index) => (
+          <div className="system-flow-step" key={item.number}>
+            <button
+              type="button"
+              className={"system-node" + (active === index ? " is-active" : "")}
+              aria-pressed={active === index}
+              onClick={() => setActive(index)}
+            >
+              <span className="system-node-index">{item.number}</span>
+              <span className="system-node-name">{item.name}</span>
+              <span className="system-node-label">{item.label}</span>
+            </button>
+            {index < steps.length - 1 && <span className="system-connector" aria-hidden="true"><ArrowRight size={14} /></span>}
+          </div>
+        ))}
       </div>
 
       <div className="system-detail" aria-live="polite">
-        <div className="system-detail-index">STAGE {stage.id} <span>/</span> {stage.label}</div>
+        <div className="system-detail-index">STEP {step.number}</div>
         <div className="system-detail-copy">
-          <h2>{stage.title}</h2>
-          <p>{stage.detail}</p>
+          <h3>{step.question}</h3>
+          <p>{step.work}</p>
         </div>
-        <div className="system-detail-output"><span>EXPECTED OUTPUT</span><strong>{stage.output}</strong></div>
-      </div>
-
-      <div className="system-visual-bottom">
-        <span>SELECT A NODE TO TRACE THE THINKING</span>
-        <button type="button" aria-expanded={inspecting} onClick={() => setInspecting((value) => !value)}>
-          {inspecting ? "Close inspection" : "Inspect the method"}
-          {inspecting ? <ArrowUpRight size={15} /> : <ArrowDownRight size={15} />}
-        </button>
-      </div>
-
-      {inspecting && (
-        <div className="system-inspection">
-          <div><span>DECISION</span><strong>Make the problem explicit before choosing the technology.</strong></div>
-          <div><span>TRADE-OFF</span><strong>Prefer a smaller, understandable system over complexity without evidence.</strong></div>
-          <div><span>QUALITY BAR</span><strong>Usability, accessibility and measured performance belong in the build—not after it.</strong></div>
+        <div className="system-example">
+          <span>IN PRACTICE</span>
+          <p>{step.example}</p>
         </div>
-      )}
+        <div className="system-detail-output">
+          <span>WHAT THIS PRODUCES</span>
+          <strong>{step.output}</strong>
+        </div>
+      </div>
+      <p className="system-visual-bottom"><span>SELECT EACH STEP TO SEE WHAT I ACTUALLY DO.</span></p>
     </section>
   );
 }
