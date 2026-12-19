@@ -53,7 +53,7 @@ const scroll = await page.evaluate(async () => {
     for (const entry of list.getEntries()) {
       if (!entry.hadRecentInput) {
         cls += entry.value;
-        shifts.push({ value: entry.value, startTime: entry.startTime });
+        shifts.push({ value: entry.value, startTime: entry.startTime, sources: (entry.sources ?? []).map(source => ({ node: source.node?.outerHTML?.slice(0, 180), previousRect: source.previousRect, currentRect: source.currentRect })) });
       }
     }
   });
