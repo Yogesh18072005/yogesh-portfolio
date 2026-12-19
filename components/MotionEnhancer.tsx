@@ -7,6 +7,7 @@ export default function MotionEnhancer() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname === "/lab") return;
     const main = document.querySelector<HTMLElement>("main.site-shell, main.page-wrap:not(.lab-page)");
     if (!main) return;
 
