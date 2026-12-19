@@ -14,55 +14,86 @@ export default function HomeScrollEffects() {
   const [activeStage, setActiveStage] = useState("understand");
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || !("IntersectionObserver" in window)) {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | null = null;
+
+    const stopEffects = () => {
+      observer?.disconnect();
+      observer = null;
       document.documentElement.classList.remove("has-home-scroll-effects");
-      return;
-    }
+      document.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((element) => {
+        element.dataset.revealed = "true";
+      });
+      if (atmosphereRef.current) atmosphereRef.current.style.transform = "none";
+      setActiveStage("understand");
+    };
 
-    const stageElements = stages
-      .map((stage) => document.querySelector<HTMLElement>(`[data-scroll-stage="${stage.id}"]`))
-      .filter((element): element is HTMLElement => element !== null);
-
-    const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
-    if (!stageElements.length) return;
-
-    document.documentElement.classList.add("has-home-scroll-effects");
-    const stageByElement = new Map(stageElements.map((element) => [element, element.dataset.scrollStage ?? "understand"]));
-    const observer = new IntersectionObserver((entries) => {
-      let mostVisibleStage: { id: string; ratio: number } | null = null;
-
-      for (const entry of entries) {
-        const element = entry.target as HTMLElement;
-        if (element.hasAttribute("data-scroll-reveal") && entry.isIntersecting) {
-          element.dataset.revealed = "true";
-          if (!stageByElement.has(element)) observer.unobserve(element);
-        }
-
-        const stageId = stageByElement.get(element);
-        if (stageId && entry.isIntersecting && (!mostVisibleStage || entry.intersectionRatio >= mostVisibleStage.ratio)) {
-          mostVisibleStage = { id: stageId, ratio: entry.intersectionRatio };
-        }
+    const startEffects = () => {
+      if (motionPreference.matches || !("IntersectionObserver" in window)) {
+        stopEffects();
+        return;
       }
 
-      if (mostVisibleStage) {
-        setActiveStage(mostVisibleStage.id);
-        if (atmosphereRef.current) {
-          const index = stages.findIndex((stage) => stage.id === mostVisibleStage?.id);
-          atmosphereRef.current.style.transform = `translate3d(0, ${index * 3}px, 0)`;
-        }
+      observer?.disconnect();
+      const stageElements = stages
+        .map((stage) => document.querySelector<HTMLElement>(`[data-scroll-stage="${stage.id}"]`))
+        .filter((element): element is HTMLElement => element !== null);
+      const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
+      if (!stageElements.length) {
+        stopEffects();
+        return;
       }
-    }, {
-      root: null,
-      rootMargin: "-20% 0px -55% 0px",
-      threshold: [0, 0.15, 0.35, 0.6],
-    });
 
-    stageElements.forEach((element) => observer.observe(element));
-    revealElements.forEach((element) => observer.observe(element));
+      document.documentElement.classList.add("has-home-scroll-effects");
+      const stageByElement = new Map(
+        stageElements.map((element) => [element, element.dataset.scrollStage ?? "understand"]),
+      );
+      const visibleStages = new Map<HTMLElement, number>();
+
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const element = entry.target as HTMLElement;
+          if (element.hasAttribute("data-scroll-reveal") && entry.isIntersecting) {
+            element.dataset.revealed = "true";
+            if (!stageByElement.has(element)) observer?.unobserve(element);
+          }
+
+          if (stageByElement.has(element)) {
+            if (entry.isIntersecting) visibleStages.set(element, entry.intersectionRatio);
+            else visibleStages.delete(element);
+          }
+        }
+
+        let active: { id: string; ratio: number } | null = null;
+        for (const [element, ratio] of visibleStages) {
+          if (!active || ratio > active.ratio) {
+            active = { id: stageByElement.get(element) ?? "understand", ratio };
+          }
+        }
+
+        if (active) {
+          setActiveStage((current) => current === active?.id ? current : active?.id ?? current);
+          const index = stages.findIndex((stage) => stage.id === active?.id);
+          if (atmosphereRef.current) {
+            atmosphereRef.current.style.transform = `translate3d(0, ${index * 2}px, 0)`;
+          }
+        }
+      }, {
+        root: null,
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0, 0.15, 0.35, 0.6],
+      });
+
+      stageElements.forEach((element) => observer?.observe(element));
+      revealElements.forEach((element) => observer?.observe(element));
+    };
+
+    startEffects();
+    motionPreference.addEventListener("change", startEffects);
 
     return () => {
-      observer.disconnect();
+      motionPreference.removeEventListener("change", startEffects);
+      observer?.disconnect();
       document.documentElement.classList.remove("has-home-scroll-effects");
     };
   }, []);
