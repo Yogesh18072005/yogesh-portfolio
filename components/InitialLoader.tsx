@@ -12,13 +12,17 @@ export default function InitialLoader() {
         return;
       }
       sessionStorage.setItem("portfolio-intro-seen", "1");
-    } catch {}
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setVisible(false), reduced ? 80 : 1050);
+    } catch {
+      // Continue without session storage when browser privacy settings block it.
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setVisible(false), reducedMotion ? 0 : 680);
     return () => window.clearTimeout(timer);
   }, []);
 
   if (!visible) return null;
+
   return (
     <div className="initial-loader" role="status" aria-label="Loading portfolio">
       <div className="loader-blueprint">
