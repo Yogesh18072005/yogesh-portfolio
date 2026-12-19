@@ -2889,3 +2889,43 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 .home-page .home-invite{background:rgba(247,248,252,.91)}
 .home-page .site-footer{background:rgba(255,255,255,.94)}
 .home-tech-glow{filter:none}
+
+
+/* HOMEPAGE READABILITY + SCROLL PERFORMANCE FIX */
+.home-page .home-strip{
+  background:linear-gradient(105deg,#211a35 0%,#30234c 55%,#3a2b4e 100%);
+  color:#fff;
+}
+.home-page .home-strip strong,
+.immersive-home .home-strip strong{
+  color:#fff;-webkit-text-fill-color:#fff;
+}
+.home-page .home-strip small,
+.immersive-home .home-strip small{
+  color:#e1d9f0;-webkit-text-fill-color:#e1d9f0;
+  font-size:12px;font-weight:700;letter-spacing:.09em;
+}
+.home-page .home-strip .strip-number,
+.immersive-home .home-strip .strip-number{
+  color:#d1bdff;-webkit-text-fill-color:#d1bdff;
+  font-weight:700;
+}
+/* Avoid animating large painted gradients or translating a viewport-sized SVG. */
+.home-scroll-atmosphere,
+.home-scroll-atmosphere[data-stage="understand"],
+.home-scroll-atmosphere[data-stage="plan"],
+.home-scroll-atmosphere[data-stage="build"],
+.home-scroll-atmosphere[data-stage="improve"]{transition:none}
+.home-tech-glow{transition:none;filter:none}
+.home-tech-graphic{transition:none;contain:paint}
+.home-tech-graphic .tech-scene{
+  transform:none;
+  transition:opacity 180ms ease-out;
+}
+.home-scroll-atmosphere[data-stage="understand"] .tech-scene-understand,
+.home-scroll-atmosphere[data-stage="plan"] .tech-scene-plan,
+.home-scroll-atmosphere[data-stage="build"] .tech-scene-build,
+.home-scroll-atmosphere[data-stage="improve"] .tech-scene-improve{transform:none}
+@media(prefers-reduced-motion:reduce){
+  .home-tech-graphic .tech-scene{transition:none}
+}
