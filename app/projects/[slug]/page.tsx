@@ -117,7 +117,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <p className="page-lede">{project.description}</p><div className="route-hero-meta"><span>CASE STUDY / VERIFIED REPOSITORY</span><span>{project.stack.slice(0, 3).join(" · ")}</span><span>INSPECT THE SYSTEM ↓</span></div>
       </header>
 
-      <section className="page-body">
+      <section className="page-body">\n        <InspectPanel eyebrow={project.name + " / CASE STUDY NOTES"} title="Inspect the implementation boundary" decision="Describe the problem and workflow before presenting a technology list." tradeoff="Separate documented capabilities from optional integrations, configured services and planned work." implementation={project.engineering} evidence={project.boundaries}/>
         <div className="project-detail">
           <div className="detail-logo"><Image src={project.logo} alt={project.name + " logo"} width={160} height={160} /></div>
           <div className="content-panel">
