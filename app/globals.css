@@ -2570,3 +2570,10 @@ html,body{background:var(--bg);color:var(--text-primary)}
 .ask-portfolio-answer small{color:var(--accent-strong);font-size:12px;font-weight:700;letter-spacing:.08em}
 .ask-portfolio-answer h3{margin:8px 0;color:var(--text-primary);font-size:17px}
 .ask-portfolio-answer p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.75}
+
+@media(min-width:761px) and (max-width:1180px){
+  .site-nav{gap:12px}
+  .site-nav .site-nav-menu{gap:clamp(10px,1.35vw,16px)}
+  .site-nav .nav-availability{display:none}
+  .command-palette-trigger{padding-inline:8px}
+}
