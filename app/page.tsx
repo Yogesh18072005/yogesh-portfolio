@@ -52,8 +52,9 @@ export default function Home() {
           <p className="hero-summary">I’m Yogesh Chhikara — a computer science student building full-stack software and practical AI/ML workflows.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
-            <Link className="text-link" href="/about">How I think and build <ArrowRight size={16} /></Link>
+            <Link className="text-link" href="/contact">Contact me <ArrowRight size={16} /></Link>
           </div>
+          <p className="hero-proof-line">SELECTED BUILDS · AUTOTUBEAI · BRANDPULSE · VIRALCUT</p>
           <div className="hero-footnote"><span>01 / 05</span><span>BUILT AROUND REAL PROBLEMS</span></div>
         </div>
 
