@@ -1,4 +1,21 @@
-/* Local system font stacks avoid a blocking third-party font request. */
+/* DESIGN TOKENS — single light theme */
+:root{
+ color-scheme:light;
+ --bg:#f7f8fc;--surface:#fff;--surface-raised:#fff;
+ --text-primary:#1a1a2e;--text-secondary:#45445a;--text-muted:#59586b;
+ --border:#d9dbe7;--accent:#5742a5;--accent-strong:#49338f;
+ --accent-gradient:linear-gradient(110deg,#6044b5 0%,#326c8a 100%);
+ --accent-soft:#eeebf8;--shadow:0 18px 50px rgba(31,35,65,.08);
+ --radius:18px;--space-section:clamp(64px,8vw,112px);
+ --ink:var(--text-primary);--muted:var(--text-secondary);--line:var(--border);
+ --signal:#557c20;--trace:#5742a5;--panel:#fff;
+ --violet:#5742a5;--lime:#557c20;--blue:#326c8a;
+ --acid-orange:#a94425;--paper:#f7f8fc;
+ --motion-ease:cubic-bezier(.2,.75,.25,1);
+ --accent-violet:#5742a5;--accent-blue:#326c8a;--accent-coral:#a94425;--accent-lime:#557c20;
+ --pointer-x:72%;--pointer-y:38%;
+}
+/* BASE / GLOBAL RESET */\n/* Local system font stacks avoid a blocking third-party font request. */
 
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:90px}
@@ -215,7 +232,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 
 /* Original engineering visual language: instrument panels, circuit geometry and technical demonstrations */
-:root{--signal:#dfff9c;--trace:#b7a8ff;--panel:rgba(13,15,23,.94)}
 .capability-scene{background:radial-gradient(ellipse at 70% 48%,rgba(70,63,112,.18),transparent 52%),linear-gradient(180deg,rgba(8,9,13,.28),rgba(10,11,18,.86) 18%,rgba(10,11,18,.82) 86%,rgba(8,9,13,.25))}
 .capability-heading,.lab-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:42px}
 .capability-heading>p,.lab-heading>p{max-width:360px;color:#a5a0af;font-size:12px;line-height:1.9;margin:0 0 5px}
@@ -367,17 +383,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* --------------------------------------------------------------------------
    CREATIVE TECHNOLOGY ART DIRECTION — editorial, expressive, still performant
    -------------------------------------------------------------------------- */
-:root{
-  --bg:#08090d;
-  --ink:#f7f4ed;
-  --muted:#aaa7b1;
-  --line:rgba(244,239,255,.16);
-  --violet:#b8a3ff;
-  --lime:#dfff83;
-  --blue:#91c5ff;
-  --acid-orange:#ff8657;
-  --paper:#f0eee7;
-}
 body{background:#08090d;color:var(--ink)}
 .portfolio-world{
   background:
@@ -741,11 +746,6 @@ body{background:#08090d;color:var(--ink)}
 
 
 /* LIGHT EDITORIAL THEME — retain the motion and colour, remove the dark canvas. */
-:root{
-  color-scheme:light;
-  --bg:#f7f7fb;--ink:#171625;--muted:#666477;--line:rgba(38,31,67,.14);
-  --violet:#7657d8;--lime:#a4c936;--blue:#397dc5;--acid-orange:#e96d43;
-}
 html,body{background:#f7f7fb;color:#171625}
 body{background:linear-gradient(135deg,#fbfbff 0%,#f2f1f8 52%,#fff8f3 100%)}
 .page-atmosphere{
@@ -1160,7 +1160,6 @@ body{min-width:0}
 
 
 /* Intentional micro-interactions: depth, response and clear focus states. */
-:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
 .site-nav .nav-link{position:relative;transition:color .22s ease,transform .22s ease}
 .site-nav .nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#8060d8,#e88967);transition:right .28s var(--motion-ease)}
 .site-nav .nav-link:hover{color:#795bd0;transform:translateY(-2px)}
@@ -1222,14 +1221,6 @@ body{min-width:0}
 
 
 /* CREATIVE ENGINEERING MOTION PASS — richer art direction and purposeful movement. */
-:root{
-  --accent-violet:#7654d6;
-  --accent-blue:#397fca;
-  --accent-coral:#e97852;
-  --accent-lime:#a5c943;
-  --pointer-x:72%;
-  --pointer-y:38%;
-}
 .page-atmosphere:before{
   content:"";
   position:absolute;
@@ -1755,31 +1746,8 @@ body{min-width:0}
 }
 
 
-/* LIGHT DESIGN SYSTEM — single source of truth */
+/* BASE / LIGHT DESIGN SYSTEM — one source of truth */
 
-:root{
-  color-scheme:light;
-  --bg:#f7f8fc;
-  --surface:#ffffff;
-  --surface-raised:#ffffff;
-  --text-primary:#1a1a2e;
-  --text-secondary:#45445a;
-  --text-muted:#59586b;
-  --border:#d9dbe7;
-  --accent:#5742a5;
-  --accent-strong:#49338f;
-  --accent-gradient:linear-gradient(110deg,#6044b5 0%,#326c8a 100%);
-  --accent-soft:#eeebf8;
-  --shadow:0 18px 50px rgba(31,35,65,.08);
-  --radius:18px;
-  --space-section:clamp(64px,8vw,112px);
-  --lime:#557c20;
-  --violet:#5742a5;
-  --blue:#326c8a;
-  --ink:var(--text-primary);
-  --muted:var(--text-secondary);
-  --line:var(--border);
-}
 html{background:var(--bg);color:var(--text-primary)}
 body{background:var(--bg);color:var(--text-primary);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:#dcd5f4;color:#17152b}
@@ -2118,11 +2086,11 @@ button,input,textarea,select{font:inherit}
 @media(max-width:420px){.page-title{font-size:clamp(36px,10vw,48px)}.route-hero-meta{gap:10px 14px}.page-body{width:calc(100% - 32px)}}
 
 .site-nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
-.site-nav-menu{display:flex;align-items:center;gap:clamp(14px,2.3vw,32px);margin-inline:auto}
+.site-nav .site-nav-menu{display:flex;align-items:center;gap:clamp(14px,2.3vw,32px);margin-inline:auto}
 .site-nav-toggle{display:none;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:9px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text-primary);cursor:pointer}
 .site-nav-toggle span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
 .site-nav-toggle:focus-visible,.site-nav a:focus-visible{outline:3px solid #8b78c8;outline-offset:3px}
-@media(max-width:760px){.site-nav{position:relative;flex-wrap:wrap;min-height:68px;padding:10px 18px}.site-brand{font-size:14px;min-width:0}.site-nav-toggle{display:inline-flex;flex-direction:column;margin-left:auto}.site-nav-menu{display:none;order:4;flex:0 0 100%;width:100%;margin:0;padding:12px 0 4px;border-top:1px solid var(--border);align-items:stretch;flex-direction:column;gap:2px}.site-nav-menu.is-open{display:flex}.site-nav-menu .nav-link{display:block;padding:11px 8px;font-size:14px}.nav-availability{order:3;margin-left:0;padding:9px 11px;font-size:12px;white-space:nowrap}}
+@media(max-width:760px){.site-nav{position:relative;flex-wrap:wrap;min-height:68px;padding:10px 18px}.site-brand{font-size:14px;min-width:0}.site-nav-toggle{display:inline-flex;flex-direction:column;margin-left:auto}.site-nav .site-nav-menu{display:none;order:4;flex:0 0 100%;width:100%;margin:0;padding:12px 0 4px;border-top:1px solid var(--border);align-items:stretch;flex-direction:column;gap:2px}.site-nav-menu.is-open{display:flex}.site-nav-menu .nav-link{display:block;padding:11px 8px;font-size:14px}.nav-availability{order:3;margin-left:0;padding:9px 11px;font-size:12px;white-space:nowrap}}
 @media(max-width:390px){.site-nav{padding-inline:12px;gap:8px}.site-brand{font-size:12px;letter-spacing:.01em}.nav-availability{font-size:12px;padding:8px 9px}.site-nav-toggle{width:42px;height:42px}}
 .immersive-home .hero-art{display:grid}
 .immersive-home .home-hero{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);background:linear-gradient(180deg,#f7f8fc 0%,#f2f1f9 78%,#f7f8fc 100%)}
@@ -2148,7 +2116,6 @@ button,input,textarea,select{font:inherit}
 @keyframes cleanRoute{from{opacity:.96;transform:translateY(3px)}to{opacity:1;transform:none;filter:none}}
 .site-footer{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none;transition:none;scroll-behavior:auto}[data-motion-state="hidden"],[data-motion-state="visible"],.route-enter,.site-footer{opacity:1;transform:none;filter:none}}
-:root{color-scheme:light;--bg:#f7f8fc;--surface:#fff;--surface-raised:#fff;--text-primary:#1a1a2e;--text-secondary:#45445a;--text-muted:#59586b;--border:#d9dbe7;--accent:#5742a5;--accent-strong:#49338f;--accent-gradient:linear-gradient(110deg,#6044b5 0%,#326c8a 100%);--accent-soft:#eeebf8;--shadow:0 18px 50px rgba(31,35,65,.08);--radius:18px;--space-section:clamp(64px,8vw,112px);--ink:var(--text-primary);--muted:var(--text-secondary);--line:var(--border)}
 html,body{background:var(--bg);color:var(--text-primary)}
 :where(p,li,.page-lede,.hero-summary,.approach-intro,.lab-intro p){color:var(--text-secondary)}
 :where(.page-kicker,.eyebrow,.section-kicker,.route-hero-meta,.project-row small,.capability-index,.approach-kicker,.approach-card-index,.home-project small,.home-project-top,.project-enter,.hero-index,.hero-footnote,.lab-main-top,.lab-loading-kicker){font-size:13px;font-weight:600;color:var(--text-muted)}
@@ -2165,3 +2132,35 @@ html,body{background:var(--bg);color:var(--text-primary)}
 .page-wrap .lab-sidebar button[aria-selected=true]{color:var(--accent-strong);background:#eae6f6}
 .page-wrap .lab-main,.page-wrap .lab-main p{color:var(--text-secondary)}
 .page-wrap .lab-main h2,.page-wrap .lab-main h3,.page-wrap .lab-explanation h3{color:var(--text-primary)}
+
+
+/* TECH LAB — light surfaces and readable visualization labels */
+.page-wrap .capability-scene,.page-wrap .engineering-lab{background:transparent;color:var(--text-primary)}
+.page-wrap .capability-heading>p,.page-wrap .lab-heading>p{color:var(--text-secondary)}
+.page-wrap .lab-heading h2,.page-wrap .capability-heading h2{color:var(--text-primary)}
+.page-wrap .gradient-type{background:var(--accent-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+.page-wrap .capability-detail,.page-wrap .architecture-detail,.page-wrap .architecture-flow,.page-wrap .lab-shell{background:#fff;color:var(--text-primary);border:1px solid var(--border);box-shadow:var(--shadow)}
+.page-wrap .capability-detail h3,.page-wrap .architecture-detail h3,.page-wrap .lab-explanation h3{color:var(--text-primary)}
+.page-wrap .capability-detail>p,.page-wrap .architecture-detail>p,.page-wrap .lab-explanation p{color:var(--text-secondary)}
+.page-wrap .capability-detail-top,.page-wrap .architecture-detail-top,.page-wrap .architecture-flow-label,.page-wrap .architecture-flow-foot,.page-wrap .architecture-node-copy small,.page-wrap .architecture-note,.page-wrap .architecture-tools-label{color:var(--text-muted)}
+.page-wrap .capability-detail-icon{color:var(--accent);background:var(--accent-soft);border-color:var(--border)}
+.page-wrap .capability-tools span,.page-wrap .architecture-tools span,.page-wrap .lab-tags span,.page-wrap .matched-terms span{color:var(--text-secondary);background:#f4f3f9;border:1px solid var(--border)}
+.page-wrap .orbit-node,.page-wrap .architecture-node{color:var(--text-secondary);background:#fff;border:1px solid var(--border);box-shadow:0 8px 24px rgba(31,35,65,.08)}
+.page-wrap .orbit-node:hover,.page-wrap .orbit-node.selected,.page-wrap .architecture-node:hover,.page-wrap .architecture-node.is-active{color:var(--accent-strong);background:#efecf8;border-color:#9a8ac7}
+.page-wrap .orbit-node svg,.page-wrap .architecture-node-index{color:var(--accent)}
+.page-wrap .orbit-core{color:var(--text-primary);background:radial-gradient(circle at 35% 25%,#fff,#eeebf8 72%);border:1px solid #b9afd8;box-shadow:0 12px 36px rgba(31,35,65,.1)}
+.page-wrap .orbit-core small{color:var(--text-muted)}
+.page-wrap .orbit-ring{border-color:#5742a533}
+.page-wrap .lab-visual,.page-wrap .rag-experiment,.page-wrap .evaluation-experiment,.page-wrap .retrieval-result,.page-wrap .computed-metric,.page-wrap .lab-formula{background:#f8f8fc;color:var(--text-primary);border:1px solid var(--border);box-shadow:none}
+.page-wrap .lab-main-top,.page-wrap .lab-output>span,.page-wrap .lab-output>small,.page-wrap .retrieval-meta,.page-wrap .matrix-axis,.page-wrap .rag-experiment label,.page-wrap .matrix-controls label{color:var(--text-muted)}
+.page-wrap .lab-output strong,.page-wrap .calculation-readout b,.page-wrap .computed-metric strong,.page-wrap .matrix-value strong{color:var(--accent-strong)}
+.page-wrap .lab-output>div{background:#e4e2ed}
+.page-wrap .lab-output>div i{background:var(--accent-gradient)}
+.page-wrap .lab-formula{color:var(--text-secondary)}
+.page-wrap .retrieval-result-top strong,.page-wrap .matched-terms span i{color:var(--accent-strong)}
+.page-wrap .lab-explanation{border-top-color:var(--border)}
+.page-wrap .lab-network-svg text{fill:var(--text-secondary)}
+.page-wrap .lab-network-svg circle{fill:#fff;stroke:var(--accent)}
+.page-wrap .lab-network-svg line{stroke:var(--accent)}
+.page-wrap .lab-sidebar-note,.page-wrap .lab-sidebar-note span{color:var(--text-muted)}
+.page-wrap .hero-vertical,.page-wrap .art-label{font-size:13px;color:var(--text-muted)}
