@@ -2664,3 +2664,5 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 
 .home-project.orange{--accent:#a94425}
 .home-project.lime{--accent:#536d1d}
+
+.page-wrap:not(:has(.capability-scene)) .page-title em{background:linear-gradient(105deg,#49338f 0%,#326c8a 58%,#a94425 100%)}
