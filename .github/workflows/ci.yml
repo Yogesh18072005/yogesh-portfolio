@@ -52,15 +52,22 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 2
           done
+          set +e
+          smoke_status=0
           for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut /robots.txt /sitemap.xml /icon.svg /opengraph-image; do
             status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
             echo "$route -> $status"
-            test "$status" = "200"
+            if [ "$status" != "200" ]; then smoke_status=1; fi
           done
           npm run qa:static
+          static_status=$?
           npm run qa:browser
+          browser_status=$?
           npm run qa:perf
+          perf_status=$?
           npm run qa:lighthouse
+          lighthouse_status=$?
+          if [ "$smoke_status" -ne 0 ] || [ "$static_status" -ne 0 ] || [ "$browser_status" -ne 0 ] || [ "$perf_status" -ne 0 ] || [ "$lighthouse_status" -ne 0 ]; then exit 1; fi
 
       - name: Upload browser QA reports
         if: always()
