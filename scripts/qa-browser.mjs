@@ -93,17 +93,25 @@ const dialog = page.getByRole("dialog");
 const dialogExists = await dialog.count() === 1;
 const ariaModal = dialogExists ? await dialog.getAttribute("aria-modal") : null;
 const focusInside = dialogExists ? await dialog.evaluate(el => el.contains(document.activeElement)) : false;
+let focusTrapHeld = false;
+let enterNavigated = false;
 if (dialogExists) {
+  for (let i = 0; i < 18; i++) await page.keyboard.press("Tab");
+  focusTrapHeld = await dialog.evaluate(el => el.contains(document.activeElement));
   await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Escape");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(url => url.pathname === "/about");
+  enterNavigated = true;
 }
+await page.keyboard.press("Control+k");
+await page.keyboard.press("Escape");
 const focusReturned = await page.locator(".command-palette-trigger").evaluate(el => document.activeElement === el);
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await mobile.goto(base, { waitUntil: "networkidle" });
 const toggle = mobile.locator(".site-nav-toggle");
 await toggle.click();
 const hamburgerOpened = await toggle.getAttribute("aria-expanded") === "true";
+const hamburgerMenuVisible = await mobile.locator("#primary-navigation").isVisible();
 await mobile.keyboard.press("Escape");
 const hamburgerEscapeClosed = await toggle.getAttribute("aria-expanded") === "false";
 const hamburgerFocusReturned = await toggle.evaluate(el => document.activeElement === el);
@@ -116,8 +124,8 @@ const inspect = page.locator(".inspect-panel-trigger").first();
 const inspectCollapsedByDefault = await inspect.getAttribute("aria-expanded") === "false";
 await inspect.click();
 const inspectOpens = await inspect.getAttribute("aria-expanded") === "true";
-console.log(JSON.stringify({ results, keyboard: { dialogExists, ariaModal, focusInside, focusReturned, hamburgerOpened, hamburgerEscapeClosed, hamburgerFocusReturned, skipLinkVisible, inspectCollapsedByDefault, inspectOpens } }, null, 2));
+console.log(JSON.stringify({ results, keyboard: { dialogExists, ariaModal, focusInside, focusTrapHeld, enterNavigated, focusReturned, hamburgerOpened, hamburgerMenuVisible, hamburgerEscapeClosed, hamburgerFocusReturned, skipLinkVisible, inspectCollapsedByDefault, inspectOpens } }, null, 2));
 const failed = results.some(r => r.status !== 200 || r.horizontalOverflow || r.smallText.length || r.solidBackgroundContrastFailures.length || r.axeViolations.length || r.pageErrors.length) ||
-  !dialogExists || ariaModal !== "true" || !focusInside || !focusReturned || !hamburgerOpened || !hamburgerEscapeClosed || !hamburgerFocusReturned || !skipLinkVisible || !inspectCollapsedByDefault || !inspectOpens;
+  !dialogExists || ariaModal !== "true" || !focusInside || !focusTrapHeld || !enterNavigated || !focusReturned || !hamburgerOpened || !hamburgerMenuVisible || !hamburgerEscapeClosed || !hamburgerFocusReturned || !skipLinkVisible || !inspectCollapsedByDefault || !inspectOpens;
 if (failed) process.exitCode = 1;
 await browser.close();
