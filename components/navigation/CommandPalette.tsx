@@ -23,6 +23,7 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const resultRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const wasOpen = useRef(false);
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -47,9 +48,13 @@ export default function CommandPalette() {
     if (!open) {
       setQuery("");
       setActiveIndex(0);
-      triggerRef.current?.focus();
+      if (wasOpen.current) {
+        wasOpen.current = false;
+        triggerRef.current?.focus();
+      }
       return;
     }
+    wasOpen.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     inputRef.current?.focus();
