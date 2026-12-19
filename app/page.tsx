@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import HomeSystemVisual from "@/components/home/HomeSystemVisual";
-import HomeIdentityAnimation from "@/components/home/HomeIdentityAnimation";
+import HomeParticleWorld from "@/components/home/HomeParticleWorld";
 import HomeScrollEffects from "@/components/home/HomeScrollEffects";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
 
@@ -48,37 +47,34 @@ export default function Home() {
   return (
     <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
       <HomeScrollEffects />
+      <HomeParticleWorld />
       <SiteNav />
 
-      <section className="home-hero" data-scroll-stage="understand">
-        <div className="hero-grid-glow" />
+      <section className="home-hero identity-hero" data-scroll-stage="understand">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
-          <p className="hero-index">FULL-STACK DEVELOPMENT · PRACTICAL AI/ML · PRODUCT ENGINEERING</p>
-          <HeroWordReveal><span className="hero-word" style={{ animationDelay: "0ms" }}>I build</span>{" "}<span className="hero-word" style={{ animationDelay: "45ms" }}>software</span><br /><span className="hero-word" style={{ animationDelay: "90ms" }}>that makes</span>{" "}<em><span className="hero-word" style={{ animationDelay: "135ms" }}>real work</span></em><br /><span className="hero-word" style={{ animationDelay: "180ms" }}>easier.</span></HeroWordReveal>
-          <p className="hero-summary">I’m Yogesh Chhikara. I turn problems into usable web products by designing interfaces, building APIs, connecting data and AI tools, and testing complete workflows.</p>
+          <div className="eyebrow"><i /> COMPUTER SCIENCE STUDENT · SRM UNIVERSITY</div>
+          <p className="hero-index">FULL-STACK DEVELOPMENT / PRACTICAL AI &amp; ML / PRODUCT ENGINEERING</p>
+          <HeroWordReveal><span className="hero-word">YOGESH</span><br /><em><span className="hero-word">CHHIKARA.</span></em></HeroWordReveal>
+          <p className="hero-summary">I’m a computer science student who enjoys exploring how technology works and turning ideas into useful software. I build across web development, AI and complete product workflows.</p>
           <div className="hero-cta">
-            <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
-            <Link className="text-link" href="/contact">Contact me <ArrowRight size={16} /></Link>
+            <Link className="button-bright" href="/projects">Explore my projects <ArrowUpRight size={17} /></Link>
+            <Link className="text-link" href="/contact">Get in touch <ArrowRight size={16} /></Link>
           </div>
-          <p className="hero-proof-line">THREE PROJECTS · THREE PROBLEM SPACES · ONE END-TO-END APPROACH</p>
-          <div className="hero-footnote"><span>01 / 05</span><span>FROM PROBLEM DEFINITION TO TESTED PRODUCT</span></div>
-        </div>
-
-        <div className="hero-art">
-          <HomeIdentityAnimation />
+          <p className="hero-proof-line">CURIOUS BY NATURE · HANDS-ON BY CHOICE · ALWAYS BUILDING</p>
+          <div className="hero-footnote"><span>01 / 04</span><span>SCROLL TO EXPLORE MY WORLD</span></div>
         </div>
       </section>
 
-      <section className="home-strip" aria-label="Areas of interest" data-scroll-reveal>
-        <div><span className="strip-number">01</span><strong>Build</strong><small>PRODUCTS WITH PURPOSE</small></div>
-        <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
-        <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
+      <section className="home-focus" data-scroll-stage="plan" data-scroll-reveal>
+        <div className="section-topline"><span>WHAT I EXPLORE</span><span>INTERESTS / 02</span></div>
+        <h2>I like understanding how things work — <em>then making them useful.</em></h2>
+        <div className="focus-words" aria-label="Areas of interest">
+          <span>Software engineering</span><i />
+          <span>Artificial intelligence</span><i />
+          <span>Data and automation</span><i />
+          <span>Human-centred experiences</span>
+        </div>
       </section>
-
-      <div className="home-process-section" data-scroll-stage="plan" data-scroll-reveal>
-        <HomeSystemVisual />
-      </div>
 
       <section className="featured-home" data-scroll-stage="build" data-scroll-reveal>
         <div className="section-topline"><span>SELECTED WORK / PROJECTS</span><Link href="/projects">EXPLORE ALL PROJECTS <ArrowUpRight size={14} /></Link></div>
@@ -98,27 +94,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-invite" data-scroll-stage="improve" data-scroll-reveal>
+      <section className="home-invite home-potential" data-scroll-stage="improve" data-scroll-reveal>
         <div className="approach-heading">
           <div className="approach-title">
-            <span className="eyebrow">THE ENGINEERING APPROACH</span>
-            <h2>Think clearly.<br /><em>Build deliberately.</em></h2>
+            <span className="eyebrow">WHAT COMES NEXT</span>
+            <h2>Early in my journey.<br /><em>Big on building.</em></h2>
           </div>
-          <p className="approach-intro">Good software is more than a working screen. It is a chain of decisions — from understanding a problem to designing a dependable system and making the result feel effortless to use.</p>
+          <p className="approach-intro">I’m developing the ability to take on bigger problems by learning deeply, experimenting with new tools and building complete products. I care about both the engineering underneath and the experience people actually use.</p>
         </div>
-        <div className="approach-content">
-          <div className="approach-grid">
-            {principles.map((item) => (
-              <article className="approach-card" key={item.number} data-scroll-reveal>
-                <span className="approach-number">{item.number}<i /></span>
-                <span className="approach-kicker">PRINCIPLE</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <span className="approach-card-index">ENGINEERING / {item.number}</span>
-              </article>
-            ))}
+        <div className="approach-content potential-content">
+          <p className="potential-statement">I want to keep growing into an engineer who can understand a difficult problem, design the right system and deliver software that makes a meaningful difference.</p>
+          <div className="hero-cta">
+            <Link className="button-bright" href="/about">More about me <ArrowUpRight size={16} /></Link>
+            <Link className="text-link" href="/lab">Explore my tech lab <ArrowRight size={16} /></Link>
           </div>
-          <Link className="button-bright" href="/about">More about my approach <ArrowUpRight size={16} /></Link>
         </div>
       </section>
 
