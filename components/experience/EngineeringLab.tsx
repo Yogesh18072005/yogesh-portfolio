@@ -23,8 +23,8 @@ function NeuralNetwork({ inputA, inputB, hiddenA, hiddenB, output }: { inputA: n
   return <svg className="lab-network-svg" viewBox="0 0 380 240" role="img" aria-label="Two input, two hidden neuron, one output feed-forward network with live activation values">
     <defs><linearGradient id="network-edge"><stop stopColor="#a99aff"/><stop offset="1" stopColor="#dfff9c"/></linearGradient></defs>
     {edges.map(([from,to], index) => <line key={index} x1={nodes[from].x} y1={nodes[from].y} x2={nodes[to].x} y2={nodes[to].y} stroke="url(#network-edge)" strokeWidth={1 + nodes[to].value * 2} opacity={.22 + nodes[to].value * .68}/>)}
-    {nodes.map((node,index) => <g key={index}><circle cx={node.x} cy={node.y} r="22" fill="#11131c" stroke={index===4?"#dfff9c":"#b7a8ff"} strokeWidth="1.5"/><circle cx={node.x} cy={node.y} r={5 + node.value * 11} fill={index===4?"#dfff9c":"#b7a8ff"} opacity=".8"/><text x={node.x} y={node.y+39} fill="#aaa4b8" fontSize="9" textAnchor="middle">{node.value.toFixed(2)}</text></g>)}
-    {["INPUT","HIDDEN","OUTPUT"].map((label,i)=><text key={label} x={[52,190,328][i]} y="224" fill="#918ba2" fontSize="9" textAnchor="middle" letterSpacing="1.1">{label}</text>)}
+    {nodes.map((node,index) => <g key={index}><circle cx={node.x} cy={node.y} r="22" fill="#11131c" stroke={index===4?"#dfff9c":"#b7a8ff"} strokeWidth="1.5"/><circle cx={node.x} cy={node.y} r={5 + node.value * 11} fill={index===4?"#dfff9c":"#b7a8ff"} opacity=".8"/><text x={node.x} y={node.y+39} fill="#aaa4b8" fontSize="12" textAnchor="middle">{node.value.toFixed(2)}</text></g>)}
+    {["INPUT","HIDDEN","OUTPUT"].map((label,i)=><text key={label} x={[52,190,328][i]} y="224" fill="#918ba2" fontSize="12" textAnchor="middle" letterSpacing="1.1">{label}</text>)}
   </svg>;
 }
 
