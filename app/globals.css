@@ -2165,3 +2165,64 @@ html,body{background:var(--bg);color:var(--text-primary)}
 .page-wrap .lab-network-svg line{stroke:var(--accent)}
 .page-wrap .lab-sidebar-note,.page-wrap .lab-sidebar-note span{color:var(--text-muted)}
 .page-wrap .hero-vertical,.page-wrap .art-label{font-size:13px;color:var(--text-muted)}
+
+
+/* TECH LAB DETAIL STATES — explicit foregrounds for nested labels and cells */
+.page-wrap .architecture-node-copy strong,
+.page-wrap .architecture-concerns div,
+.page-wrap .architecture-detail-title h3,
+.page-wrap .architecture-tools span,
+.page-wrap .calculation-readout,
+.page-wrap .calculation-readout span,
+.page-wrap .matrix-cell,
+.page-wrap .matrix-label,
+.page-wrap .matrix-head,
+.page-wrap .matrix-value small,
+.page-wrap .retrieval-result-top,
+.page-wrap .retrieval-result p,
+.page-wrap .computed-metric span,
+.page-wrap .computed-metric small,
+.page-wrap .lab-explanation>div:first-child>span,
+.page-wrap .neural-controls>label,
+.page-wrap .neural-controls>label strong{
+ color:var(--text-primary);
+}
+.page-wrap .architecture-node-copy small,
+.page-wrap .architecture-connector,
+.page-wrap .architecture-note,
+.page-wrap .detail-coordinate,
+.page-wrap .capability-tools-label,
+.page-wrap .lab-output>span,
+.page-wrap .lab-output>small,
+.page-wrap .retrieval-meta,
+.page-wrap .matrix-axis,
+.page-wrap .matrix-controls label,
+.page-wrap .matrix-controls>small,
+.page-wrap .matched-terms small,
+.page-wrap .lab-sidebar-note,
+.page-wrap .lab-sidebar-note span{
+ color:var(--text-muted);
+}
+.page-wrap .architecture-node-arrow,
+.page-wrap .architecture-node-index,
+.page-wrap .architecture-flow-label span:last-child,
+.page-wrap .architecture-detail-title small,
+.page-wrap .architecture-concerns i,
+.page-wrap .lab-tags i,
+.page-wrap .lab-sidebar>button span,
+.page-wrap .lab-sidebar>button b,
+.page-wrap .capability-next{
+ color:var(--accent-strong);
+}
+.page-wrap .matrix-cell{background:#fff;border:1px solid var(--border)}
+.page-wrap .matrix-head{background:#f4f3f9}
+.page-wrap .matrix-label{background:transparent;border:0}
+.page-wrap .retrieval-result{background:#fff;border-color:var(--border)}
+.page-wrap .computed-metric{background:#fff;border-color:var(--border)}
+.page-wrap .lab-sidebar>button{border-bottom-color:var(--border)}
+.page-wrap .lab-sidebar>button b{opacity:1}
+.page-wrap .lab-explanation{border-top-color:var(--border)}
+.page-wrap .lab-formula{background:#f4f3f9;border-color:var(--border);color:var(--text-secondary)}
+.page-wrap .lab-network-svg text{fill:var(--text-secondary);font-size:12px}
+.page-wrap .lab-network-svg circle{fill:#fff;stroke:var(--accent)}
+.page-wrap .lab-network-svg line{stroke:var(--accent)}
