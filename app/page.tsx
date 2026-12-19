@@ -10,24 +10,27 @@ import HeroWordReveal from "@/components/home/HeroWordReveal";
 const projects = [
   {
     name: "AutoTubeAI",
-    tag: "GENERATIVE MEDIA / WORKFLOW ORCHESTRATION",
-    desc: "A local-first workspace that connects research, scripting, narration, rendering and review in one production flow.",
+    tag: "FULL-STACK PRODUCT / VIDEO WORKFLOW",
+    desc: "A local-first tool for taking a video from topic research and script to narration, visuals, rendering and review.",
+    proof: "Shows: workflow orchestration · APIs · background jobs · media processing",
     logo: "/project-logos/autotubeai.svg",
     href: "/projects/autotubeai",
     tone: "orange",
   },
   {
     name: "BrandPulse",
-    tag: "AI VISIBILITY / BUSINESS INTELLIGENCE",
-    desc: "An evidence-led platform for understanding how AI assistants represent a business and where its visibility can improve.",
+    tag: "AI / DATA / BUSINESS INTELLIGENCE",
+    desc: "A platform that examines how AI assistants describe a business, highlights visibility gaps and organizes evidence-backed improvements.",
+    proof: "Shows: AI integrations · data analysis · evidence-led reporting",
     logo: "/project-logos/brandpulse.svg",
     href: "/projects/brandpulse",
     tone: "violet",
   },
   {
     name: "ViralCut",
-    tag: "AI CREATIVE TOOLING",
-    desc: "A video workflow for finding meaningful moments, shaping vertical clips and building polished exports.",
+    tag: "VIDEO TOOLING / CREATIVE WORKFLOWS",
+    desc: "A tool for turning long videos into short clips through transcription, moment discovery, vertical reframing, captions and export.",
+    proof: "Shows: transcription · media processing · interactive editing",
     logo: "/project-logos/viralcut.svg",
     href: "/projects/viralcut",
     tone: "lime",
@@ -50,15 +53,15 @@ export default function Home() {
         <div className="hero-grid-glow" />
         <div className="hero-copy">
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
-          <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
-          <HeroWordReveal><span className="hero-word" style={{ animationDelay: "0ms" }}>Ideas</span>{" "}<span className="hero-word" style={{ animationDelay: "35ms" }}>deserve</span><br /><span className="hero-word" style={{ animationDelay: "70ms" }}>more</span>{" "}<span className="hero-word" style={{ animationDelay: "105ms" }}>than</span>{" "}<em><span className="hero-word" style={{ animationDelay: "140ms" }}>ordinary.</span></em><br /><span className="hero-word" style={{ animationDelay: "175ms" }}>They</span>{" "}<span className="hero-word" style={{ animationDelay: "210ms" }}>deserve</span>{" "}<span className="hero-word" style={{ animationDelay: "245ms" }}>engineering.</span></HeroWordReveal>
-          <p className="hero-summary">I’m Yogesh Chhikara — a computer science student building full-stack software and practical AI/ML workflows.</p>
+          <p className="hero-index">FULL-STACK DEVELOPMENT · PRACTICAL AI/ML · PRODUCT ENGINEERING</p>
+          <HeroWordReveal><span className="hero-word" style={{ animationDelay: "0ms" }}>I build</span>{" "}<span className="hero-word" style={{ animationDelay: "45ms" }}>software</span><br /><span className="hero-word" style={{ animationDelay: "90ms" }}>that makes</span>{" "}<em><span className="hero-word" style={{ animationDelay: "135ms" }}>real work</span></em><br /><span className="hero-word" style={{ animationDelay: "180ms" }}>easier.</span></HeroWordReveal>
+          <p className="hero-summary">I’m Yogesh Chhikara. I turn problems into usable web products by designing interfaces, building APIs, connecting data and AI tools, and testing complete workflows.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
             <Link className="text-link" href="/contact">Contact me <ArrowRight size={16} /></Link>
           </div>
-          <p className="hero-proof-line">SELECTED BUILDS · AUTOTUBEAI · BRANDPULSE · VIRALCUT</p>
-          <div className="hero-footnote"><span>01 / 05</span><span>BUILT AROUND REAL PROBLEMS</span></div>
+          <p className="hero-proof-line">THREE PROJECTS · THREE PROBLEM SPACES · ONE END-TO-END APPROACH</p>
+          <div className="hero-footnote"><span>01 / 05</span><span>FROM PROBLEM DEFINITION TO TESTED PRODUCT</span></div>
         </div>
 
         <HomeSystemVisual />
@@ -81,7 +84,7 @@ export default function Home() {
             <Link href={project.href} className={"home-project " + project.tone} key={project.name} data-scroll-reveal>
               <div className="home-project-top"><span>0{index + 1} / SELECTED BUILD</span><ArrowUpRight size={18} /></div>
               <div className="home-project-logo"><Image src={project.logo} alt={project.name + " logo"} width={74} height={74} /></div>
-              <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p></div>
+              <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p><span className="home-project-proof">{project.proof}</span></div>
               <span className="project-enter">EXPLORE CASE STUDY <ArrowRight size={14} /></span>
             </Link>
           ))}
