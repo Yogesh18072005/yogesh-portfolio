@@ -2473,3 +2473,169 @@ button,input,textarea,select{font:inherit}
 }
 .page-wrap:before,.page-wrap:after{opacity:.08!important;filter:none!important;pointer-events:none!important}
 .page-wrap .page-hero:after{opacity:.1!important;filter:none!important;box-shadow:none!important}
+
+
+/* FINAL LIGHT-SURFACE OVERRIDE
+   The previous dark contrast patch used more specific .page-wrap selectors.
+   Override those route-scoped rules explicitly so every route uses the same
+   light card system, not just the home page. */
+.page-wrap,
+.page-wrap *{
+  color-scheme:light;
+}
+.page-wrap .content-panel,
+.page-wrap .project-row,
+.page-wrap .capability-card,
+.page-wrap .contact-prompt,
+.page-wrap .detail-logo,
+.page-wrap .lab-shell,
+.page-wrap .lab-visual,
+.page-wrap .rag-experiment,
+.page-wrap .evaluation-experiment,
+.page-wrap .retrieval-result,
+.page-wrap .computed-metric,
+.page-wrap .lab-formula,
+.page-wrap .architecture-flow,
+.page-wrap .architecture-detail,
+.page-wrap .capability-detail,
+.page-wrap .capability-scene .capability-detail{
+  color:var(--text-primary)!important;
+  background:#fff!important;
+  border:1px solid var(--border)!important;
+  border-radius:var(--radius)!important;
+  box-shadow:var(--shadow)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.page-wrap .content-panel:hover,
+.page-wrap .project-row:hover,
+.page-wrap .capability-card:hover,
+.page-wrap .contact-prompt:hover{
+  color:var(--text-primary)!important;
+  background:#fff!important;
+  border-color:#b9afd8!important;
+  box-shadow:0 22px 55px rgba(31,35,65,.11)!important;
+}
+.page-wrap .content-panel h2,
+.page-wrap .content-panel h3,
+.page-wrap .project-row h2,
+.page-wrap .capability-card h2,
+.page-wrap .contact-prompt h3,
+.page-wrap .contact-panel h2,
+.page-wrap .timeline-item strong,
+.page-wrap .architecture-detail h3,
+.page-wrap .architecture-node-copy strong,
+.page-wrap .architecture-concerns div,
+.page-wrap .architecture-tools span,
+.page-wrap .calculation-readout,
+.page-wrap .matrix-cell,
+.page-wrap .lab-main h2,
+.page-wrap .lab-main h3,
+.page-wrap .lab-explanation h3{
+  color:var(--text-primary)!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+.page-wrap .content-panel p,
+.page-wrap .project-row p,
+.page-wrap .capability-card p,
+.page-wrap .contact-prompt p,
+.page-wrap .timeline-item p,
+.page-wrap .page-body li,
+.page-wrap .lab-main,
+.page-wrap .lab-main p,
+.page-wrap .lab-explanation p,
+.page-wrap .architecture-detail>p{
+  color:var(--text-secondary)!important;
+}
+.page-wrap .page-kicker,
+.page-wrap .timeline-item>span,
+.page-wrap .project-row-index,
+.page-wrap .project-row-copy>small,
+.page-wrap .project-row-meta,
+.page-wrap .capability-index,
+.page-wrap .contact-prompt span,
+.page-wrap .architecture-detail-top,
+.page-wrap .architecture-note,
+.page-wrap .architecture-node-copy small,
+.page-wrap .architecture-flow-label,
+.page-wrap .architecture-flow-foot,
+.page-wrap .architecture-concerns>span,
+.page-wrap .architecture-tools-label,
+.page-wrap .lab-main-top,
+.page-wrap .lab-output>span,
+.page-wrap .lab-output>small,
+.page-wrap .retrieval-meta,
+.page-wrap .matrix-axis,
+.page-wrap .lab-loading-kicker{
+  color:var(--text-muted)!important;
+}
+.page-wrap .skill-chip,
+.page-wrap .detail-meta span,
+.page-wrap .project-row-meta span,
+.page-wrap .project-tags span,
+.page-wrap .capability-tools span,
+.page-wrap .lab-tags span{
+  color:var(--text-secondary)!important;
+  background:#f4f3f9!important;
+  border:1px solid var(--border)!important;
+}
+.page-wrap .architecture-node{
+  color:var(--text-secondary)!important;
+  background:#fff!important;
+  border:1px solid var(--border)!important;
+}
+.page-wrap .architecture-node.is-active,
+.page-wrap .architecture-node:hover{
+  color:var(--accent-strong)!important;
+  background:#efecf8!important;
+  border-color:#9a8ac7!important;
+}
+.page-wrap .lab-sidebar{
+  color:var(--text-secondary)!important;
+  background:#f4f3f9!important;
+  border-color:var(--border)!important;
+}
+.page-wrap .lab-sidebar button{color:var(--text-secondary)!important}
+.page-wrap .lab-sidebar button[aria-selected=true]{
+  color:var(--accent-strong)!important;
+  background:#eae6f6!important;
+}
+.page-wrap .lab-visual,
+.page-wrap .rag-experiment,
+.page-wrap .evaluation-experiment,
+.page-wrap .retrieval-result,
+.page-wrap .computed-metric,
+.page-wrap .lab-formula,
+.page-wrap .architecture-flow,
+.page-wrap .architecture-detail{
+  background:#f8f8fc!important;
+  border-color:var(--border)!important;
+  box-shadow:none!important;
+}
+.page-wrap .lab-shell{background:#fff!important}
+.page-wrap .lab-main{background:transparent!important}
+.page-wrap .lab-loading-surface{background:#fff!important;border-color:var(--border)!important}
+.page-wrap input,
+.page-wrap textarea,
+.page-wrap select,
+.page-wrap .rag-experiment input,
+.page-wrap .matrix-controls input{
+  color:var(--text-primary)!important;
+  background:#fff!important;
+  border-color:#a9aabd!important;
+}
+.page-wrap .inline-link,
+.page-wrap .detail-links a,
+.page-wrap .contact-links a,
+.page-wrap .back-link,
+.page-wrap .project-row-arrow,
+.page-wrap .capability-card svg{
+  color:var(--accent-strong)!important;
+}
+.page-wrap .detail-links a,
+.page-wrap .contact-links a{
+  color:var(--accent-strong)!important;
+  background:#f4f1fb!important;
+  border:1px solid #c9c1e2!important;
+}
