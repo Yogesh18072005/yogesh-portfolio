@@ -48,7 +48,35 @@ export default function HomeScrollEffects() {
       const stageByElement = new Map(
         stageElements.map((element) => [element, element.dataset.scrollStage ?? "understand"]),
       );
-      const visibleStages = new Map<HTMLElement, number>();
+
+      const updateActiveStage = () => {
+        const readingLine = window.innerHeight * 0.375;
+        let activeElement: HTMLElement | null = null;
+        let nearestElement: HTMLElement | null = null;
+        let nearestDistance = Number.POSITIVE_INFINITY;
+
+        for (const element of stageElements) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= readingLine && rect.bottom >= readingLine) {
+            activeElement = element;
+          }
+          const distance = rect.top > readingLine ? rect.top - readingLine : readingLine - rect.bottom;
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestElement = element;
+          }
+        }
+
+        activeElement ??= nearestElement;
+        if (!activeElement) return;
+
+        const id = stageByElement.get(activeElement) ?? "understand";
+        setActiveStage((current) => current === id ? current : id);
+        const index = stages.findIndex((stage) => stage.id === id);
+        if (atmosphereRef.current) {
+          atmosphereRef.current.style.transform = `translate3d(0, ${Math.max(0, index) * 2}px, 0)`;
+        }
+      };
 
       observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -57,31 +85,12 @@ export default function HomeScrollEffects() {
             element.dataset.revealed = "true";
             if (!stageByElement.has(element)) observer?.unobserve(element);
           }
-
-          if (stageByElement.has(element)) {
-            if (entry.isIntersecting) visibleStages.set(element, entry.intersectionRatio);
-            else visibleStages.delete(element);
-          }
         }
-
-        let active: { id: string; ratio: number } | null = null;
-        for (const [element, ratio] of visibleStages) {
-          if (!active || ratio > active.ratio) {
-            active = { id: stageByElement.get(element) ?? "understand", ratio };
-          }
-        }
-
-        if (active) {
-          setActiveStage((current) => current === active?.id ? current : active?.id ?? current);
-          const index = stages.findIndex((stage) => stage.id === active?.id);
-          if (atmosphereRef.current) {
-            atmosphereRef.current.style.transform = `translate3d(0, ${index * 2}px, 0)`;
-          }
-        }
+        updateActiveStage();
       }, {
         root: null,
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0, 0.15, 0.35, 0.6],
+        rootMargin: "-35% 0px -60% 0px",
+        threshold: 0,
       });
 
       stageElements.forEach((element) => observer?.observe(element));
