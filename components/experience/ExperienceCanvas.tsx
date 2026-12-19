@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
@@ -223,15 +223,6 @@ export default function ExperienceCanvas() {
   const progress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
   const reduced = useRef(false);
-  const [pageVisible, setPageVisible] = useState(true);
-
-  useEffect(() => {
-    const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
-    updateVisibility();
-    document.addEventListener("visibilitychange", updateVisibility);
-    return () => document.removeEventListener("visibilitychange", updateVisibility);
-  }, []);
-
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduced.current = media.matches;
@@ -271,7 +262,7 @@ export default function ExperienceCanvas() {
 
   return (
     <div className="experience-canvas" aria-hidden="true">
-      <Canvas frameloop={pageVisible ? "always" : "never"} camera={{ position: [0, 0, 8.8], fov: 42 }} frameloop="demand" dpr={[1, 1]} gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
+      <Canvas camera={{ position: [0, 0, 8.8], fov: 42 }} frameloop="demand" dpr={[1, 1]} gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
         onCreated={({ gl }) => {
           gl.setClearColor("#08090d", 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
