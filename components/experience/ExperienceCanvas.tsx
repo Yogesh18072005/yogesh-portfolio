@@ -12,35 +12,30 @@ type MotionState = {
 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-const range = (value: number, start: number, end: number) =>
-  clamp01((value - start) / (end - start));
+const range = (value: number, start: number, end: number) => clamp01((value - start) / (end - start));
 const smooth = (value: number, start: number, end: number) => {
   const t = range(value, start, end);
   return t * t * (3 - 2 * t);
 };
 
-const networkNodes = Array.from({ length: 15 }, (_, index) => {
-  const angle = (index / 15) * Math.PI * 2;
-  const radius = 2.1 + (index % 3) * 0.48;
-  return [
-    Math.cos(angle) * radius,
-    Math.sin(angle * 1.7) * 1.45,
-    Math.sin(angle) * 0.9,
-  ] as [number, number, number];
+const networkNodes = Array.from({ length: 18 }, (_, index) => {
+  const angle = (index / 18) * Math.PI * 2;
+  const radius = 2.05 + (index % 3) * 0.48;
+  return [Math.cos(angle) * radius, Math.sin(angle * 1.7) * 1.5, Math.sin(angle) * 0.9] as [number, number, number];
 });
 
-function ProjectScreen({
-  name,
-  number,
-  description,
-  position,
-  href,
-}: {
-  name: string;
-  number: string;
-  description: string;
-  position: [number, number, number];
-  href: string;
+const shards = Array.from({ length: 9 }, (_, index) => {
+  const angle = (index / 9) * Math.PI * 2;
+  const radius = 2.55 + (index % 2) * 0.35;
+  return {
+    position: [Math.cos(angle) * radius, Math.sin(angle * 1.4) * 1.75, Math.sin(angle) * 0.8] as [number, number, number],
+    rotation: [angle * 0.7, angle, angle * 0.3] as [number, number, number],
+    scale: 0.09 + (index % 3) * 0.035,
+  };
+});
+
+function ProjectScreen({ name, number, description, position, href }: {
+  name: string; number: string; description: string; position: [number, number, number]; href: string;
 }) {
   return (
     <Html transform distanceFactor={7.5} position={position} center>
@@ -48,7 +43,7 @@ function ProjectScreen({
         <span className="world-screen-index">PROJECT / {number}</span>
         <strong>{name}<i>.</i></strong>
         <span className="world-screen-description">{description}</span>
-        <span className="world-screen-open">OPEN CASE STUDY ↗</span>
+        <span className="world-screen-open">EXPLORE BUILD ↗</span>
       </a>
     </Html>
   );
@@ -65,21 +60,21 @@ function World({ progress, pointer, reduced }: MotionState) {
     const p = reduced.current ? 0 : progress.current;
     const mouse = reduced.current ? { x: 0, y: 0 } : pointer.current;
     const drift = reduced.current ? 0 : 1;
-
-    const targetX = mouse.x * 0.48 + Math.sin(p * Math.PI * 2) * 0.38;
-    const targetY = mouse.y * 0.24 + Math.cos(p * Math.PI) * 0.12;
+    const targetX = mouse.x * 0.42 + Math.sin(p * Math.PI * 2) * 0.3;
+    const targetY = mouse.y * 0.22 + Math.cos(p * Math.PI) * 0.1;
     camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 2.1, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 2.1, delta);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, 8.8 - p * 1.05, 2, delta);
-    cameraTarget.current.set(Math.sin(p * Math.PI) * 0.24, 0, 0);
+    cameraTarget.current.set(Math.sin(p * Math.PI) * 0.2, 0, 0);
     camera.lookAt(cameraTarget.current);
 
     if (hero.current) {
       const visible = 1 - smooth(p, 0.16, 0.42);
       hero.current.scale.setScalar(Math.max(0.001, visible));
       hero.current.rotation.y += delta * 0.13 * drift;
-      hero.current.position.y = Math.sin(clock.elapsedTime * 0.7) * 0.12 * drift;
-      hero.current.rotation.x = THREE.MathUtils.damp(hero.current.rotation.x, mouse.y * 0.12, 2, delta);
+      hero.current.position.y = -0.08 + Math.sin(clock.elapsedTime * 0.7) * 0.11 * drift;
+      hero.current.rotation.x = THREE.MathUtils.damp(hero.current.rotation.x, mouse.y * 0.1, 2, delta);
+      hero.current.rotation.z = THREE.MathUtils.damp(hero.current.rotation.z, -mouse.x * 0.06, 2, delta);
     }
     if (projects.current) {
       const visible = smooth(p, 0.28, 0.43) * (1 - smooth(p, 0.62, 0.76));
@@ -102,27 +97,36 @@ function World({ progress, pointer, reduced }: MotionState) {
 
   return (
     <>
-      <ambientLight intensity={0.7} />
-      <pointLight position={[3, 4, 5]} intensity={24} color="#a78bfa" />
-      <pointLight position={[-4, -2, -3]} intensity={18} color="#8ab9ff" />
-      <Sparkles count={125} scale={[13, 8, 8]} size={1.8} speed={0.18} opacity={0.52} color="#c9c4ff" />
+      <ambientLight intensity={0.55} />
+      <pointLight position={[3, 4, 5]} intensity={30} color="#a78bfa" />
+      <pointLight position={[-4, -2, -3]} intensity={22} color="#8ab9ff" />
+      <pointLight position={[2, -3, 1]} intensity={9} color="#d9ff9b" />
+      <Sparkles count={150} scale={[14, 9, 9]} size={1.7} speed={0.16} opacity={0.5} color="#d2caff" />
 
-      <group ref={hero}>
+      <group ref={hero} position={[2.2, 0, 0]}>
         <mesh>
-            <icosahedronGeometry args={[1.12, 5]} />
-            <meshPhysicalMaterial color="#77718c" metalness={0.82} roughness={0.2} clearcoat={1} clearcoatRoughness={0.12} emissive="#30264b" emissiveIntensity={0.48} />
+          <icosahedronGeometry args={[1.12, 5]} />
+          <meshPhysicalMaterial color="#81799a" metalness={0.9} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} emissive="#39265f" emissiveIntensity={0.62} />
+        </mesh>
+        <mesh scale={1.025}>
+          <icosahedronGeometry args={[1.12, 2]} />
+          <meshBasicMaterial color="#d8d0ff" wireframe transparent opacity={0.12} />
+        </mesh>
+        <mesh scale={1.48}>
+          <icosahedronGeometry args={[1.12, 2]} />
+          <meshBasicMaterial color="#9c8cff" wireframe transparent opacity={0.055} />
         </mesh>
         <mesh rotation={[0.42, 0.18, -0.38]}>
-          <torusGeometry args={[1.78, 0.012, 12, 180]} />
-          <meshBasicMaterial color="#c5b7ff" transparent opacity={0.8} />
+          <torusGeometry args={[1.78, 0.014, 12, 180]} />
+          <meshBasicMaterial color="#d4c8ff" transparent opacity={0.9} />
         </mesh>
         <mesh rotation={[-0.62, 0.35, 0.52]}>
-          <torusGeometry args={[2.15, 0.008, 10, 180]} />
-          <meshBasicMaterial color="#8caeff" transparent opacity={0.55} />
+          <torusGeometry args={[2.15, 0.009, 10, 180]} />
+          <meshBasicMaterial color="#8caeff" transparent opacity={0.62} />
         </mesh>
         <mesh rotation={[0.1, 0.8, 0.9]}>
-          <torusGeometry args={[1.48, 0.006, 10, 160]} />
-          <meshBasicMaterial color="#f0eaff" transparent opacity={0.38} />
+          <torusGeometry args={[1.48, 0.007, 10, 160]} />
+          <meshBasicMaterial color="#f0eaff" transparent opacity={0.42} />
         </mesh>
         <mesh position={[1.7, 0.18, 0]} scale={0.075}>
           <sphereGeometry args={[1, 20, 20]} />
@@ -131,6 +135,16 @@ function World({ progress, pointer, reduced }: MotionState) {
         <mesh position={[-1.55, -0.45, 0.35]} scale={0.045}>
           <sphereGeometry args={[1, 16, 16]} />
           <meshBasicMaterial color="#b6a2ff" />
+        </mesh>
+        {shards.map((shard, index) => (
+          <mesh key={index} position={shard.position} rotation={shard.rotation} scale={shard.scale}>
+            <octahedronGeometry args={[1, 0]} />
+            <meshPhysicalMaterial color={index % 2 ? "#a99aff" : "#d9ff9b"} metalness={0.72} roughness={0.22} emissive={index % 2 ? "#55418e" : "#536b2b"} emissiveIntensity={0.5} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0, -1.8]}>
+          <sphereGeometry args={[2.85, 32, 32]} />
+          <meshBasicMaterial color="#7761c6" transparent opacity={0.035} side={THREE.BackSide} />
         </mesh>
       </group>
 
@@ -176,6 +190,8 @@ function World({ progress, pointer, reduced }: MotionState) {
         </mesh>
         <Sparkles count={90} scale={[5, 5, 2]} size={2.2} speed={0.2} color="#e5ddff" />
       </group>
+
+      <gridHelper args={[30, 40, "#655b88", "#393448"]} position={[0, -3.15, 0]} />
     </>
   );
 }
@@ -188,23 +204,14 @@ export default function ExperienceCanvas() {
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduced.current = media.matches;
-
     const updateAtmosphere = () => {
-      const stops = [
-        [0, [112, 82, 164]],
-        [0.24, [91, 73, 151]],
-        [0.48, [53, 105, 139]],
-        [0.72, [48, 119, 117]],
-        [1, [126, 83, 132]],
-      ] as const;
+      const stops = [[0, [112, 82, 164]], [0.24, [91, 73, 151]], [0.48, [53, 105, 139]], [0.72, [48, 119, 117]], [1, [126, 83, 132]]] as const;
       const value = progress.current;
       const nextIndex = stops.findIndex(([point]) => point >= value);
       const right = stops[Math.max(1, nextIndex)];
       const left = stops[Math.max(0, nextIndex - 1)];
       const amount = right[0] === left[0] ? 0 : (value - left[0]) / (right[0] - left[0]);
-      const rgb = left[1].map((channel, index) =>
-        Math.round(channel + (right[1][index] - channel) * amount),
-      );
+      const rgb = left[1].map((channel, index) => Math.round(channel + (right[1][index] - channel) * amount));
       document.documentElement.style.setProperty("--scene-glow", `rgba(${rgb.join(",")}, .27)`);
     };
     const updateProgress = () => {
@@ -213,36 +220,32 @@ export default function ExperienceCanvas() {
       updateAtmosphere();
     };
     const updatePointer = (event: PointerEvent) => {
-      pointer.current = {
-        x: (event.clientX / window.innerWidth - 0.5) * 2,
-        y: (0.5 - event.clientY / window.innerHeight) * 2,
-      };
+      pointer.current = { x: (event.clientX / window.innerWidth - 0.5) * 2, y: (0.5 - event.clientY / window.innerHeight) * 2 };
       document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
       document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
     };
+    const updateReducedMotion = (event: MediaQueryListEvent) => { reduced.current = event.matches; };
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress);
     window.addEventListener("pointermove", updatePointer, { passive: true });
+    media.addEventListener("change", updateReducedMotion);
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
       window.removeEventListener("pointermove", updatePointer);
+      media.removeEventListener("change", updateReducedMotion);
     };
   }, []);
 
   return (
     <div className="experience-canvas" aria-hidden="true">
-      <Canvas
-        camera={{ position: [0, 0, 8.8], fov: 42 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+      <Canvas camera={{ position: [0, 0, 8.8], fov: 42 }} dpr={[1, 1.35]} gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         onCreated={({ gl }) => {
           gl.setClearColor("#08090d", 0);
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.15;
-        }}
-      >
+        }}>
         <World progress={progress} pointer={pointer} reduced={reduced} />
       </Canvas>
     </div>
