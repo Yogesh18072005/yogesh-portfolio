@@ -1597,3 +1597,7 @@ body{min-width:0}
  .atmosphere-grid,.hero-grid-glow,.hero-art:before,.hero-art:after,.art-orb,.art-ring,.art-satellite{animation:none!important}
  .home-project,.content-panel,.project-row,.site-nav .nav-link{transition:none!important}
 }
+
+.home-page .hero-art .art-orb{
+  animation:sculptureFloat 7.5s ease-in-out infinite,sculptureTurn 26s ease-in-out infinite;
+}
