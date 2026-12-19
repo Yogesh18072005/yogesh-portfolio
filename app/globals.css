@@ -2757,3 +2757,39 @@ main.page-wrap:has(.capability-scene) .page-title em{
   .system-detail { grid-template-columns:1fr; gap:9px; }
   .system-example,.system-detail-output { grid-column:1; }
 }
+
+
+/* USABLE SCROLL MOTION: clear progress, readable reveals, no layout movement. */
+.home-reading-progress{
+  position:fixed;z-index:120;top:0;left:0;right:0;height:3px;
+  background:rgba(87,66,165,.10);pointer-events:none;
+}
+.home-reading-progress span{
+  display:block;width:100%;height:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;
+}
+html.has-home-scroll-effects .home-page [data-scroll-reveal]{
+  transition:opacity 420ms cubic-bezier(.2,.75,.25,1),transform 420ms cubic-bezier(.2,.75,.25,1);
+}
+html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed="true"]){
+  opacity:0;transform:translateY(22px);
+}
+.home-page .home-project[data-scroll-reveal],
+.home-page .approach-card[data-scroll-reveal]{transition-delay:0ms}
+.home-page .home-project:nth-child(2)[data-revealed="true"],
+.home-page .approach-card:nth-child(2)[data-revealed="true"]{transition-delay:80ms}
+.home-page .home-project:nth-child(3)[data-revealed="true"],
+.home-page .approach-card:nth-child(3)[data-revealed="true"]{transition-delay:160ms}
+.home-stage-indicator button{transition:color 180ms ease-out,background-color 180ms ease-out}
+.home-stage-indicator button:hover{background:var(--accent-soft)}
+.home-page a:focus-visible,.home-page button:focus-visible{
+  outline:3px solid var(--accent);outline-offset:4px;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-reading-progress span{transform:scaleX(0);transition:none}
+  html.has-home-scroll-effects .home-page [data-scroll-reveal],
+  html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed="true"]){
+    opacity:1;transform:none;transition:none;
+  }
+  .home-stage-indicator button{transition:none}
+}
