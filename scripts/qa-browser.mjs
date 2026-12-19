@@ -8,7 +8,7 @@ const sizes = [{ name: "desktop", width: 1440, height: 900 }, { name: "mobile", 
 const browser = await chromium.launch({ headless: true });
 const results = [];
 const parseColor = value => {
-  const match = value.match(/rgba?\(([^)]+)\)/);
+  const match = value.match(/rgba?\\(([^)]+)\\)/);
   if (!match) return null;
   const values = match[1].split(",").map(Number);
   return { rgb: values.slice(0, 3), alpha: values.length > 3 ? values[3] : 1 };
@@ -29,13 +29,14 @@ for (const size of sizes) {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const response = await page.goto(base + route, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
     await page.evaluate(async () => {
       for (let y=0; y<document.body.scrollHeight; y+=innerHeight*.8) {
         scrollTo(0,y);
         await new Promise(resolve=>setTimeout(resolve,60));
       }
       scrollTo(0,0);
-      await new Promise(resolve=>setTimeout(resolve,250));
+      await new Promise(resolve=>setTimeout(resolve,700));
     });
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     const audit = await page.evaluate(() => {
@@ -47,39 +48,49 @@ for (const size of sizes) {
         return style.display!=="none" && style.visibility!=="hidden" && opacity>0 && rect.width>0 && rect.height>0 && insidePage;
       };
       const elements=[...document.querySelectorAll("body *")].filter(element=>
-        [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim()) && (element.innerText||"").trim().length>0 && visible(element)
+        [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim()) &&
+        (element.innerText||"").trim().length>0 && visible(element)
       );
-      const text=elements.map(element=>{
-        const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+      const text=elements.flatMap(element=>{
+        const style=getComputedStyle(element);
         let opacity=1;
         for(let node=element;node&&node!==document.documentElement;node=node.parentElement) opacity*=Number(getComputedStyle(node).opacity);
-        const fill=style.color;
-        let gradientForeground=false;
+        let gradientColors=[];
+        const gradientNodes=[];
         for(let node=element;node&&node!==document.documentElement;node=node.parentElement){
           const ancestorStyle=getComputedStyle(node);
-          if(ancestorStyle.backgroundImage!=="none"&&(ancestorStyle.backgroundClip==="text"||ancestorStyle.webkitBackgroundClip==="text")) gradientForeground=true;
+          if(ancestorStyle.backgroundImage!=="none"&&(ancestorStyle.backgroundClip==="text"||ancestorStyle.webkitBackgroundClip==="text")){
+            gradientNodes.push(node);
+            const matches=[...ancestorStyle.backgroundImage.matchAll(/rgba?\\([^)]+\\)/g)];
+            gradientColors=matches.map(match=>match[0].match(/[\\d.]+/g).slice(0,3).map(Number));
+          }
         }
-        return {
-          text:(element.innerText||"").trim().slice(0,90),
-          tag:element.tagName.toLowerCase(),
-          className:typeof element.className==="string"?element.className:"",
-          fontSize:parseFloat(style.fontSize),
-          opacity,
-          weight:Number(style.fontWeight)||400,
-          color:fill,
-          opacity,
-          x:rect.left+scrollX,y:rect.top+scrollY,width:rect.width,height:rect.height,
-          gradientForeground
-        };
+        gradientNodes.forEach(node=>node.style.setProperty("background-image","none","important"));
+        const gradientForeground=gradientColors.length>0;
+        return [...element.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim()).map(node=>{
+          const range=document.createRange();
+          range.selectNodeContents(node);
+          const rect=range.getBoundingClientRect();
+          return {
+            text:node.textContent.trim().slice(0,90),
+            tag:element.tagName.toLowerCase(),
+            className:typeof element.className==="string"?element.className:"",
+            fontSize:parseFloat(style.fontSize),
+            weight:Number(style.fontWeight)||400,
+            color:style.color,
+            opacity,
+            x:rect.left+scrollX,y:rect.top+scrollY,width:rect.width,height:rect.height,
+            gradientForeground,gradientColors
+          };
+        });
       });
       const smallText=text.filter(item=>item.fontSize<12);
-      const gradientForeground=text.filter(item=>item.gradientForeground);
-      const style=document.createElement("style");
-      style.textContent="body *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}";
-      document.head.appendChild(style);
+      const hideText=document.createElement("style");
+      hideText.textContent="body *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}";
+      document.head.appendChild(hideText);
       return {
         text,smallText,
-        gradientForegroundCount:gradientForeground.length,
+        gradientForegroundCount:text.filter(item=>item.gradientForeground).length,
         scrollWidth:document.documentElement.scrollWidth,
         innerWidth,
         hamburgerVisible:!!document.querySelector(".site-nav-toggle")&&getComputedStyle(document.querySelector(".site-nav-toggle")).display!=="none"
@@ -88,25 +99,22 @@ for (const size of sizes) {
     const screenshot=PNG.sync.read(await page.screenshot({fullPage:true}));
     const contrastFailures=[];
     for(const item of audit.text){
-      if(item.gradientForeground) continue;
       const fg=parseColor(item.color);
-      if(!fg) continue;
-      const alpha=fg.alpha*item.opacity;
+      if(!item.gradientForeground&&!fg) continue;
+      const alpha=(fg?.alpha??1)*item.opacity;
       const threshold=item.fontSize>=24||(item.fontSize>=18.66&&item.weight>=700)?3:4.5;
-      const candidates=[.2,.5,.8].map(fraction=>[
-        item.x+item.width*fraction,
-        item.y+item.height*.5,
-      ]).filter(([x,y])=>x>=0&&x<screenshot.width&&y>=0&&y<screenshot.height);
-      const samples=candidates.map(([x,y])=>{
-        const px=Math.round(x),py=Math.round(y),index=(py*screenshot.width+px)*4;
+      const foregrounds=item.gradientForeground?item.gradientColors:[fg.rgb];
+      const samples=[.2,.5,.8].map(fraction=>{
+        const x=Math.max(0,Math.min(screenshot.width-1,Math.round(item.x+item.width*fraction)));
+        const y=Math.max(0,Math.min(screenshot.height-1,Math.round(item.y+item.height*.5)));
+        const index=(y*screenshot.width+x)*4;
         return [screenshot.data[index],screenshot.data[index+1],screenshot.data[index+2]];
       });
-      const foregrounds=item.gradientForeground?item.gradientColors:[fg.rgb];
       const minimum=Math.min(...samples.flatMap(bg=>foregrounds.map(color=>{
         const blended=color.map((channel,i)=>channel*alpha+bg[i]*(1-alpha));
         return contrastRatio(blended,bg);
       })));
-      if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,opacity:item.opacity,color:item.color,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize});
+      if(minimum<threshold) contrastFailures.push({text:item.text,tag:item.tag,className:item.className,color:item.color,opacity:item.opacity,ratio:Number(minimum.toFixed(2)),minimum:threshold,fontSize:item.fontSize,gradientColors:item.gradientColors});
     }
     results.push({
       route,viewport:size.name,status:response?.status(),
@@ -156,7 +164,7 @@ const hamburgerFocusReturned=await toggle.evaluate(el=>document.activeElement===
 await mobileContext.close();
 await page.goto(base+"/about",{waitUntil:"networkidle"});
 await page.keyboard.press("Tab");
-await page.waitForTimeout(160);
+await page.waitForTimeout(220);
 const skipLink=page.locator(".skip-link");
 const skipLinkVisible=await skipLink.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0);
 const inspect=page.locator(".inspect-panel-trigger").first();
@@ -166,6 +174,6 @@ const inspectOpens=await inspect.getAttribute("aria-expanded")==="true";
 console.log(JSON.stringify({results,keyboard:{dialogExists,ariaModal,focusInside,focusTrapHeld,enterNavigated,focusReturned,hamburgerOpened,hamburgerMenuVisible,hamburgerEscapeClosed,hamburgerFocusReturned,skipLinkVisible,inspectCollapsedByDefault,inspectOpens}},null,2));
 const failed=results.some(r=>r.status!==200||r.horizontalOverflow||r.sub12pxText.length||r.pixelSampledContrastFailures.length||r.axeViolations.length||r.pageErrors.length)||
   !dialogExists||ariaModal!=="true"||!focusInside||!focusTrapHeld||!enterNavigated||!focusReturned||!hamburgerOpened||!hamburgerMenuVisible||!hamburgerEscapeClosed||!hamburgerFocusReturned||!skipLinkVisible||!inspectCollapsedByDefault||!inspectOpens;
-if(failed)process.exitCode=1;
 await desktopContext.close();
 await browser.close();
+if(failed)process.exitCode=1;
