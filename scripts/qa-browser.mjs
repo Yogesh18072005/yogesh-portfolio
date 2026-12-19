@@ -101,7 +101,7 @@ for (const size of sizes) {
     for(const item of audit.text){
       const fg=parseColor(item.color);
       if(!item.gradientForeground&&!fg) continue;
-      const alpha=(fg?.alpha??1)*item.opacity;
+      const alpha=(item.gradientForeground?1:(fg?.alpha??1))*item.opacity;
       const threshold=item.fontSize>=24||(item.fontSize>=18.66&&item.weight>=700)?3:4.5;
       const foregrounds=item.gradientForeground?item.gradientColors:[fg.rgb];
       const samples=[.2,.5,.8].map(fraction=>{
