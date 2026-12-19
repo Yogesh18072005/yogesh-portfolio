@@ -12,11 +12,11 @@ await page.goto(base, { waitUntil: "networkidle" });
 for (const route of routes) {
   const label = route === "/about" ? "About" : route === "/projects" ? "Projects" : route === "/lab" ? "Tech Lab" : route === "/contact" ? "Contact" : "Build Notes";
   const link = page.locator(".site-nav-menu a").filter({ hasText: label }).first();
-  const start = await page.evaluate(() => performance.now());
+  const start = Date.now();
   await link.click();
   await page.waitForURL(url => url.pathname === route);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  const end = await page.evaluate(() => performance.now());
+  const end = Date.now();
   const fps = await page.evaluate(async () => {
     let frames = 0, running = true;
     const tick = () => { frames++; if (running) requestAnimationFrame(tick); };
