@@ -2095,7 +2095,7 @@ button,input,textarea,select{font:inherit}
 /* MOTION / RENDERING PERFORMANCE */
 .motion-reveal{opacity:1;transform:none}
 .motion-reveal[data-motion-state="hidden"]{opacity:0;transform:translateY(8px)}
-.motion-reveal[data-motion-state="visible"]{opacity:1;transform:translateY(0);transition:opacity 220ms ease-out,transform 220ms ease-out}
+.motion-reveal[data-motion-state="visible"]{opacity:1;transform:none;filter:none;transition:opacity 220ms ease-out,transform 220ms ease-out}
 .site-footer{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
