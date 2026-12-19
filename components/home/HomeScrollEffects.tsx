@@ -52,26 +52,14 @@ export default function HomeScrollEffects() {
             element.dataset.revealed = "true";
             if (!stageByElement.has(element)) observer?.unobserve(element);
           }
-        }
-
-        const readingLine = window.innerHeight * 0.42;
-        let activeElement: HTMLElement | null = null;
-        let nearestDistance = Number.POSITIVE_INFINITY;
-        for (const element of stageElements) {
-          const rect = element.getBoundingClientRect();
-          const distance = rect.top <= readingLine && rect.bottom >= readingLine
-            ? 0
-            : Math.min(Math.abs(rect.top - readingLine), Math.abs(rect.bottom - readingLine));
-          if (distance < nearestDistance) {
-            nearestDistance = distance;
-            activeElement = element;
+          if (entry.isIntersecting) {
+            const id = stageByElement.get(element);
+            if (id) setActiveStage(id);
           }
         }
-        const id = activeElement ? stageByElement.get(activeElement) : undefined;
-        if (id) setActiveStage(id);
       }, {
         root: null,
-        rootMargin: "-28% 0px -52% 0px",
+        rootMargin: "-35% 0px -55% 0px",
         threshold: 0,
       });
 
