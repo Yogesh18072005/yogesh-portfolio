@@ -2457,3 +2457,19 @@ button,input,textarea,select{font:inherit}
  [data-motion-state="hidden"],[data-motion-state="visible"]{opacity:1!important;transform:none!important;filter:none!important}
  .route-enter{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* Specificity corrections for legacy route selectors */
+.page-wrap .page-atmosphere{background:linear-gradient(135deg,#f7f8fc,#f1f2f8 60%,#fbf8f5)!important}
+.page-wrap .site-nav,.home-page .site-nav{
+ position:sticky!important;top:0!important;z-index:50!important;
+ background:rgba(255,255,255,.97)!important;
+ border-bottom:1px solid var(--border)!important;
+ box-shadow:0 5px 22px rgba(31,35,65,.045)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.home-page .home-hero{
+ background:linear-gradient(115deg,#f7f8fc 0%,#f0eff8 62%,#f8f5f2 100%)!important;
+}
+.page-wrap:before,.page-wrap:after{opacity:.08!important;filter:none!important;pointer-events:none!important}
+.page-wrap .page-hero:after{opacity:.1!important;filter:none!important;box-shadow:none!important}
