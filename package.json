@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "qa:browser": "node scripts/qa-browser.mjs",
+    "qa:contrast": "node scripts/qa-browser.mjs",
+    "qa:a11y": "node scripts/qa-browser.mjs",
+    "qa:perf": "node scripts/qa-perf.mjs",
+    "qa:lighthouse": "node scripts/qa-lighthouse.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -22,7 +27,10 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-config-next": "^15.5.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@axe-core/playwright": "^4.10.2",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.56.1"
   },
   "overrides": {
     "postcss": "^8.5.23"
