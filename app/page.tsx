@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HomeSystemVisual from "@/components/home/HomeSystemVisual";
+import HomeScrollEffects from "@/components/home/HomeScrollEffects";
 
 
 const projects = [
@@ -41,14 +42,15 @@ const principles = [
 export default function Home() {
   return (
     <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
+      <HomeScrollEffects />
       <SiteNav />
 
-      <section className="home-hero">
+      <section className="home-hero" data-scroll-stage="understand">
         <div className="hero-grid-glow" />
         <div className="hero-copy">
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
           <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
-          <h1>Ideas deserve<br />more than <em>ordinary.</em><br /><span>They deserve engineering.</span></h1>
+          <h1><span className="hero-word" style={{ animationDelay: "0ms" }}>Ideas</span>{" "}<span className="hero-word" style={{ animationDelay: "55ms" }}>deserve</span><br /><span className="hero-word" style={{ animationDelay: "110ms" }}>more</span>{" "}<span className="hero-word" style={{ animationDelay: "165ms" }}>than</span>{" "}<em><span className="hero-word" style={{ animationDelay: "220ms" }}>ordinary.</span></em><br /><span className="hero-word" style={{ animationDelay: "275ms" }}>They</span>{" "}<span className="hero-word" style={{ animationDelay: "330ms" }}>deserve</span>{" "}<span className="hero-word" style={{ animationDelay: "385ms" }}>engineering.</span></h1>
           <p className="hero-summary">I’m Yogesh Chhikara — a computer science student building full-stack software and practical AI/ML workflows.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
@@ -61,13 +63,13 @@ export default function Home() {
         <HomeSystemVisual />
       </section>
 
-      <section className="home-strip" aria-label="Areas of interest">
+      <section className="home-strip" aria-label="Areas of interest" data-scroll-stage="connect" data-scroll-reveal>
         <div><span className="strip-number">01</span><strong>Build</strong><small>PRODUCTS WITH PURPOSE</small></div>
         <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
         <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
       </section>
 
-      <section className="featured-home">
+      <section className="featured-home" data-scroll-stage="build" data-scroll-reveal>
         <div className="section-topline"><span>SELECTED WORK / PROJECTS</span><Link href="/projects">EXPLORE ALL PROJECTS <ArrowUpRight size={14} /></Link></div>
         <div className="featured-heading">
           <h2>Proof of<br /><em>curiosity.</em></h2>
@@ -85,7 +87,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-invite">
+      <section className="home-invite" data-scroll-stage="evaluate" data-scroll-reveal>
         <div className="approach-heading">
           <div className="approach-title">
             <span className="eyebrow">THE ENGINEERING APPROACH</span>
