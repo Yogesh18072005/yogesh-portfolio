@@ -1062,3 +1062,70 @@ body{background:linear-gradient(135deg,#fbfbff 0%,#f2f1f8 52%,#fff8f3 100%)!impo
 @keyframes pageSectionResolve{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.atmosphere-orb,.home-page .hero-copy,.home-page .hero-art,.home-page .hero-grid-glow,.page-wrap .page-hero,.page-wrap .page-body>*{animation:none!important}}
 @media(max-width:650px){.site-brand>span:last-child{font-size:10px;letter-spacing:.55px}}
+
+
+/* ROUTED PAGE WIDTH FIX — prevent legacy scene styles from causing horizontal overflow. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+.page-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0 auto;
+  overflow-x:clip;
+  isolation:isolate;
+}
+.page-wrap>*{min-width:0;max-width:100%}
+.page-wrap>.site-nav{
+  width:100%;
+  max-width:100%;
+  margin-inline:auto;
+  padding-inline:clamp(20px,5.1vw,90px);
+}
+.page-wrap .page-hero{
+  display:flex;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:clamp(66px,8vw,112px) clamp(24px,8vw,140px) 62px;
+  align-items:flex-start;
+}
+.page-wrap .page-kicker,
+.page-wrap .page-title,
+.page-wrap .page-lede{width:100%;max-width:min(100%,900px);min-width:0}
+.page-wrap .page-title{overflow-wrap:anywhere}
+.page-wrap .page-lede{font-size:clamp(14px,1.15vw,17px);line-height:1.8;overflow-wrap:anywhere}
+.page-wrap .page-body{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:clamp(38px,5vw,76px) clamp(24px,8vw,140px);
+}
+.page-wrap .about-grid{
+  width:100%;
+  max-width:1320px;
+  min-width:0;
+  margin-inline:auto;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+}
+.page-wrap .content-panel,
+.page-wrap .projects-list,
+.page-wrap .project-row,
+.page-wrap .project-detail{min-width:0;max-width:100%}
+.page-wrap .content-panel p,
+.page-wrap .project-row p{overflow-wrap:anywhere}
+.page-wrap .projects-list{width:100%;max-width:1320px;margin-inline:auto}
+.page-wrap .project-row{grid-template-columns: minmax(64px,100px) minmax(0,1fr) 28px}
+.page-wrap .project-row>div{min-width:0}
+.page-wrap .contact-panel{width:100%;max-width:900px;margin-inline:auto}
+@media(max-width:760px){
+ .page-wrap>.site-nav{padding-inline:18px}
+ .page-wrap .page-hero{padding:62px 22px 44px}
+ .page-wrap .page-body{padding:38px 20px 60px}
+ .page-wrap .about-grid{grid-template-columns:minmax(0,1fr)}
+ .page-wrap .project-row{grid-template-columns:58px minmax(0,1fr) 18px}
+}
