@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HomeSystemVisual from "@/components/home/HomeSystemVisual";
+import HomeIdentityAnimation from "@/components/home/HomeIdentityAnimation";
 import HomeScrollEffects from "@/components/home/HomeScrollEffects";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
 
@@ -64,29 +65,8 @@ export default function Home() {
           <div className="hero-footnote"><span>01 / 05</span><span>FROM PROBLEM DEFINITION TO TESTED PRODUCT</span></div>
         </div>
 
-        <div className="hero-art" aria-label="An example video workflow, from research through final review">
-          <div className="hero-workflow-card">
-            <div className="hero-workflow-head">
-              <span><i /> A VIDEO, FROM IDEA TO REVIEW</span>
-              <b>WORKFLOW / 01</b>
-            </div>
-            <div className="hero-workflow-body">
-              <div className="workflow-source">
-                <span className="workflow-source-icon">01</span>
-                <div><b>Start with an idea</b><small>Choose a topic worth explaining</small></div>
-              </div>
-              <div className="workflow-route" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-              <div className="workflow-stages">
-                <div className="workflow-stage stage-done"><span>02</span><b>Research</b><small>Find useful facts</small></div>
-                <div className="workflow-stage stage-done"><span>03</span><b>Script</b><small>Shape the story</small></div>
-                <div className="workflow-stage stage-active"><span>04</span><b>Voice & visuals</b><small>Make it engaging</small></div>
-                <div className="workflow-stage"><span>05</span><b>Render</b><small>Put it together</small></div>
-                <div className="workflow-stage"><span>06</span><b>Review</b><small>Check the result</small></div>
-              </div>
-            </div>
-            <div className="hero-workflow-foot"><span>ONE CONNECTED PROCESS</span><strong>IDEA <i /> FINISHED VIDEO</strong></div>
-          </div>
-          <p className="hero-art-caption">A REAL EXAMPLE FROM AUTOTUBEAI</p>
+        <div className="hero-art">
+          <HomeIdentityAnimation />
         </div>
       </section>
 
