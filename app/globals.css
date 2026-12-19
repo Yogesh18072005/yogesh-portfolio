@@ -740,7 +740,7 @@ body{background:#08090d;color:var(--ink)}
 .page-wrap .lab-shell{border:1px solid rgba(255,255,255,.12);background:rgba(15,16,25,.82);box-shadow:0 30px 90px rgba(0,0,0,.24);backdrop-filter:blur(18px)}
 .page-wrap .lab-sidebar button[aria-selected=true]{color:#d6ff76;background:linear-gradient(90deg,rgba(214,255,118,.12),transparent);border-left:2px solid #d6ff76}
 .page-wrap .lab-main{background:radial-gradient(ellipse at 80% 0%,rgba(184,161,255,.09),transparent 52%)}
-@media(max-width:760px){.page-hero:after{opacity:.4;right:22px;top:12%}.atmosphere-orb{width:85vw;filter:blur(75px)}}
+@media(max-width:760px){.page-hero:after{opacity:.4;right:22px;top:12%}.atmosphere-orb{width:min(58vw,640px);filter:blur(48px)}}
 @media(prefers-reduced-motion:reduce){.art-orb,.art-ring,.home-hero:before,.page-hero:after{animation:none!important}}
 
 
