@@ -156,7 +156,7 @@ export default function HomeScrollEffects() {
             <path d="m1085 225 12 12 22-27M1135 225h90" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         </svg>
-        <div className="home-tech-caption"><span>LIVE SYSTEM VIEW</span><b>IDEA <i /> SYSTEM <i /> PRODUCT</b></div>
+        <div className="home-tech-caption"><span>SCROLL-DRIVEN VISUAL</span><b>IDEA <i /> SYSTEM <i /> PRODUCT</b></div>
       </div>
       <div className="home-reading-progress" aria-hidden="true"><span ref={progressRef} /></div>
     </>
