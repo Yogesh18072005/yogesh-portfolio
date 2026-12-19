@@ -13,7 +13,8 @@
     "qa:contrast": "node scripts/qa-browser.mjs",
     "qa:a11y": "node scripts/qa-browser.mjs",
     "qa:perf": "node scripts/qa-perf.mjs",
-    "qa:lighthouse": "node scripts/qa-lighthouse.mjs"
+    "qa:lighthouse": "node scripts/qa-lighthouse.mjs",
+    "qa:static": "node scripts/qa-static.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
