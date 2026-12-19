@@ -1,0 +1,3 @@
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
+export default function PageAtmosphere(){const reduced=useReducedMotion();return <div className="page-atmosphere" aria-hidden="true"><div className="atmosphere-grid"/><motion.div className="atmosphere-orb atmosphere-orb-one" animate={reduced?{}:{x:[0,38,-16,0],y:[0,-26,22,0],scale:[1,1.12,.94,1]}} transition={{duration:22,repeat:Infinity,ease:"easeInOut"}}/><motion.div className="atmosphere-orb atmosphere-orb-two" animate={reduced?{}:{x:[0,-30,24,0],y:[0,22,-18,0],scale:[1,.92,1.08,1]}} transition={{duration:27,repeat:Infinity,ease:"easeInOut"}}/><div className="atmosphere-scanline"/></div>}
