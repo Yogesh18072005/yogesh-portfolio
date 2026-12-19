@@ -2667,3 +2667,13 @@ html.has-home-scroll-effects .home-page [data-scroll-reveal]:not([data-revealed=
 .home-project.lime{--accent:#536d1d}
 
 .page-wrap:not(:has(.capability-scene)) .page-title em{background:linear-gradient(105deg,#49338f 0%,#326c8a 58%,#a94425 100%)}
+
+/* Page-title emphasis uses a solid accessible accent rather than transparent fill. */
+main.page-wrap:not(:has(.capability-scene)) .page-title em,
+main.page-wrap:has(.capability-scene) .page-title em{
+  background:none;
+  background-clip:border-box;
+  -webkit-background-clip:border-box;
+  color:var(--accent-strong);
+  -webkit-text-fill-color:var(--accent-strong);
+}
