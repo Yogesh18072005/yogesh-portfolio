@@ -90,7 +90,7 @@ export default function Home() {
       <section className="hero-scene scene-section" id="top">
         <div className="hero-content content-shell">
           <motion.div className="eyebrow" initial={reduceMotion ? false : "hidden"} animate="visible" variants={reveal}>
-            <span className="status-pulse" /> COMPUTER SCIENCE STUDENT <span className="eyebrow-rule" /> INDIA
+            <span className="status-pulse" /> COMPUTER SCIENCE STUDENT <span className="eyebrow-rule" /> CREATIVE TECHNOLOGIST <span className="eyebrow-rule" /> INDIA
           </motion.div>
           <motion.h1 initial={reduceMotion ? false : "hidden"} animate="visible" transition={{ delay: 0.12 }} variants={reveal}>
             I build at the<br />intersection of <span className="gradient-type">code</span><br />& intelligence<span className="heading-period">.</span>
@@ -109,6 +109,7 @@ export default function Home() {
           </motion.div>
         </div>
         <div className="hero-orbit-label"><span>FIELD / 001</span><b>IDEAS IN MOTION</b><i /></div>
+        <div className="hero-coordinate" aria-hidden="true"><span>BUILD / EXPLORE / REPEAT</span><strong>DESIGN × ENGINEERING</strong></div>
         <div className="hero-world-hint"><span className="hint-line" /> SCROLL TO EXPLORE THE WORLD <ArrowDown size={13} /></div>
         <div className="hero-side-note">ENGINEERING<br />MEETS IMAGINATION</div>
       </section>
