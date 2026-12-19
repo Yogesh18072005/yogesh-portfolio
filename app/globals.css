@@ -1129,3 +1129,35 @@ body{min-width:0}
  .page-wrap .about-grid{grid-template-columns:minmax(0,1fr)}
  .page-wrap .project-row{grid-template-columns:58px minmax(0,1fr) 18px}
 }
+
+
+/* Routed-page audit: stack hero elements vertically instead of letting flex
+   place the kicker, title and lede in one overflowing row. */
+.page-wrap .page-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:0;
+  box-sizing:border-box;
+}
+.page-wrap .page-hero>*{flex:0 1 auto;min-width:0}
+.page-wrap .page-kicker{margin:0 0 28px}
+.page-wrap .page-title{margin:0 0 24px;line-height:1.04}
+.page-wrap .page-lede{margin:0;max-width:760px}
+.page-wrap .back-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 30px}
+.page-wrap .page-body{box-sizing:border-box}
+.page-wrap .about-grid{display:grid;align-items:stretch;gap:24px}
+.page-wrap .content-panel{box-sizing:border-box;overflow-wrap:anywhere}
+.page-wrap .projects-list{display:grid;gap:18px}
+.page-wrap .project-row{display:grid;align-items:center;gap:22px;box-sizing:border-box}
+.page-wrap .project-detail{display:grid;grid-template-columns:minmax(150px,.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.page-wrap .detail-logo{display:grid;place-items:center;min-width:0}
+.page-wrap .contact-panel{box-sizing:border-box}
+.page-wrap .site-footer{width:100%;max-width:100%;box-sizing:border-box}
+@media(max-width:760px){
+ .page-wrap .page-kicker{margin-bottom:20px}
+ .page-wrap .page-title{margin-bottom:18px}
+ .page-wrap .project-detail{grid-template-columns:minmax(0,1fr)}
+ .page-wrap .detail-logo{min-height:120px}
+}
