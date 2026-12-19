@@ -4,14 +4,15 @@ import { useEffect, useRef } from "react";
 
 const stages = [
   { id: "understand", label: "Understand" },
-  { id: "connect", label: "Connect" },
+  { id: "plan", label: "Plan" },
   { id: "build", label: "Build" },
-  { id: "evaluate", label: "Evaluate" },
+  { id: "improve", label: "Test & improve" },
 ];
 
 export default function HomeScrollEffects() {
   const atmosphereRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -83,8 +84,7 @@ export default function HomeScrollEffects() {
       );
 
       observer = new IntersectionObserver((entries) => {
-        let nearestStage: IntersectionObserverEntry | null = null;
-        const readingLine = window.innerHeight * 0.375;
+        const readingLine = window.innerHeight * 0.42;
 
         for (const entry of entries) {
           const element = entry.target as HTMLElement;
@@ -93,19 +93,24 @@ export default function HomeScrollEffects() {
             if (!stageByElement.has(element)) observer?.unobserve(element);
           }
 
-          if (stageByElement.has(element) && entry.isIntersecting) {
-            const distance = Math.abs(entry.boundingClientRect.top - readingLine);
-            const nearestDistance = nearestStage
-              ? Math.abs(nearestStage.boundingClientRect.top - readingLine)
-              : Number.POSITIVE_INFINITY;
-            if (distance < nearestDistance) nearestStage = entry;
-          }
         }
 
-        if (nearestStage) {
-          const id = stageByElement.get(nearestStage.target as HTMLElement);
-          if (id) setActiveStage(id);
+        // Re-check every stage's current position. Observer entries contain only
+        // elements whose intersection changed, not every section on screen.
+        let activeElement: HTMLElement | null = null;
+        let nearestDistance = Number.POSITIVE_INFINITY;
+        for (const element of stageElements) {
+          const rect = element.getBoundingClientRect();
+          const distance = rect.top <= readingLine && rect.bottom >= readingLine
+            ? 0
+            : Math.min(Math.abs(rect.top - readingLine), Math.abs(rect.bottom - readingLine));
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            activeElement = element;
+          }
         }
+        const id = activeElement ? stageByElement.get(activeElement) : undefined;
+        if (id) setActiveStage(id);
       }, {
         root: null,
         rootMargin: "-28% 0px -52% 0px",
@@ -116,11 +121,22 @@ export default function HomeScrollEffects() {
       revealElements.forEach((element) => observer?.observe(element));
     };
 
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
     startEffects();
     motionPreference.addEventListener("change", startEffects);
 
     return () => {
       motionPreference.removeEventListener("change", startEffects);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
       observer?.disconnect();
       document.documentElement.classList.remove("has-home-scroll-effects");
     };
@@ -136,6 +152,7 @@ export default function HomeScrollEffects() {
   return (
     <>
       <div ref={atmosphereRef} className="home-scroll-atmosphere" aria-hidden="true" />
+      <div className="home-reading-progress" aria-hidden="true"><span ref={progressRef} /></div>
       <nav ref={indicatorRef} className="home-stage-indicator" aria-label="Home page stages">
         <ol>
           {stages.map((stage) => (
