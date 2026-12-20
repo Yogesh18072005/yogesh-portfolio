@@ -1,16 +1,16 @@
 "use client";
 
-import { Children, cloneElement, isValidElement, type ReactNode, type CSSProperties } from "react";
+import { Children, cloneElement, isValidElement, type ReactNode, type CSSProperties, type HTMLAttributes } from "react";
 
 function readText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(readText).join("");
-  if (isValidElement<{ children?: ReactNode }>(node)) return readText(node.props.children);
+  if (isValidElement<HTMLAttributes<HTMLElement> & { children?: ReactNode }>(node)) return node.type === "br" ? " " : readText(node.props.children);
   return "";
 }
 
 function animateNode(node: ReactNode): ReactNode {
-  if (!isValidElement<{ children?: ReactNode; className?: string }>(node)) return node;
+  if (!isValidElement<HTMLAttributes<HTMLElement> & { children?: ReactNode; className?: string }>(node)) return node;
   const className = node.props.className ?? "";
   if (className.split(" ").includes("hero-word") && typeof node.props.children === "string") {
     const word = node.props.children;
