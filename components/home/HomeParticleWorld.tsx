@@ -48,9 +48,8 @@ function robotPoint(i: number): Vec3 {
   if (band === 7) {
     const side = n % 2 ? 1 : -1;
     const t = seeded(n + 80);
-    return shellPoint(n, total, 0.10, 0.15, 0.12, 0.88 + t * 0.08).x
-      ? { ...shellPoint(n, total, 0.10, 0.15, 0.12, 0.88), x: side * (0.66 + Math.abs(shellPoint(n, total, 0.10, 0.15, 0.12, 0.88).x)) }
-      : { x: side * 0.7, y: 0.88, z: 0 };
+    const joint = shellPoint(n, total, 0.10, 0.15, 0.12, 0.88 + t * 0.08);
+    return { ...joint, x: side * (0.66 + Math.abs(joint.x)) };
   }
   if (band === 8) {
     const side = n % 2 ? 1 : -1;
@@ -162,7 +161,7 @@ export default function HomeParticleWorld() {
       const focal = Math.min(width, height) * (mobile ? 0.92 : 1.02);
       const centerX = width * (mobile ? 0.5 : 0.73) + (pointerX - width * 0.5) * 0.012;
       const centerY = height * 0.52 + (pointerY - height * 0.5) * 0.01;
-      const scale = Math.min(width, height) * (mobile ? 0.30 : 0.36);
+      const scale = Math.min(width, height) * (mobile ? 0.62 : 0.78);
       const projected: Array<{ x: number; y: number; z: number; size: number; alpha: number; hue: number }> = [];
 
       for (let i = 0; i < particles.length; i++) {
