@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HomeParticleWorld from "@/components/home/HomeParticleWorld";
-import HomeScrollEffects from "@/components/home/HomeScrollEffects";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
 
 
@@ -42,7 +41,6 @@ const projects = [
 export default function Home() {
   return (
     <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
-      <HomeScrollEffects />
       <HomeParticleWorld />
       <SiteNav />
 
@@ -61,7 +59,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-focus" data-scroll-stage="plan" data-scroll-reveal>
+      <section className="home-focus" data-scroll-stage="plan">
         <div className="section-topline"><span>WHAT I EXPLORE</span><span>INTERESTS / 02</span></div>
         <h2>I like understanding how things work — <em>then making them useful.</em></h2>
         <div className="focus-words" aria-label="Areas of interest">
@@ -72,7 +70,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="featured-home" data-scroll-stage="build" data-scroll-reveal>
+      <section className="featured-home" data-scroll-stage="build">
         <div className="section-topline"><span>SELECTED WORK / PROJECTS</span><Link href="/projects">EXPLORE ALL PROJECTS <ArrowUpRight size={14} /></Link></div>
         <div className="featured-heading">
           <h2>Proof of<br /><em>curiosity.</em></h2>
@@ -80,7 +78,7 @@ export default function Home() {
         </div>
         <div className="home-project-grid">
           {projects.map((project, index) => (
-            <Link href={project.href} className={"home-project " + project.tone} key={project.name} data-scroll-reveal>
+            <Link href={project.href} className={"home-project " + project.tone} key={project.name}>
               <div className="home-project-top"><span>0{index + 1} / SELECTED BUILD</span><ArrowUpRight size={18} /></div>
               <div className="home-project-logo"><Image src={project.logo} alt={project.name + " logo"} width={74} height={74} /></div>
               <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p><span className="home-project-proof">{project.proof}</span></div>
@@ -90,7 +88,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-invite home-potential" data-scroll-stage="improve" data-scroll-reveal>
+      <section className="home-invite home-potential" data-scroll-stage="improve">
         <div className="approach-heading">
           <div className="approach-title">
             <span className="eyebrow">WHAT COMES NEXT</span>
