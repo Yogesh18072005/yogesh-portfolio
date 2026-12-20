@@ -84,7 +84,7 @@ function drawRobot(ctx:CanvasRenderingContext2D,cx:number,cy:number,scale:number
   ctx.beginPath();ctx.moveTo(19,-5);ctx.lineTo(36,-13);ctx.moveTo(19,5);ctx.lineTo(36,13);ctx.stroke();ctx.restore();
   // External status lights and service fasteners.
   for(const x of [-62,62]){ctx.beginPath();ctx.arc(x,174,3,0,TAU);ctx.fillStyle="#e58a48";ctx.fill();}
-  for(let y=0;y<4;y++)for(let x=0;x<3;x++){ctx.beginPath();ctx.arc(-48+x*48,195+y*0,1.6,0,TAU);ctx.fillStyle="rgba(226,233,237,.55)";ctx.fill();}
+  for(let x=0;x<3;x++){ctx.beginPath();ctx.arc(-48+x*48,195,1.6,0,TAU);ctx.fillStyle="rgba(226,233,237,.55)";ctx.fill();}
   // Stage-specific task cues are purely mechanical; no labels or floating UI.
   if(stage===0){ctx.save();ctx.translate(0,-64);ctx.rotate(headTurn);ctx.strokeStyle="rgba(229,138,72,.32)";ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(0,-4,76, -.5,.5);ctx.stroke();ctx.restore();}
   if(stage===1){ctx.strokeStyle="rgba(229,138,72,.55)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,102);ctx.lineTo(-68,122);ctx.lineTo(-59,145);ctx.stroke();}
@@ -121,9 +121,9 @@ export default function HomeParticleWorld(){
       // The complete robot is present on the initial frame; scroll changes its task, never its existence.
       const mobile=w<720,scale=Math.min(h*.78/520,(w*(mobile?.88:.48))/400);
       const cx=w*(mobile?.72:.76)+(pointerX-w*.5)*.006,cy=h*.53+(pointerY-h*.5)*.004;
-      drawRobot(ctx,cx,cy,scale,stage,time);
+      drawRobot(ctx,cx,cy,scale,Math.round(stage),time);
     };
-    const animate=(time:number)=>{raf=0;if(time-last<16&&!reduced.matches){raf=requestAnimationFrame(animate);return;}last=time;stage=reduced.matches?scrollTarget:mix(stage,scrollTarget,.075);draw(time);if(!reduced.matches&&(Math.abs(stage-scrollTarget)>.002||true))raf=requestAnimationFrame(animate);};
+    const animate=(time:number)=>{raf=0;if(time-last<32&&!reduced.matches){raf=requestAnimationFrame(animate);return;}last=time;stage=reduced.matches?scrollTarget:mix(stage,scrollTarget,.075);draw(time);if(!reduced.matches&&(Math.abs(stage-scrollTarget)>.002||true))raf=requestAnimationFrame(animate);};
     const onPointer=(e:PointerEvent)=>{pointerX=e.clientX;pointerY=e.clientY;if(!raf)raf=requestAnimationFrame(animate);};
     resize();updateStage();
     window.addEventListener("scroll",updateStage,{passive:true});window.addEventListener("resize",resize);window.addEventListener("pointermove",onPointer,{passive:true});
