@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 type Point = { x: number; y: number };
-const COUNT = 620;
+const COUNT = 980;
 
 function sampleScene(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void): Point[] {
   const canvas = document.createElement("canvas");
@@ -33,15 +33,38 @@ function sampleScene(draw: (ctx: CanvasRenderingContext2D, w: number, h: number)
 }
 
 function scenes() {
-  const identity = sampleScene((ctx, w) => {
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "800 112px Arial";
-    ctx.fillText("YOGESH", w / 2, 300);
-    ctx.font = "600 54px Arial";
-    ctx.fillText("CHHIKARA", w / 2, 390);
+  const identity = sampleScene((ctx) => {
+    // A luminous idea-core: layered crystalline petals converging on a bright centre.
+    // It represents curiosity turning into a connected technical idea, not a name/logo.
+    ctx.lineWidth = 5;
+    const cx = 450, cy = 350;
+    for (let ring = 0; ring < 4; ring++) {
+      const rx = 92 + ring * 38;
+      const ry = 118 + ring * 25;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, (ring - 1.5) * 0.22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      const x1 = cx + Math.cos(angle) * 58;
+      const y1 = cy + Math.sin(angle) * 76;
+      const x2 = cx + Math.cos(angle + 0.38) * 255;
+      const y2 = cy + Math.sin(angle + 0.38) * 205;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(cx + Math.cos(angle + 0.8) * 330, cy + Math.sin(angle + 0.8) * 260, x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x2, y2, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.beginPath();
-    ctx.moveTo(190, 465); ctx.lineTo(710, 465); ctx.stroke();
+    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+    ctx.stroke();
   });
   const network = sampleScene((ctx) => {
     const nodes = [
@@ -127,7 +150,7 @@ export default function HomeParticleWorld() {
       const p = Math.max(0,Math.min(maxScene,progress));
       const a = Math.floor(p), b = Math.min(maxScene,a+1), mix = p-a;
       const left = width > 760 ? width*0.72 : width*0.5;
-      const scale = Math.min(width*0.00083, height*0.0009, 0.82);
+      const scale = Math.min(width*0.00096, height*0.00102, 0.94);
       const originX = left - 450*scale;
       const originY = height*0.5 - 350*scale;
       const s1=shapes[a], s2=shapes[b];
@@ -144,10 +167,10 @@ export default function HomeParticleWorld() {
         const repel=distance<90 && !reduced.matches ? (90-distance)/90*8 : 0;
         const angle=Math.atan2(y-pointer.y,x-pointer.x);
         const px=particle.x+Math.cos(angle)*repel, py=particle.y+Math.sin(angle)*repel;
-        const alpha=0.32 + (i%5)*0.085;
-        ctx.fillStyle = i%7===0 ? `rgba(118,87,216,${alpha})` : `rgba(50,108,138,${alpha})`;
+        const alpha=0.62 + (i%5)*0.075;
+        ctx.fillStyle = i%6===0 ? `rgba(105,65,210,${alpha})` : `rgba(26,78,112,${alpha})`;
         ctx.beginPath();
-        ctx.arc(px,py, i%11===0?2.1:1.25,0,Math.PI*2);
+        ctx.arc(px,py, i%9===0?2.8:1.8,0,Math.PI*2);
         ctx.fill();
       }
       canvas.dataset.scene = String(Math.round(p));
