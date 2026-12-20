@@ -2,237 +2,166 @@
 
 import { useEffect, useRef } from "react";
 
-type Point3 = { x: number; y: number; z: number; size: number; phase: number; hue: number };
-type Vec3 = { x: number; y: number; z: number };
-const COUNT = 1450;
+type V3 = { x: number; y: number; z: number };
+type Particle = V3 & { size: number; phase: number; kind: number; seed: number };
+const COUNT = 2600;
 const TAU = Math.PI * 2;
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const seeded = (n: number) => {
-  const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
+const rand = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-function shellPoint(i: number, total: number, rx: number, ry: number, rz: number, yOffset = 0): Vec3 {
-  const u = (i + 0.5) / total;
-  const v = seeded(i + total * 3);
-  const y = 1 - 2 * u;
-  const ring = Math.sqrt(Math.max(0, 1 - y * y));
-  const angle = i * 2.399963229728653 + v * 0.12;
-  return { x: Math.cos(angle) * ring * rx, y: y * ry + yOffset, z: Math.sin(angle) * ring * rz };
+function ellipsoid(i: number, total: number, rx: number, ry: number, rz: number, y0 = 0, z0 = 0): V3 {
+  const u = (i + .5) / total, y = 1 - 2 * u, r = Math.sqrt(Math.max(0, 1 - y * y));
+  const a = i * 2.3999632297 + rand(i + total) * .05;
+  return { x: Math.cos(a) * r * rx, y: y * ry + y0, z: Math.sin(a) * r * rz + z0 };
 }
-
-function linePoint(i: number, total: number, a: Vec3, b: Vec3, spread = 0.012): Vec3 {
-  const t = (i + seeded(i + 91) * 0.8) / total;
-  return {
-    x: mix(a.x, b.x, t) + (seeded(i + 4) - 0.5) * spread,
-    y: mix(a.y, b.y, t) + (seeded(i + 8) - 0.5) * spread,
-    z: mix(a.z, b.z, t) + (seeded(i + 12) - 0.5) * spread,
-  };
+function segment(i: number, total: number, a: V3, b: V3, spread = .01): V3 {
+  const t = (i + rand(i + 93) * .8) / total;
+  return { x: mix(a.x,b.x,t)+(rand(i+3)-.5)*spread, y: mix(a.y,b.y,t)+(rand(i+7)-.5)*spread, z: mix(a.z,b.z,t)+(rand(i+11)-.5)*spread };
 }
-
-function robotPoint(i: number): Vec3 {
-  const band = i % 10;
-  const n = Math.floor(i / 10);
-  const total = Math.ceil(COUNT / 10);
-  if (band <= 3) return shellPoint(n, total, 0.37, 0.34, 0.27, -0.30); // head shell
-  if (band === 4) return shellPoint(n, total, 0.29, 0.15, 0.23, -0.58); // jaw
-  if (band === 5) return shellPoint(n, total, 0.43, 0.36, 0.22, 0.47); // shoulders / torso
-  if (band === 6) {
-    const side = n % 2 ? 1 : -1;
-    const t = seeded(n + 40);
-    const a = { x: side * 0.34, y: 0.36, z: 0 };
-    const b = { x: side * (0.68 + t * 0.06), y: 0.88 - t * 0.24, z: 0.02 };
-    return linePoint(n, total, a, b, 0.12);
-  }
-  if (band === 7) {
-    const side = n % 2 ? 1 : -1;
-    const t = seeded(n + 80);
-    const joint = shellPoint(n, total, 0.10, 0.15, 0.12, 0.88 + t * 0.08);
-    return { ...joint, x: side * (0.66 + Math.abs(joint.x)) };
-  }
-  if (band === 8) {
-    const side = n % 2 ? 1 : -1;
-    const eye = { x: side * 0.145, y: -0.30, z: 0.255 };
-    const angle = seeded(n + 130) * TAU;
-    return { x: eye.x + Math.cos(angle) * 0.065, y: eye.y + Math.sin(angle) * 0.047, z: eye.z + 0.018 };
-  }
-  const angle = seeded(n + 180) * TAU;
-  return { x: Math.cos(angle) * 0.13, y: -0.49 + Math.sin(angle) * 0.025, z: 0.265 };
+function ringPoint(i: number, total: number, rx: number, ry: number, y: number, z: number, wobble = 0): V3 {
+  const a = i / total * TAU;
+  return { x: Math.cos(a) * (rx + Math.sin(a * 7) * wobble), y: y + Math.sin(a) * ry, z: z + Math.cos(a * 3) * wobble };
 }
-
-function activePoint(i: number): Vec3 {
-  const p = robotPoint(i);
-  // Fine neural traces radiate from the temples and chest once the robot wakes.
-  if (i % 10 === 8 || i % 10 === 9) return { ...p, z: p.z + 0.045 };
-  const t = seeded(i + 701);
-  if (t > 0.72) {
-    const side = i % 2 ? 1 : -1;
-    const a = { x: side * 0.18, y: -0.28, z: 0.25 };
-    const b = { x: side * (0.32 + t * 0.28), y: 0.18 + t * 0.55, z: 0.12 };
-    return linePoint(i, COUNT, a, b, 0.018);
+function machinePoint(i: number): V3 {
+  const group = i % 13, n = Math.floor(i / 13), total = Math.ceil(COUNT / 13), r = rand(n + group * 191);
+  // Layered titanium cranial shell and rear armour.
+  if (group < 4) {
+    const p = ellipsoid(n, total, .39, .47, .30, -.22, -.02);
+    const plate = group * .012;
+    return { x: p.x * (1 + plate), y: p.y, z: p.z - .035 };
+  }
+  // Open, exposed internal chassis: a crown-to-neck structural spine.
+  if (group === 4) return segment(n,total,{x:0,y:-.02,z:.23},{x:0,y:-.93,z:.12},.045);
+  // Central neural core: dense, layered orange particle volume.
+  if (group === 5 || group === 6) {
+    const p = ellipsoid(n,total,.205,.205,.19,.015,.205);
+    return { x:p.x, y:p.y, z:p.z };
+  }
+  // Precision sensor aperture and concentric titanium retaining rings.
+  if (group === 7) return ringPoint(n,total,.255,.155,-.23,.268,.008);
+  if (group === 8) return ringPoint(n,total,.305,.205,-.23,.205,.012);
+  // Paired side actuator housings and exposed rotary joints.
+  if (group === 9) {
+    const side = n % 2 ? 1 : -1;
+    const p = ellipsoid(Math.floor(n/2),Math.ceil(total/2),.105,.22,.13,-.22,-.02);
+    return { x:side*(.34+Math.abs(p.x)), y:p.y, z:p.z };
+  }
+  // Shoulder frame / upper chassis, deliberately open rather than a human torso.
+  if (group === 10) {
+    const side = n % 2 ? 1 : -1;
+    return segment(n,total,{x:side*.24,y:-.58,z:-.02},{x:side*.57,y:-.88,z:.02},.045);
+  }
+  // Articulated cable looms and fine neural filaments.
+  if (group === 11) {
+    const side = n % 2 ? 1 : -1, t = r;
+    return segment(n,total,{x:side*.16,y:.02,z:.29},{x:side*(.31+t*.19),y:-.54-t*.22,z:.12},.025);
+  }
+  // Rear cooling fins / structural ribs.
+  const side = n % 2 ? 1 : -1;
+  return segment(n,total,{x:side*.27,y:.18,z:-.10},{x:side*(.43+r*.08),y:-.55,z:-.12},.025);
+}
+function activePoint(i: number): V3 {
+  const p = machinePoint(i), group = i % 13, n = Math.floor(i / 13);
+  if (group === 5 || group === 6) {
+    const pulse = .018 * Math.sin(n * .17);
+    return { x:p.x*(1+pulse), y:p.y*(1+pulse), z:p.z+.012 };
+  }
+  if (group === 11 && rand(n+51) > .38) {
+    const side = n % 2 ? 1 : -1;
+    return segment(n,Math.ceil(COUNT/13),{x:side*.18,y:.02,z:.31},{x:side*(.34+rand(n)*.16),y:-.58,z:.16},.012);
   }
   return p;
 }
-
-function buildPoint(i: number): Vec3 {
-  const p = robotPoint(i);
-  const side = i % 2 ? 1 : -1;
-  // One arm extends toward a small floating component: the robot is building, not posing.
-  if (i % 10 === 6 || i % 10 === 7) {
-    const t = seeded(i + 911);
-    const a = { x: side * 0.34, y: 0.36, z: 0 };
-    const b = { x: side * (0.90 + t * 0.06), y: -0.12 + t * 0.10, z: 0.08 };
-    return linePoint(i, COUNT, a, b, 0.075);
-  }
-  if (i % 10 === 5 && seeded(i + 333) > 0.78) {
-    const angle = seeded(i + 555) * TAU;
-    return { x: 0.95 + Math.cos(angle) * 0.13, y: -0.04 + Math.sin(angle) * 0.13, z: 0.08 + Math.sin(angle * 2) * 0.08 };
+function assemblyPoint(i: number): V3 {
+  const p = machinePoint(i), group = i % 13, n = Math.floor(i / 13);
+  if (group === 9 || group === 10) {
+    const side = n % 2 ? 1 : -1;
+    return { x:p.x + side*.10, y:p.y-.12, z:p.z };
   }
   return p;
 }
-
-function scatterPoint(i: number): Vec3 {
-  const angle = seeded(i + 2001) * TAU;
-  const radius = 0.45 + seeded(i + 2011) * 1.15;
-  return {
-    x: Math.cos(angle) * radius * 1.15,
-    y: (seeded(i + 2021) - 0.5) * 2.2,
-    z: Math.sin(angle) * radius * 0.85,
-  };
+function scattered(i: number): V3 {
+  const a=rand(i+2001)*TAU, r=.48+rand(i+2011)*1.22;
+  return {x:Math.cos(a)*r*1.2,y:(rand(i+2021)-.5)*2.1,z:Math.sin(a)*r};
 }
 
 export default function HomeParticleWorld() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !ctx) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const particles: Point3[] = Array.from({ length: COUNT }, (_, i) => ({
-      ...scatterPoint(i), size: 0.7 + seeded(i + 19) * 1.45,
-      phase: seeded(i + 39) * TAU, hue: seeded(i + 59),
+    const canvas=canvasRef.current, ctx=canvas?.getContext("2d",{alpha:true});
+    if(!canvas||!ctx) return;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const data: Particle[]=Array.from({length:COUNT},(_,i)=>({
+      ...scattered(i),size:.48+rand(i+19)*1.25,phase:rand(i+39)*TAU,
+      kind:i%13===5||i%13===6?1:i%13===11?2:0,seed:rand(i+71)
     }));
-    const destinations = Array.from({ length: COUNT }, (_, i) => ({
-      scattered: scatterPoint(i), robot: robotPoint(i), awake: activePoint(i), building: buildPoint(i),
-    }));
-    let width = 0, height = 0, frame = 0, lastDraw = 0;
-    let scrollTarget = 0, scrollProgress = 0, pointerX = 0, pointerY = 0;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = window.innerWidth; height = window.innerHeight;
-      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-      canvas.style.width = width + "px"; canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      render();
+    const from=data.map((_,i)=>scattered(i)), formed=data.map((_,i)=>machinePoint(i)), awake=data.map((_,i)=>activePoint(i)), built=data.map((_,i)=>assemblyPoint(i));
+    let w=0,h=0,raf=0,last=0,target=0,progress=0,pointerX=0,pointerY=0;
+    const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
+    const onScroll=()=>{const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);target=clamp(window.scrollY/max,0,1);if(!raf)raf=requestAnimationFrame(animate);};
+    const interpolate=(i:number,t:number):V3=>{
+      const a=t<.27?from[i]:t<.58?formed[i]:awake[i], b=t<.27?formed[i]:t<.58?awake[i]:built[i];
+      const k=t<.27?t/.27:t<.58?(t-.27)/.31:(t-.58)/.34;
+      return {x:mix(a.x,b.x,clamp(k,0,1)),y:mix(a.y,b.y,clamp(k,0,1)),z:mix(a.z,b.z,clamp(k,0,1))};
     };
-
-    const readScroll = () => {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      scrollTarget = clamp(window.scrollY / max, 0, 1);
-      if (!frame) frame = window.requestAnimationFrame(animate);
-    };
-
-    const stagePoint = (i: number, progress: number): Vec3 => {
-      const d = destinations[i];
-      if (progress < 0.22) {
-        const t = clamp(progress / 0.22, 0, 1);
-        return { x: mix(d.scattered.x, d.robot.x, t), y: mix(d.scattered.y, d.robot.y, t), z: mix(d.scattered.z, d.robot.z, t) };
-      }
-      if (progress < 0.53) {
-        const t = clamp((progress - 0.22) / 0.31, 0, 1);
-        return { x: mix(d.robot.x, d.awake.x, t), y: mix(d.robot.y, d.awake.y, t), z: mix(d.robot.z, d.awake.z, t) };
-      }
-      const t = clamp((progress - 0.53) / 0.34, 0, 1);
-      return { x: mix(d.awake.x, d.building.x, t), y: mix(d.awake.y, d.building.y, t), z: mix(d.awake.z, d.building.z, t) };
-    };
-
-    const render = () => {
-      if (!width || !height) return;
-      ctx.clearRect(0, 0, width, height);
-      const mobile = width < 760;
-      const progress = scrollProgress;
-      const yaw = -0.12 + progress * 0.34;
-      const pitch = 0.10 + Math.sin(progress * Math.PI) * 0.055;
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw), cosX = Math.cos(pitch), sinX = Math.sin(pitch);
-      const focal = Math.min(width, height) * (mobile ? 0.92 : 1.02);
-      const centerX = width * (mobile ? 0.5 : 0.73) + (pointerX - width * 0.5) * 0.012;
-      const centerY = height * 0.52 + (pointerY - height * 0.5) * 0.01;
-      const scale = Math.min(width, height) * (mobile ? 0.62 : 0.78);
-      const projected: Array<{ x: number; y: number; z: number; size: number; alpha: number; hue: number }> = [];
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const target = stagePoint(i, progress);
-        const drift = reduced.matches ? 0 : Math.sin(p.phase + progress * 5) * 0.012;
-        const x = target.x + drift, y = target.y + Math.cos(p.phase + progress * 4) * 0.009, z = target.z;
-        const rx = x * cosY - z * sinY;
-        const rz = x * sinY + z * cosY;
-        const ry = y * cosX - rz * sinX;
-        const depth = rz * cosX + y * sinX + 3.2;
-        const perspective = focal / Math.max(1.1, depth);
-        projected.push({
-          x: centerX + rx * scale * perspective / focal,
-          y: centerY + ry * scale * perspective / focal,
-          z: depth,
-          size: p.size * clamp(perspective / 170, 0.55, 1.55),
-          alpha: clamp(0.95 - depth * 0.16, 0.24, 0.78),
-          hue: p.hue,
-        });
-      }
-
-      projected.sort((a, b) => b.z - a.z);
-      // Restrained neural links appear only after the robot has assembled.
-      if (progress > 0.43) {
-        const strength = clamp((progress - 0.43) / 0.22, 0, 1);
-        ctx.lineWidth = 0.7;
-        for (let i = 0; i < projected.length - 1; i += 19) {
-          const a = projected[i], b = projected[Math.min(projected.length - 1, i + 8)];
-          ctx.strokeStyle = `rgba(91, 66, 165, ${0.12 * strength})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    const draw=()=>{
+      if(!w||!h)return;
+      ctx.clearRect(0,0,w,h);
+      const mobile=w<720, yaw=-.16+progress*.22, pitch=.08+Math.sin(progress*Math.PI)*.035;
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+      const scale=Math.min(w,h)*(mobile?.57:.77), focal=Math.min(w,h)*(mobile?.95:1.15);
+      const ox=w*(mobile?.50:.74)+(pointerX-w*.5)*.009, oy=h*.51+(pointerY-h*.5)*.008;
+      const projected=data.map((p,i)=>{
+        const q=interpolate(i,progress), drift=reduced.matches?0:Math.sin(p.phase+progress*4)*.004;
+        const x=q.x+drift,y=q.y+Math.cos(p.phase+progress*3)*.003,z=q.z;
+        const rx=x*cy-z*sy,rz=x*sy+z*cy,ry=y*cx-rz*sx,depth=rz*cx+y*sx+3.3;
+        const perspective=focal/Math.max(1.2,depth);
+        return {x:ox+rx*scale*perspective/focal,y:oy+ry*scale*perspective/focal,z:depth,r:p.size*clamp(perspective/165,.5,1.5),a:clamp(.98-depth*.15,.25,.8),kind:p.kind,seed:p.seed};
+      }).sort((a,b)=>b.z-a.z);
+      // Thin silver structural traces give the assembly a machined, engineered silhouette.
+      if(progress>.2){
+        const alpha=clamp((progress-.2)*2.7,0,1);
+        ctx.lineWidth=.55;
+        for(let i=0;i<projected.length-1;i+=29){
+          const a=projected[i],b=projected[Math.min(projected.length-1,i+12)];
+          ctx.strokeStyle=`rgba(170,184,195,${.10*alpha})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
         }
       }
-
-      for (const p of projected) {
-        const active = progress > 0.43 && p.hue > 0.72;
-        ctx.beginPath();
-        ctx.fillStyle = active ? `rgba(110, 82, 192, ${p.alpha})` : `rgba(49, 91, 123, ${p.alpha})`;
-        ctx.arc(p.x, p.y, Math.max(0.6, p.size), 0, TAU);
-        ctx.fill();
+      // Neural pathways and the core's energy pulse emerge after the structure is assembled.
+      const active=clamp((progress-.42)/.24,0,1);
+      if(active>0){
+        ctx.lineWidth=.75;
+        for(let i=0;i<projected.length-1;i+=47){
+          const a=projected[i],b=projected[Math.min(projected.length-1,i+18)];
+          ctx.strokeStyle=`rgba(235,133,54,${.16*active})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+      for(const p of projected){
+        let color=p.kind===1?"232,126,49":p.kind===2?"199,207,214":"178,190,201";
+        let alpha=p.a;
+        if(p.kind===1){alpha*=.8+Math.sin(last*.004+p.seed*12)*.2;}
+        ctx.beginPath();ctx.fillStyle=`rgba(${color},${alpha})`;ctx.arc(p.x,p.y,Math.max(.45,p.r*(p.kind===1?1.12:1)),0,TAU);ctx.fill();
+        if(p.kind===1&&active>.1&&p.seed>.82){
+          ctx.beginPath();ctx.fillStyle=`rgba(255,166,82,${.12*active})`;ctx.arc(p.x,p.y,p.r*4.5,0,TAU);ctx.fill();
+        }
+      }
+      // Small manufacturing sparks travel inward only during the assembly phase.
+      if(progress<.34&&!reduced.matches){
+        const sparkAlpha=clamp((.34-progress)*3,0,1);
+        for(let i=0;i<22;i++){
+          const a=last*.00025+i*2.399, r=1.15+Math.sin(last*.001+i)*.12;
+          const x=ox+Math.cos(a)*r*scale*.48,y=oy+Math.sin(a*1.31)*r*scale*.43;
+          ctx.fillStyle=`rgba(241,143,66,${.38*sparkAlpha})`;ctx.fillRect(x,y,1.5,1.5);
+        }
       }
     };
-
-    const animate = (time: number) => {
-      frame = 0;
-      if (time - lastDraw < 15 && !reduced.matches) { frame = window.requestAnimationFrame(animate); return; }
-      lastDraw = time;
-      const delta = scrollTarget - scrollProgress;
-      scrollProgress += reduced.matches ? delta : delta * 0.085;
-      render();
-      if (!reduced.matches && Math.abs(delta) > 0.0007) frame = window.requestAnimationFrame(animate);
-    };
-
-    const onPointer = (event: PointerEvent) => {
-      pointerX = event.clientX; pointerY = event.clientY;
-      if (!frame) frame = window.requestAnimationFrame(animate);
-    };
-
-    resize(); readScroll();
-    window.addEventListener("scroll", readScroll, { passive: true });
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointer, { passive: true });
-    reduced.addEventListener("change", readScroll);
-    return () => {
-      window.removeEventListener("scroll", readScroll);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointer);
-      reduced.removeEventListener("change", readScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
+    const animate=(time:number)=>{raf=0;if(time-last<16&&!reduced.matches){raf=requestAnimationFrame(animate);return;}last=time;const d=target-progress;progress+=reduced.matches?d:d*.075;draw();if(!reduced.matches&&(Math.abs(d)>.0006||progress<.34))raf=requestAnimationFrame(animate);};
+    const onPointer=(e:PointerEvent)=>{pointerX=e.clientX;pointerY=e.clientY;if(!raf)raf=requestAnimationFrame(animate);};
+    resize();onScroll();
+    window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",resize);window.addEventListener("pointermove",onPointer,{passive:true});
+    reduced.addEventListener("change",onScroll);
+    return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",resize);window.removeEventListener("pointermove",onPointer);reduced.removeEventListener("change",onScroll);if(raf)cancelAnimationFrame(raf);};
+  },[]);
   return <canvas ref={canvasRef} className="home-particle-world" aria-hidden="true" />;
 }
