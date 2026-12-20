@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HomeParticleWorld from "@/components/home/HomeParticleWorld";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
+import "./home-immersive.css";
 
 
 const projects = [
