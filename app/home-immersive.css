@@ -4,8 +4,6 @@
   background:#050607!important;color:var(--home-text);
   background-image:radial-gradient(ellipse 55% 48% at 74% 37%,rgba(104,65,35,.13),transparent 72%),linear-gradient(180deg,#050607 0%,#080a0c 58%,#050607 100%)!important;
 }
-.home-page.immersive-home::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 74% 44%,rgba(231,129,53,.075),transparent 36%),linear-gradient(90deg,rgba(4,5,6,.72),transparent 70%);opacity:.9}
-.home-page.immersive-home .home-particle-world{z-index:0;opacity:1;filter:none}
 .home-page.immersive-home .home-hero,.home-page.immersive-home .home-focus,.home-page.immersive-home .featured-home,.home-page.immersive-home .home-invite,.home-page.immersive-home .site-footer{position:relative;z-index:1;background:transparent!important;color:var(--home-text)}
 .home-page.immersive-home .eyebrow,.home-page.immersive-home .hero-index,.home-page.immersive-home .hero-proof-line,.home-page.immersive-home .hero-footnote,.home-page.immersive-home .section-topline,.home-page.immersive-home .focus-words,.home-page.immersive-home .featured-heading p,.home-page.immersive-home .approach-intro{color:#aeb3b8}
 .home-page.immersive-home .hero-summary{color:#d0d3d6}
@@ -26,8 +24,6 @@
 .home-page.immersive-home .footer-brand span{color:#e58a48}
 .home-page.immersive-home .home-hero .hero-copy{max-width:760px}
 @media(max-width:760px){
- .home-page.immersive-home .home-particle-world{opacity:.62}
  .home-page.immersive-home .home-hero{background:linear-gradient(90deg,rgba(5,6,7,.45),rgba(5,6,7,.1))!important}
  .home-page.immersive-home .home-project{background:rgba(13,15,17,.97)}
 }
-@media(prefers-reduced-motion:reduce){.home-page.immersive-home .home-particle-world{opacity:.5}}
