@@ -2,166 +2,132 @@
 
 import { useEffect, useRef } from "react";
 
-type V3 = { x: number; y: number; z: number };
-type Particle = V3 & { size: number; phase: number; kind: number; seed: number };
-const COUNT = 2600;
-const TAU = Math.PI * 2;
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const rand = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+type Dot = { x:number; y:number; r:number; alpha:number; speed:number; phase:number };
+const TAU=Math.PI*2;
+const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
+const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
+const rand=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 
-function ellipsoid(i: number, total: number, rx: number, ry: number, rz: number, y0 = 0, z0 = 0): V3 {
-  const u = (i + .5) / total, y = 1 - 2 * u, r = Math.sqrt(Math.max(0, 1 - y * y));
-  const a = i * 2.3999632297 + rand(i + total) * .05;
-  return { x: Math.cos(a) * r * rx, y: y * ry + y0, z: Math.sin(a) * r * rz + z0 };
+function rounded(ctx:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,r:number){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
 }
-function segment(i: number, total: number, a: V3, b: V3, spread = .01): V3 {
-  const t = (i + rand(i + 93) * .8) / total;
-  return { x: mix(a.x,b.x,t)+(rand(i+3)-.5)*spread, y: mix(a.y,b.y,t)+(rand(i+7)-.5)*spread, z: mix(a.z,b.z,t)+(rand(i+11)-.5)*spread };
+function metal(ctx:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,r:number=12){
+  const g=ctx.createLinearGradient(x,y,x+w,y+h);
+  g.addColorStop(0,"#f0f2f3");g.addColorStop(.22,"#9ba5ad");g.addColorStop(.48,"#39434b");g.addColorStop(.72,"#c4cbd0");g.addColorStop(1,"#59636b");
+  rounded(ctx,x,y,w,h,r);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(244,247,249,.48)";ctx.lineWidth=1.2;ctx.stroke();
 }
-function ringPoint(i: number, total: number, rx: number, ry: number, y: number, z: number, wobble = 0): V3 {
-  const a = i / total * TAU;
-  return { x: Math.cos(a) * (rx + Math.sin(a * 7) * wobble), y: y + Math.sin(a) * ry, z: z + Math.cos(a * 3) * wobble };
+function joint(ctx:CanvasRenderingContext2D,x:number,y:number,r:number){
+  const g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.08,x,y,r);
+  g.addColorStop(0,"#dce1e4");g.addColorStop(.35,"#69747c");g.addColorStop(.72,"#20272c");g.addColorStop(1,"#0b0e10");
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#c1c9ce";ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,r*.42,0,TAU);ctx.strokeStyle="rgba(235,240,243,.58)";ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,r*.13,0,TAU);ctx.fillStyle="#e58a48";ctx.fill();
 }
-function machinePoint(i: number): V3 {
-  const group = i % 13, n = Math.floor(i / 13), total = Math.ceil(COUNT / 13), r = rand(n + group * 191);
-  // Layered titanium cranial shell and rear armour.
-  if (group < 4) {
-    const p = ellipsoid(n, total, .39, .47, .30, -.22, -.02);
-    const plate = group * .012;
-    return { x: p.x * (1 + plate), y: p.y, z: p.z - .035 };
-  }
-  // Open, exposed internal chassis: a crown-to-neck structural spine.
-  if (group === 4) return segment(n,total,{x:0,y:-.02,z:.23},{x:0,y:-.93,z:.12},.045);
-  // Central neural core: dense, layered orange particle volume.
-  if (group === 5 || group === 6) {
-    const p = ellipsoid(n,total,.205,.205,.19,.015,.205);
-    return { x:p.x, y:p.y, z:p.z };
-  }
-  // Precision sensor aperture and concentric titanium retaining rings.
-  if (group === 7) return ringPoint(n,total,.255,.155,-.23,.268,.008);
-  if (group === 8) return ringPoint(n,total,.305,.205,-.23,.205,.012);
-  // Paired side actuator housings and exposed rotary joints.
-  if (group === 9) {
-    const side = n % 2 ? 1 : -1;
-    const p = ellipsoid(Math.floor(n/2),Math.ceil(total/2),.105,.22,.13,-.22,-.02);
-    return { x:side*(.34+Math.abs(p.x)), y:p.y, z:p.z };
-  }
-  // Shoulder frame / upper chassis, deliberately open rather than a human torso.
-  if (group === 10) {
-    const side = n % 2 ? 1 : -1;
-    return segment(n,total,{x:side*.24,y:-.58,z:-.02},{x:side*.57,y:-.88,z:.02},.045);
-  }
-  // Articulated cable looms and fine neural filaments.
-  if (group === 11) {
-    const side = n % 2 ? 1 : -1, t = r;
-    return segment(n,total,{x:side*.16,y:.02,z:.29},{x:side*(.31+t*.19),y:-.54-t*.22,z:.12},.025);
-  }
-  // Rear cooling fins / structural ribs.
-  const side = n % 2 ? 1 : -1;
-  return segment(n,total,{x:side*.27,y:.18,z:-.10},{x:side*(.43+r*.08),y:-.55,z:-.12},.025);
+function link(ctx:CanvasRenderingContext2D,a:{x:number;y:number},b:{x:number;y:number},width:number){
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(ang);
+  const g=ctx.createLinearGradient(0,-width/2,0,width/2);g.addColorStop(0,"#e0e4e6");g.addColorStop(.3,"#59636b");g.addColorStop(.58,"#252d33");g.addColorStop(1,"#aeb7bd");
+  rounded(ctx,0,-width/2,len,width,width*.22);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(236,241,244,.48)";ctx.lineWidth=1.1;ctx.stroke();
+  ctx.fillStyle="rgba(13,17,20,.75)";ctx.fillRect(len*.22,-width*.17,len*.56,width*.34);
+  ctx.restore();
 }
-function activePoint(i: number): V3 {
-  const p = machinePoint(i), group = i % 13, n = Math.floor(i / 13);
-  if (group === 5 || group === 6) {
-    const pulse = .018 * Math.sin(n * .17);
-    return { x:p.x*(1+pulse), y:p.y*(1+pulse), z:p.z+.012 };
+function drawRobot(ctx:CanvasRenderingContext2D,cx:number,cy:number,scale:number,stage:number,time:number){
+  ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+  const bob=Math.sin(time*.0012)*1.4;
+  // Grounded mobile chassis: this is a complete machine from the first frame.
+  ctx.save();ctx.translate(0,bob);
+  ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=24;ctx.shadowOffsetY=18;
+  metal(ctx,-92,178,184,84,18);ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.fillStyle="#151b20";rounded(ctx,-77,245,154,24,8);ctx.fill();
+  for(const x of [-58,0,58]){ctx.beginPath();ctx.arc(x,257,12,0,TAU);ctx.fillStyle="#080b0d";ctx.fill();ctx.strokeStyle="#9da7ae";ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x,257,4,0,TAU);ctx.fillStyle="#e58a48";ctx.fill();}
+  // Main chassis and open service bay.
+  metal(ctx,-76,24,152,162,18);
+  ctx.fillStyle="#151c21";rounded(ctx,-57,45,114,116,9);ctx.fill();
+  ctx.strokeStyle="#7e8991";ctx.lineWidth=2;ctx.stroke();
+  // Internal processor and amber compute core.
+  const pulse=.5+.5*Math.sin(time*.003);
+  const glow=ctx.createRadialGradient(0,101,5,0,101,64);glow.addColorStop(0,"rgba(255,171,91,.46)");glow.addColorStop(1,"rgba(229,130,57,0)");
+  ctx.fillStyle=glow;ctx.fillRect(-64,38,128,126);
+  rounded(ctx,-34,67,68,68,9);ctx.fillStyle="#242a2e";ctx.fill();ctx.strokeStyle="#e58a48";ctx.lineWidth=1.6;ctx.stroke();
+  rounded(ctx,-22,79,44,44,5);ctx.fillStyle="#11171b";ctx.fill();ctx.strokeStyle="rgba(255,174,103,.8)";ctx.stroke();
+  ctx.beginPath();ctx.arc(0,101,13+ pulse*2,0,TAU);ctx.fillStyle="rgba(239,139,68,.22)";ctx.fill();ctx.strokeStyle="#ffad69";ctx.lineWidth=2;ctx.stroke();
+  for(let i=0;i<5;i++){ctx.strokeStyle="rgba(228,143,79,.65)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-49+i*7,58);ctx.lineTo(-38+i*7,58);ctx.stroke();}
+  // Exposed circuit boards, connectors and cable harnesses.
+  for(const side of [-1,1]){
+    ctx.strokeStyle="#c1cbd1";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(side*48,56);ctx.bezierCurveTo(side*64,70,side*54,120,side*69,145);ctx.stroke();
+    ctx.strokeStyle="#e58a48";ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(side*42,83);ctx.bezierCurveTo(side*57,94,side*52,124,side*64,135);ctx.stroke();
+    for(let j=0;j<3;j++){ctx.beginPath();ctx.arc(side*(51+j*5),73+j*25,2.2,0,TAU);ctx.fillStyle="#d8dee2";ctx.fill();}
   }
-  if (group === 11 && rand(n+51) > .38) {
-    const side = n % 2 ? 1 : -1;
-    return segment(n,Math.ceil(COUNT/13),{x:side*.18,y:.02,z:.31},{x:side*(.34+rand(n)*.16),y:-.58,z:.16},.012);
-  }
-  return p;
-}
-function assemblyPoint(i: number): V3 {
-  const p = machinePoint(i), group = i % 13, n = Math.floor(i / 13);
-  if (group === 9 || group === 10) {
-    const side = n % 2 ? 1 : -1;
-    return { x:p.x + side*.10, y:p.y-.12, z:p.z };
-  }
-  return p;
-}
-function scattered(i: number): V3 {
-  const a=rand(i+2001)*TAU, r=.48+rand(i+2011)*1.22;
-  return {x:Math.cos(a)*r*1.2,y:(rand(i+2021)-.5)*2.1,z:Math.sin(a)*r};
+  // Shoulder cross-member and neck.
+  metal(ctx,-105,9,210,25,8);metal(ctx,-24,-20,48,48,10);joint(ctx,0,-2,18);
+  // Sensor head: industrial optical/camera array, not a human face.
+  ctx.save();const headTurn=stage===0?Math.sin(time*.0007)*.13:stage===1?-.12:stage===2?.10:Math.sin(time*.001)*.08;ctx.translate(0,-64);ctx.rotate(headTurn);
+  metal(ctx,-59,-49,118,91,15);
+  ctx.fillStyle="#11181d";rounded(ctx,-45,-35,90,57,8);ctx.fill();
+  for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(-26+i*26,-7,10,0,TAU);ctx.fillStyle="#080d11";ctx.fill();ctx.strokeStyle="#aeb8bf";ctx.lineWidth=1.4;ctx.stroke();ctx.beginPath();ctx.arc(-26+i*26,-7,4.2,0,TAU);ctx.fillStyle=i===1?"#e58a48":"#79a8c0";ctx.fill();}
+  ctx.fillStyle="#c8d0d5";rounded(ctx,-17,-44,34,6,3);ctx.fill();
+  ctx.restore();
+  // Left articulated arm holds a stable sensor/tool assembly.
+  const leftShoulder={x:-91,y:30},leftElbow={x:-145,y:stage===1?89:stage===2?112:96},leftWrist={x:-166,y:stage===2?155:135};
+  link(ctx,leftShoulder,leftElbow,24);joint(ctx,leftShoulder.x,leftShoulder.y,17);joint(ctx,leftElbow.x,leftElbow.y,13);
+  link(ctx,leftElbow,leftWrist,17);joint(ctx,leftWrist.x,leftWrist.y,10);
+  metal(ctx,leftWrist.x-10,leftWrist.y,20,36,5);ctx.strokeStyle="#e2a06c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(leftWrist.x,leftWrist.y+30);ctx.lineTo(leftWrist.x-8,leftWrist.y+45);ctx.moveTo(leftWrist.x,leftWrist.y+30);ctx.lineTo(leftWrist.x+8,leftWrist.y+45);ctx.stroke();
+  // Right arm changes task with the current section: scan, connect, build, inspect.
+  const shoulder={x:91,y:30};
+  const elbow=stage===0?{x:150,y:82}:stage===1?{x:150,y:125}:stage===2?{x:169,y:61}:{x:145,y:104};
+  const wrist=stage===0?{x:169,y:137}:stage===1?{x:184,y:174}:stage===2?{x:207,y:104}:{x:190,y:155};
+  link(ctx,shoulder,elbow,25);joint(ctx,shoulder.x,shoulder.y,17);joint(ctx,elbow.x,elbow.y,14);
+  link(ctx,elbow,wrist,18);joint(ctx,wrist.x,wrist.y,10);
+  // Precision parallel gripper / end effector.
+  ctx.save();ctx.translate(wrist.x,wrist.y);ctx.rotate(Math.atan2(wrist.y-elbow.y,wrist.x-elbow.x));
+  metal(ctx,-2,-8,26,16,5);ctx.strokeStyle="#d9e0e4";ctx.lineWidth=4;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(19,-5);ctx.lineTo(36,-13);ctx.moveTo(19,5);ctx.lineTo(36,13);ctx.stroke();ctx.restore();
+  // External status lights and service fasteners.
+  for(const x of [-62,62]){ctx.beginPath();ctx.arc(x,174,3,0,TAU);ctx.fillStyle="#e58a48";ctx.fill();}
+  for(let y=0;y<4;y++)for(let x=0;x<3;x++){ctx.beginPath();ctx.arc(-48+x*48,195+y*0,1.6,0,TAU);ctx.fillStyle="rgba(226,233,237,.55)";ctx.fill();}
+  // Stage-specific task cues are purely mechanical; no labels or floating UI.
+  if(stage===0){ctx.save();ctx.translate(0,-64);ctx.rotate(headTurn);ctx.strokeStyle="rgba(229,138,72,.32)";ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(0,-4,76, -.5,.5);ctx.stroke();ctx.restore();}
+  if(stage===1){ctx.strokeStyle="rgba(229,138,72,.55)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,102);ctx.lineTo(-68,122);ctx.lineTo(-59,145);ctx.stroke();}
+  if(stage===2){ctx.strokeStyle="rgba(229,138,72,.35)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(207,104,27,0,TAU);ctx.stroke();}
+  if(stage===3){ctx.strokeStyle="rgba(229,138,72,.45)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,101,49,0,TAU);ctx.stroke();}
+  ctx.restore();ctx.restore();
 }
 
-export default function HomeParticleWorld() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas=canvasRef.current, ctx=canvas?.getContext("2d",{alpha:true});
-    if(!canvas||!ctx) return;
+export default function HomeParticleWorld(){
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const canvas=canvasRef.current,ctx=canvas?.getContext("2d",{alpha:true});
+    if(!canvas||!ctx)return;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const data: Particle[]=Array.from({length:COUNT},(_,i)=>({
-      ...scattered(i),size:.48+rand(i+19)*1.25,phase:rand(i+39)*TAU,
-      kind:i%13===5||i%13===6?1:i%13===11?2:0,seed:rand(i+71)
-    }));
-    const from=data.map((_,i)=>scattered(i)), formed=data.map((_,i)=>machinePoint(i)), awake=data.map((_,i)=>activePoint(i)), built=data.map((_,i)=>assemblyPoint(i));
-    let w=0,h=0,raf=0,last=0,target=0,progress=0,pointerX=0,pointerY=0;
-    const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
-    const onScroll=()=>{const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);target=clamp(window.scrollY/max,0,1);if(!raf)raf=requestAnimationFrame(animate);};
-    const interpolate=(i:number,t:number):V3=>{
-      const a=t<.27?from[i]:t<.58?formed[i]:awake[i], b=t<.27?formed[i]:t<.58?awake[i]:built[i];
-      const k=t<.27?t/.27:t<.58?(t-.27)/.31:(t-.58)/.34;
-      return {x:mix(a.x,b.x,clamp(k,0,1)),y:mix(a.y,b.y,clamp(k,0,1)),z:mix(a.z,b.z,clamp(k,0,1))};
+    const dots:Dot[]=Array.from({length:440},(_,i)=>({x:rand(i+3),y:rand(i+71),r:.45+rand(i+17)*1.05,alpha:.16+rand(i+31)*.28,speed:.000025+rand(i+43)*.00008,phase:rand(i+91)*TAU}));
+    let w=0,h=0,raf=0,last=0,pointerX=0,pointerY=0,stage=0,scrollTarget=0;
+    const sections=()=>Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-stage]"));
+    const updateStage=()=>{
+      const nodes=sections();let best=Infinity,next=0;
+      for(let i=0;i<nodes.length;i++){const r=nodes[i].getBoundingClientRect(),d=Math.abs((r.top+r.height*.5)-h*.5);if(d<best){best=d;next=i;}}
+      scrollTarget=next;
+      if(!raf)raf=requestAnimationFrame(animate);
     };
-    const draw=()=>{
-      if(!w||!h)return;
-      ctx.clearRect(0,0,w,h);
-      const mobile=w<720, yaw=-.16+progress*.22, pitch=.08+Math.sin(progress*Math.PI)*.035;
-      const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
-      const scale=Math.min(w,h)*(mobile?.57:.77), focal=Math.min(w,h)*(mobile?.95:1.15);
-      const ox=w*(mobile?.50:.74)+(pointerX-w*.5)*.009, oy=h*.51+(pointerY-h*.5)*.008;
-      const projected=data.map((p,i)=>{
-        const q=interpolate(i,progress), drift=reduced.matches?0:Math.sin(p.phase+progress*4)*.004;
-        const x=q.x+drift,y=q.y+Math.cos(p.phase+progress*3)*.003,z=q.z;
-        const rx=x*cy-z*sy,rz=x*sy+z*cy,ry=y*cx-rz*sx,depth=rz*cx+y*sx+3.3;
-        const perspective=focal/Math.max(1.2,depth);
-        return {x:ox+rx*scale*perspective/focal,y:oy+ry*scale*perspective/focal,z:depth,r:p.size*clamp(perspective/165,.5,1.5),a:clamp(.98-depth*.15,.25,.8),kind:p.kind,seed:p.seed};
-      }).sort((a,b)=>b.z-a.z);
-      // Thin silver structural traces give the assembly a machined, engineered silhouette.
-      if(progress>.2){
-        const alpha=clamp((progress-.2)*2.7,0,1);
-        ctx.lineWidth=.55;
-        for(let i=0;i<projected.length-1;i+=29){
-          const a=projected[i],b=projected[Math.min(projected.length-1,i+12)];
-          ctx.strokeStyle=`rgba(170,184,195,${.10*alpha})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-        }
+    const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now());};
+    const draw=(time:number)=>{
+      if(!w||!h)return;ctx.clearRect(0,0,w,h);
+      // Ambient solid dots: deliberately unstructured, unlabelled and independent of the robot.
+      for(const p of dots){
+        const drift=reduced.matches?0:time*p.speed;
+        const x=((p.x*w+Math.sin(p.phase+drift*TAU)*8+w)%w);
+        const y=((p.y*h+Math.cos(p.phase*.7+drift*TAU)*9+h)%h);
+        ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fillStyle="rgba(196,207,215,"+p.alpha+")";ctx.fill();
       }
-      // Neural pathways and the core's energy pulse emerge after the structure is assembled.
-      const active=clamp((progress-.42)/.24,0,1);
-      if(active>0){
-        ctx.lineWidth=.75;
-        for(let i=0;i<projected.length-1;i+=47){
-          const a=projected[i],b=projected[Math.min(projected.length-1,i+18)];
-          ctx.strokeStyle=`rgba(235,133,54,${.16*active})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-        }
-      }
-      for(const p of projected){
-        let color=p.kind===1?"232,126,49":p.kind===2?"199,207,214":"178,190,201";
-        let alpha=p.a;
-        if(p.kind===1){alpha*=.8+Math.sin(last*.004+p.seed*12)*.2;}
-        ctx.beginPath();ctx.fillStyle=`rgba(${color},${alpha})`;ctx.arc(p.x,p.y,Math.max(.45,p.r*(p.kind===1?1.12:1)),0,TAU);ctx.fill();
-        if(p.kind===1&&active>.1&&p.seed>.82){
-          ctx.beginPath();ctx.fillStyle=`rgba(255,166,82,${.12*active})`;ctx.arc(p.x,p.y,p.r*4.5,0,TAU);ctx.fill();
-        }
-      }
-      // Small manufacturing sparks travel inward only during the assembly phase.
-      if(progress<.34&&!reduced.matches){
-        const sparkAlpha=clamp((.34-progress)*3,0,1);
-        for(let i=0;i<22;i++){
-          const a=last*.00025+i*2.399, r=1.15+Math.sin(last*.001+i)*.12;
-          const x=ox+Math.cos(a)*r*scale*.48,y=oy+Math.sin(a*1.31)*r*scale*.43;
-          ctx.fillStyle=`rgba(241,143,66,${.38*sparkAlpha})`;ctx.fillRect(x,y,1.5,1.5);
-        }
-      }
+      // The complete robot is present on the initial frame; scroll changes its task, never its existence.
+      const mobile=w<720,scale=Math.min(h*.78/520,(w*(mobile?.88:.48))/400);
+      const cx=w*(mobile?.72:.76)+(pointerX-w*.5)*.006,cy=h*.53+(pointerY-h*.5)*.004;
+      drawRobot(ctx,cx,cy,scale,stage,time);
     };
-    const animate=(time:number)=>{raf=0;if(time-last<16&&!reduced.matches){raf=requestAnimationFrame(animate);return;}last=time;const d=target-progress;progress+=reduced.matches?d:d*.075;draw();if(!reduced.matches&&(Math.abs(d)>.0006||progress<.34))raf=requestAnimationFrame(animate);};
+    const animate=(time:number)=>{raf=0;if(time-last<16&&!reduced.matches){raf=requestAnimationFrame(animate);return;}last=time;stage=reduced.matches?scrollTarget:mix(stage,scrollTarget,.075);draw(time);if(!reduced.matches&&(Math.abs(stage-scrollTarget)>.002||true))raf=requestAnimationFrame(animate);};
     const onPointer=(e:PointerEvent)=>{pointerX=e.clientX;pointerY=e.clientY;if(!raf)raf=requestAnimationFrame(animate);};
-    resize();onScroll();
-    window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",resize);window.addEventListener("pointermove",onPointer,{passive:true});
-    reduced.addEventListener("change",onScroll);
-    return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",resize);window.removeEventListener("pointermove",onPointer);reduced.removeEventListener("change",onScroll);if(raf)cancelAnimationFrame(raf);};
+    resize();updateStage();
+    window.addEventListener("scroll",updateStage,{passive:true});window.addEventListener("resize",resize);window.addEventListener("pointermove",onPointer,{passive:true});
+    return()=>{window.removeEventListener("scroll",updateStage);window.removeEventListener("resize",resize);window.removeEventListener("pointermove",onPointer);if(raf)cancelAnimationFrame(raf);};
   },[]);
-  return <canvas ref={canvasRef} className="home-particle-world" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="home-particle-world" aria-hidden="true"/>;
 }
