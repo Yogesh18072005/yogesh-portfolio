@@ -160,3 +160,97 @@
  .home-page.immersive-home .console-readout div{grid-template-columns:1fr 1fr;align-items:center}
  .home-page.immersive-home .console-axis{font-size:7px}
 }
+
+/* Robot-led hero and light project cards — appearance refinement */
+.home-page.immersive-home .identity-hero{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);
+  align-items:center;gap:clamp(28px,4vw,68px);
+}
+.home-page.immersive-home .identity-hero .hero-copy{width:100%;max-width:700px}
+.home-page.immersive-home .identity-hero .hero-word{
+  font-size:clamp(3.2rem,6.2vw,6rem)!important;
+  line-height:.9!important;letter-spacing:-.075em!important;
+}
+.home-page.immersive-home .hero-robot-stage{
+  position:relative;isolation:isolate;align-self:center;min-width:0;
+  min-height:570px;padding:18px 18px 14px;overflow:hidden;
+  border:1px solid rgba(139,216,232,.24);
+  background:linear-gradient(145deg,rgba(15,29,37,.92),rgba(5,12,17,.96));
+  box-shadow:inset 0 0 65px rgba(74,168,188,.07),0 30px 90px rgba(0,0,0,.34);
+}
+.home-page.immersive-home .robot-stage-grid{
+  position:absolute;inset:42px 0 38px;z-index:-1;opacity:.34;
+  background-image:linear-gradient(rgba(139,216,232,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(139,216,232,.09) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
+}
+.home-page.immersive-home .robot-stage-header,.home-page.immersive-home .robot-stage-footer{
+  position:relative;display:flex;justify-content:space-between;gap:10px;
+  color:#8eaab4;font:600 8px/1.4 var(--font-mono,monospace);letter-spacing:.12em;
+}
+.home-page.immersive-home .robot-stage-header i{
+  display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;
+  background:#8bd8e8;box-shadow:0 0 10px #8bd8e8;
+}
+.home-page.immersive-home .robot-figure{
+  display:block;position:relative;width:min(100%,370px);height:auto;max-height:480px;
+  margin:12px auto 0;overflow:visible;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.32));
+}
+.home-page.immersive-home .robot-callout{
+  position:absolute;z-index:2;display:grid;gap:4px;padding:9px 11px;
+  border:1px solid rgba(139,216,232,.24);background:rgba(5,15,20,.78);
+  box-shadow:0 8px 24px rgba(0,0,0,.2);backdrop-filter:blur(8px);
+}
+.home-page.immersive-home .robot-callout span{
+  color:#7fa5af;font:600 7px/1.2 var(--font-mono,monospace);letter-spacing:.1em;
+}
+.home-page.immersive-home .robot-callout b{color:#dceef1;font:500 11px/1.2 var(--font-mono,monospace)}
+.home-page.immersive-home .robot-callout i{position:absolute;width:22px;height:1px;background:#8bd8e8;opacity:.8}
+.home-page.immersive-home .robot-callout-left{left:12px;top:31%}
+.home-page.immersive-home .robot-callout-left i{right:-22px;top:50%}
+.home-page.immersive-home .robot-callout-right{right:12px;top:47%}
+.home-page.immersive-home .robot-callout-right i{left:-22px;top:50%}
+.home-page.immersive-home .robot-callout-bottom{left:50%;bottom:55px;transform:translateX(-50%);white-space:nowrap}
+.home-page.immersive-home .robot-callout-bottom i{left:50%;top:-13px;width:1px;height:13px}
+.home-page.immersive-home .robot-stage-footer{padding-top:12px;border-top:1px solid rgba(139,216,232,.18);font-size:7px}
+.home-page.immersive-home .featured-home{padding-top:clamp(72px,9vw,130px);padding-bottom:clamp(72px,9vw,130px)}
+.home-page.immersive-home .home-project{
+  color:#18232a!important;
+  background:linear-gradient(145deg,#f7f9fa 0%,#e8eef0 100%)!important;
+  border:1px solid rgba(207,220,225,.95)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.home-page.immersive-home .home-project:hover{
+  transform:translateY(-5px);
+  border-color:#8bd8e8!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.3),0 0 0 1px rgba(139,216,232,.24)!important;
+}
+.home-page.immersive-home .home-project-top{color:#647780!important}
+.home-page.immersive-home .home-project small{color:#5f747d!important}
+.home-page.immersive-home .home-project h3{color:#14232b!important}
+.home-page.immersive-home .home-project p{color:#3e515a!important}
+.home-page.immersive-home .home-project-proof{color:#586c75!important}
+.home-page.immersive-home .home-project h3 b,.home-page.immersive-home .project-enter{color:#167f94!important}
+.home-page.immersive-home .home-project-logo{
+  display:flex;align-items:center;justify-content:center;width:92px;height:92px;
+  margin:14px 0 18px;border-radius:18px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(185,201,207,.65);
+}
+.home-page.immersive-home .home-project-logo img{object-fit:contain}
+@media(max-width:999px){
+ .home-page.immersive-home .identity-hero{grid-template-columns:1fr;gap:34px}
+ .home-page.immersive-home .hero-robot-stage{width:min(100%,560px);min-height:540px;margin:0 auto}
+ .home-page.immersive-home .identity-hero .hero-word{font-size:clamp(3rem,10vw,5.5rem)!important}
+}
+@media(max-width:560px){
+ .home-page.immersive-home .hero-robot-stage{min-height:490px;padding:14px 10px 12px}
+ .home-page.immersive-home .robot-figure{width:min(100%,320px);max-height:410px;margin-top:18px}
+ .home-page.immersive-home .robot-callout{padding:7px 8px}
+ .home-page.immersive-home .robot-callout b{font-size:9px}
+ .home-page.immersive-home .robot-callout-left{left:5px;top:32%}
+ .home-page.immersive-home .robot-callout-right{right:5px;top:47%}
+ .home-page.immersive-home .robot-callout-bottom{bottom:48px}
+ .home-page.immersive-home .robot-stage-footer{font-size:6px}
+}
