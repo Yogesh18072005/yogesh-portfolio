@@ -549,3 +549,73 @@
   .home-page.immersive-home .robot-figure .robot-body,
   .home-page.immersive-home .robot-figure .robot-eye{animation:none}
 }
+
+
+/* Playful companion states: resting until a visitor discovers it */
+.home-page.immersive-home .robot-display{cursor:crosshair;touch-action:pan-y}
+.home-page.immersive-home .robot-figure .robot-body{
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.home-page.immersive-home .robot-is-sleeping .robot-figure .robot-body{
+  transform:translate(9px,13px) rotate(3deg) scale(.965);
+  transform-origin:210px 270px;
+  filter:saturate(.68) brightness(.84);
+}
+.home-page.immersive-home .robot-is-sleeping .robot-arm-left{transform:rotate(15deg)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-arm-right{transform:rotate(-15deg)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-eye{transform:scaleY(.08)!important;animation:none!important}
+.home-page.immersive-home .robot-is-sleeping .robot-brows{transform:translateY(8px)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-mouth{transform:scaleX(.72) translateY(5px)!important}
+.home-page.immersive-home .robot-is-awake .robot-figure .robot-body{
+  transform:translateY(-8px) rotate(0) scale(1.025);
+  filter:brightness(1.08) saturate(1.15);
+}
+.home-page.immersive-home .robot-is-awake .robot-eye{animation:robot-awake-blink 3.8s infinite!important}
+.home-page.immersive-home .robot-is-awake .robot-brows{transform:translateY(-7px) scale(1.08)!important}
+.home-page.immersive-home .robot-is-awake .robot-mouth{transform:scale(1.25) translateY(-1px)!important}
+.home-page.immersive-home .robot-is-awake .robot-arm-right{transform:rotate(-38deg)!important}
+.home-page.immersive-home .robot-is-awake .robot-core{filter:drop-shadow(0 0 18px rgba(105,235,255,1))}
+.home-page.immersive-home .robot-sleep-z{
+  position:absolute;z-index:3;top:13%;right:22%;
+  color:#b8eefa;font:800 26px/1 var(--font-sans,Arial,sans-serif);
+  text-shadow:0 0 18px rgba(105,225,245,.7);
+  animation:robot-snooze 2.8s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-sleep-z span{font-size:19px;vertical-align:12px}
+.home-page.immersive-home .robot-sleep-z i{font-size:13px;font-style:normal;vertical-align:25px}
+.home-page.immersive-home .robot-wake-flash{
+  position:absolute;z-index:3;top:12%;right:12%;
+  padding:7px 10px;border:1px solid rgba(130,239,255,.55);
+  background:rgba(7,31,40,.88);color:#c9faff;
+  font:700 8px/1 var(--font-mono,monospace);letter-spacing:.13em;
+  animation:robot-pop .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.home-page.immersive-home .robot-hover-hint{
+  position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);
+  color:#8cb8c4;font:700 7px/1 var(--font-mono,monospace);letter-spacing:.16em;
+  opacity:.72;white-space:nowrap;pointer-events:none;
+}
+.home-page.immersive-home .robot-is-awake .robot-hover-hint{color:#baf6ff;opacity:1}
+.home-page.immersive-home .robot-stage-footer span:first-child{transition:color .3s ease}
+.home-page.immersive-home .robot-is-awake .robot-stage-footer span:first-child{color:#aaf3ff}
+@keyframes robot-snooze{
+  0%,100%{transform:translate(0,0) rotate(0);opacity:.65}
+  50%{transform:translate(8px,-13px) rotate(8deg);opacity:1}
+}
+@keyframes robot-pop{
+  from{opacity:0;transform:translateY(8px) scale(.8)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes robot-awake-blink{
+  0%,42%,46%,100%{transform:scaleY(1)}
+  44%{transform:scaleY(.08)}
+}
+@media(hover:none){
+  .home-page.immersive-home .robot-hover-hint{display:none}
+  .home-page.immersive-home .robot-display{cursor:default}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-sleep-z{animation:none}
+  .home-page.immersive-home .robot-is-sleeping .robot-figure .robot-body,
+  .home-page.immersive-home .robot-is-awake .robot-figure .robot-body{transition:none}
+}
