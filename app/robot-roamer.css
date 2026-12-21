@@ -139,3 +139,73 @@
 /* Stable hero-side composition: the robot reads as a designed character, not a cursor widget. */
 .robot-world{transition:opacity .7s ease}
 .robot-world canvas{filter:drop-shadow(0 12px 24px rgba(0,0,0,.28))}
+
+
+/* Manga-inspired cloud thought bubble: ink outline, soft paper fill and a dotted thought trail. */
+.robot-thought-bubble{
+  position:fixed;
+  width:min(320px,calc(100vw - 30px));
+  padding:22px 25px 20px;
+  color:#101820;
+  background:#f8fbfc;
+  border:2px solid #17232a;
+  border-radius:48% 52% 45% 55% / 48% 43% 57% 52%;
+  box-shadow:0 5px 0 rgba(10,18,22,.12),0 14px 34px rgba(0,0,0,.22);
+  transform:translateY(-100%) rotate(-1.2deg);
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.35));
+  animation:manga-thought-pop .38s cubic-bezier(.2,.9,.25,1.15) both;
+}
+/* Small white cloud puffs create the scalloped manga-cloud silhouette. */
+.robot-thought-bubble::before{
+  left:22px;
+  bottom:-17px;
+  width:17px;
+  height:17px;
+  border:2px solid #17232a;
+  border-radius:50%;
+  background:#f8fbfc;
+  box-shadow:0 1px 0 rgba(10,18,22,.08);
+}
+.robot-thought-bubble::after{
+  left:8px;
+  bottom:-31px;
+  width:9px;
+  height:9px;
+  border:1.7px solid #17232a;
+  border-radius:50%;
+  background:#f8fbfc;
+  opacity:1;
+}
+.robot-thought-bubble .robot-conversation-kicker{
+  color:#54717b;
+  font:800 9px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.13em;
+}
+.robot-thought-bubble p{
+  color:#101820;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.55;
+}
+.robot-thought-bubble .robot-conversation-actions a,
+.robot-thought-bubble .robot-conversation-actions button{
+  color:#087f98;
+  font-weight:800;
+}
+.robot-thought-bubble .robot-conversation-actions .robot-conversation-dismiss{
+  color:#52636a;
+}
+@keyframes manga-thought-pop{
+  0%{opacity:0;transform:translateY(calc(-100% + 10px)) rotate(-4deg) scale(.82)}
+  75%{opacity:1;transform:translateY(-100%) rotate(1deg) scale(1.035)}
+  100%{opacity:1;transform:translateY(-100%) rotate(-1.2deg) scale(1)}
+}
+@media(max-width:600px){
+  .robot-thought-bubble{
+    width:min(286px,calc(100vw - 26px));
+    padding:18px 20px 17px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .robot-thought-bubble{animation:none}
+}
