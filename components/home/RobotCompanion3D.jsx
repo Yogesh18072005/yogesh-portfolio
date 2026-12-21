@@ -445,7 +445,9 @@ export default function RobotCompanion3D() {
       camera.updateProjectionMatrix();
       renderer.setSize(viewport.width, viewport.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      place(viewport.aspect * 0.80, -0.08);
+      const currentSection = document.querySelector("main [data-scroll-stage],main [data-robot-topic],main section,main article");
+      if (currentSection) layoutCompanionForTopic(currentSection);
+      else place(viewport.aspect * 0.80, -0.08);
     };
 
     const sectionAtViewportCenter = () => {
@@ -583,7 +585,7 @@ export default function RobotCompanion3D() {
         // Once its brief interaction is complete, the guide returns to an unobtrusive
         // observation position. It does not wander or perform unrelated idle tricks.
         setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.31 : 0.48;
+        // Keep the topic-aware scale after the interaction; only the pose returns to idle.
         setAction("idle", 6.5);
       }
 
