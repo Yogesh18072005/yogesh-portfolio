@@ -101,21 +101,29 @@ export default function RobotCompanion() {
 
           <ellipse cx="210" cy="514" rx="94" ry="12" fill="#000" opacity=".42" />
           <g className="robot-body">
-            {/* Neck and head */}
-            <path d="M188 112 L188 139 Q210 151 232 139 L232 112Z" fill="url(#jointMetal)" stroke="#53656e" strokeWidth="3" />
-            <path d="M174 42 Q210 19 246 42 L255 83 Q250 112 210 125 Q170 112 165 83Z" fill="url(#shellMain)" stroke="#60727b" strokeWidth="3" />
-            <path d="M173 59 Q210 39 247 59 L243 88 Q210 108 177 88Z" fill="#17272f" stroke="#53656e" strokeWidth="2.5" />
-            <g className="robot-brows" fill="none" stroke="#a9f4fa" strokeWidth="4" strokeLinecap="round">
-              <path d="M181 61 Q191 54 202 61 M218 61 Q229 54 239 61" />
+            {/* Rounded neck and oversized, friendly companion head */}
+            <path d="M188 119 L188 145 Q210 157 232 145 L232 119Z" fill="url(#jointMetal)" stroke="#53656e" strokeWidth="3" />
+            <g className="robot-head">
+              <path d="M171 43 Q210 12 249 43 Q266 57 260 91 Q253 125 210 132 Q167 125 160 91 Q154 57 171 43Z" fill="url(#shellMain)" stroke="#60727b" strokeWidth="3.5" />
+              <path d="M165 64 Q210 38 255 64 Q258 69 255 96 Q210 119 165 96 Q162 79 165 64Z" fill="#17272f" stroke="#53656e" strokeWidth="2.5" />
+              <path d="M202 28 Q201 15 210 8 Q219 15 218 28" fill="none" stroke="#829da7" strokeWidth="5" strokeLinecap="round" />
+              <circle className="robot-antenna-light" cx="210" cy="8" r="7" fill="#8df2ff" filter="url(#coreGlow)" />
+              <path d="M160 67 Q144 61 143 81 Q145 101 163 100 M260 67 Q276 61 277 81 Q275 101 257 100" fill="url(#shellSide)" stroke="#60727b" strokeWidth="3" />
+              <circle cx="151" cy="82" r="5" fill="#8bd8e8" />
+              <circle cx="269" cy="82" r="5" fill="#8bd8e8" />
+              <g className="robot-brows" fill="none" stroke="#a9f4fa" strokeWidth="3.5" strokeLinecap="round">
+                <path d="M178 62 Q190 55 202 62 M218 62 Q230 55 242 62" />
+              </g>
+              <g className="robot-eyes" fill="url(#coreLight)" filter="url(#coreGlow)">
+                <ellipse className="robot-eye robot-eye-left" cx="190" cy="81" rx="12" ry="14" />
+                <ellipse className="robot-eye robot-eye-right" cx="230" cy="81" rx="12" ry="14" />
+                <circle cx="194" cy="76" r="4" fill="#fff" /><circle cx="234" cy="76" r="4" fill="#fff" />
+              </g>
+              <ellipse className="robot-cheek robot-cheek-left" cx="174" cy="96" rx="9" ry="5" fill="#f59a9a" opacity=".72" />
+              <ellipse className="robot-cheek robot-cheek-right" cx="246" cy="96" rx="9" ry="5" fill="#f59a9a" opacity=".72" />
+              <path className="robot-mouth" d="M198 101 Q210 114 222 101" fill="none" stroke="#a9f4fa" strokeWidth="4" strokeLinecap="round" />
+              <path d="M185 126 L235 126 L241 146 L179 146Z" fill="url(#jointMetal)" stroke="#60727b" strokeWidth="2.5" />
             </g>
-            <g className="robot-eyes" fill="url(#coreLight)" filter="url(#coreGlow)">
-              <ellipse className="robot-eye robot-eye-left" cx="192" cy="76" rx="10" ry="7" />
-              <ellipse className="robot-eye robot-eye-right" cx="228" cy="76" rx="10" ry="7" />
-              <circle cx="195" cy="75" r="2.5" fill="#fff" /><circle cx="231" cy="75" r="2.5" fill="#fff" />
-            </g>
-            <path className="robot-mouth" d="M198 99 Q210 105 222 99" fill="none" stroke="#a9f4fa" strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M165 62 L151 70 L153 96 L169 101 M255 62 L269 70 L267 96 L251 101" fill="url(#shellSide)" stroke="#60727b" strokeWidth="3" />
-            <path d="M185 119 L235 119 L241 142 L179 142Z" fill="url(#jointMetal)" stroke="#60727b" strokeWidth="2.5" />
 
             {/* Torso: broad shoulders, tapered chest and waist */}
             <path d="M178 137 Q210 126 242 137 L276 160 L265 267 Q210 291 155 267 L144 160Z" fill="url(#shellMain)" stroke="#60727b" strokeWidth="3.5" />
