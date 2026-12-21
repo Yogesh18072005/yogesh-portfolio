@@ -254,3 +254,36 @@
  .home-page.immersive-home .robot-callout-bottom{bottom:48px}
  .home-page.immersive-home .robot-stage-footer{font-size:6px}
 }
+
+/* Hero hook replaces oversized name; make the identity eyebrow unmistakably visible */
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow{
+  display:flex!important;align-items:center!important;gap:12px;
+  position:relative;z-index:5;
+  color:#b9cbd1!important;
+  opacity:1!important;visibility:visible!important;
+  font-size:11px!important;line-height:1.5!important;
+  letter-spacing:.13em!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
+}
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow i{
+  display:inline-block!important;flex:0 0 7px;width:7px;height:7px;
+  opacity:1!important;visibility:visible!important;
+  background:#8bd8e8!important;box-shadow:0 0 12px rgba(139,216,232,.7)!important;
+}
+.home-page.immersive-home .identity-hero .hero-copy .hero-text-reveal{
+  max-width:720px;margin:24px 0 22px;
+  font-size:clamp(2.9rem,5.5vw,5.5rem);
+  line-height:1.02;letter-spacing:-.065em;
+}
+.home-page.immersive-home .identity-hero .hero-word{
+  font-size:inherit!important;line-height:inherit!important;
+  letter-spacing:inherit!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal em{
+  font-style:normal;color:#8bd8e8!important;
+}
+@media(max-width:560px){
+ .home-page.immersive-home .identity-hero .hero-text-reveal{
+   font-size:clamp(2.5rem,10.5vw,3.8rem);
+ }
+}
