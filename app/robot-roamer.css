@@ -218,3 +218,77 @@ html body .hero-robot-stage .robot-shape-awake .robot-arm-right{transform:rotate
 @media(prefers-reduced-motion:reduce){
  html body .hero-robot-stage .robot-body,html body .hero-robot-stage .robot-head,html body .hero-robot-stage .robot-arm{transition:none!important}
 }
+
+
+/* FINAL OVERRIDE: this companion is a free-roaming character, never a panel/card.
+   The repeated class raises specificity above the old homepage card styles. */
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage{
+  position:fixed!important;inset:auto 3.2vw 2.5vh auto!important;
+  z-index:999!important;width:clamp(112px,15vw,190px)!important;
+  height:clamp(190px,32vh,270px)!important;min-height:0!important;
+  display:block!important;box-sizing:border-box!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  background-image:none!important;box-shadow:none!important;outline:0!important;
+  pointer-events:none!important;isolation:isolate;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-stage-header,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-stage-grid,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-axis,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-live-readout,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-stage-footer{display:none!important}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-display{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  pointer-events:auto!important;cursor:default!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-figure{
+  display:block!important;position:relative!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:100%!important;margin:0!important;
+  overflow:visible!important;filter:drop-shadow(0 12px 16px rgba(0,0,0,.42)) drop-shadow(0 0 12px rgba(64,206,231,.16))!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-speech{
+  position:absolute!important;right:0!important;bottom:calc(100% + 8px)!important;
+  width:max-content!important;max-width:min(250px,70vw)!important;min-height:0!important;
+  margin:0!important;padding:9px 12px!important;border:1px solid rgba(113,220,238,.3)!important;
+  border-radius:12px 12px 3px 12px!important;background:rgba(8,19,26,.94)!important;
+  color:#e7f5f8!important;font:500 11px/1.45 var(--font-sans,Arial,sans-serif)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24)!important;pointer-events:none!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-speech:after{display:none!important}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-hover-hint,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-idle-note,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-wake-flash{display:none!important}
+
+/* More restrained industrial design: remove toy-like facial details and use a visor. */
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-cheek,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-brows,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-mouth,
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-antenna-light{display:none!important}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-head>path:first-child{
+  fill:#aebdc4!important;stroke:#52656f!important;stroke-width:5!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-head>path:nth-child(2){
+  fill:#07141c!important;stroke:#46616d!important;stroke-width:3!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-eye{
+  rx:15px!important;ry:5px!important;transform:scaleY(.72)!important;
+  fill:#79efff!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-head>path:nth-of-type(3){stroke:#5e8793!important;stroke-width:4!important}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-core{
+  fill:#39c5dc!important;stroke:#b7f7ff!important;
+}
+html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-body>path{
+  stroke:#536873!important;stroke-width:4!important;
+}
+@media(max-width:700px){
+ html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage{
+  right:8px!important;bottom:10px!important;width:112px!important;height:176px!important;
+ }
+ html body .hero-robot-stage.hero-robot-stage.hero-robot-stage.hero-robot-stage .robot-speech{
+  max-width:190px!important;font-size:10px!important;
+ }
+}
