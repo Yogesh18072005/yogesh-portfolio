@@ -721,3 +721,63 @@
   .home-page.immersive-home .robot-is-idle.robot-idle-float .robot-figure,
   .home-page.immersive-home .robot-is-idle.robot-idle-peek .robot-figure{animation:none}
 }
+
+
+/* Cute companion pass: softer head silhouette, bright eyes and tiny blush */
+.home-page.immersive-home .robot-head{
+  transform-box:view-box;
+  transform-origin:210px 78px;
+  animation:robot-head-curious 5.6s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-head .robot-eye{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.home-page.immersive-home .robot-head .robot-cheek{
+  animation:robot-cheek-glow 3.8s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-head .robot-cheek-right{animation-delay:.15s}
+.home-page.immersive-home .robot-antenna-light{
+  animation:robot-antenna-pulse 2.2s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-is-awake .robot-head{
+  animation:robot-happy-bob .65s ease-in-out 2;
+}
+.home-page.immersive-home .robot-is-awake .robot-cheek{
+  opacity:1;
+  filter:drop-shadow(0 0 7px rgba(255,137,150,.8));
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-head{
+  transform:rotate(8deg) translateY(5px);
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-peek .robot-head{
+  animation:robot-peek-head 1.8s ease-in-out 1;
+}
+@keyframes robot-head-curious{
+  0%,82%,100%{transform:rotate(0)}
+  87%{transform:rotate(-5deg)}
+  93%{transform:rotate(4deg)}
+}
+@keyframes robot-happy-bob{
+  0%,100%{transform:rotate(0) translateY(0)}
+  35%{transform:rotate(-7deg) translateY(-4px)}
+  70%{transform:rotate(6deg) translateY(-2px)}
+}
+@keyframes robot-peek-head{
+  0%,100%{transform:rotate(0)}
+  35%{transform:rotate(12deg) translate(5px,-3px)}
+  65%{transform:rotate(-8deg) translate(-3px,1px)}
+}
+@keyframes robot-cheek-glow{
+  0%,100%{opacity:.48}
+  50%{opacity:.9}
+}
+@keyframes robot-antenna-pulse{
+  0%,100%{opacity:.65;transform:scale(.88)}
+  50%{opacity:1;transform:scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-head,
+  .home-page.immersive-home .robot-head .robot-cheek,
+  .home-page.immersive-home .robot-antenna-light{animation:none}
+}
