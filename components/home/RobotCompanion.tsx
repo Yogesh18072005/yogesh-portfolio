@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 
 type Stage = "understand" | "plan" | "build" | "improve";
 
-const stageCopy: Record<Stage, { index: string; name: string; action: string; detail: string }> = {
-  understand: { index: "01", name: "PERCEPTION", action: "Observe", detail: "Reading the problem" },
-  plan: { index: "02", name: "REASONING", action: "Connect", detail: "Mapping the system" },
-  build: { index: "03", name: "EXECUTION", action: "Build", detail: "Turning plans into tools" },
-  improve: { index: "04", name: "EVALUATION", action: "Refine", detail: "Testing what works" },
+const stageCopy: Record<Stage, { index: string; name: string; action: string; detail: string; line: string; voice: string }> = {
+  understand: { index: "01", name: "CURIOUS", action: "Observe", detail: "Getting to know the work", line: "Hey! Welcome in. I’ll show you how ideas turn into useful things.", voice: "Hey! Welcome in. I’ll show you how ideas turn into useful things." },
+  plan: { index: "02", name: "THINKING", action: "Connect", detail: "Connecting the moving parts", line: "Let me think… every good build starts with understanding the problem.", voice: "Let me think. Every good build starts with understanding the problem." },
+  build: { index: "03", name: "MAKING", action: "Build", detail: "Turning an idea into a working product", line: "This is where the fun begins. Time to turn that plan into something real.", voice: "This is where the fun begins. Time to turn that plan into something real." },
+  improve: { index: "04", name: "REFLECTING", action: "Refine", detail: "Checking, learning and improving", line: "Almost there. Build it, test it, learn from it… then make it better.", voice: "Almost there. Build it, test it, learn from it, then make it better." },
 };
 
 export default function RobotCompanion() {
   const [stage, setStage] = useState<Stage>("understand");
+  const [speaking, setSpeaking] = useState(false);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-stage]"));
@@ -25,10 +26,22 @@ export default function RobotCompanion() {
       if (next && next in stageCopy) setStage(next);
     }, { rootMargin: "-28% 0px -42% 0px", threshold: [0, 0.15, 0.35, 0.6] });
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
   }, []);
 
   const copy = stageCopy[stage];
+
+  const speak = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(copy.voice);
+    utterance.rate = 0.96;
+    utterance.pitch = 1.12;
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(utterance);
+  };
 
   return (
     <aside className={`hero-robot-stage robot-stage-${stage}`} aria-label="Interactive engineering robot that responds to portfolio sections">
@@ -37,6 +50,7 @@ export default function RobotCompanion() {
         <span>FIG. 001</span>
       </div>
       <div className="robot-stage-grid" aria-hidden="true" />
+      <div className="robot-speech" key={stage} aria-live="polite"><span className="robot-speech-dot" />{copy.line}</div>
       <div className="robot-display">
         <div className="robot-axis robot-axis-left">SYSTEM / {copy.index}</div>
         <svg className="robot-figure" viewBox="0 0 420 540" role="img" aria-label={`Humanoid robot in ${copy.action.toLowerCase()} mode`}>
@@ -64,8 +78,15 @@ export default function RobotCompanion() {
             <path d="M188 112 L188 139 Q210 151 232 139 L232 112Z" fill="url(#jointMetal)" stroke="#53656e" strokeWidth="3" />
             <path d="M174 42 Q210 19 246 42 L255 83 Q250 112 210 125 Q170 112 165 83Z" fill="url(#shellMain)" stroke="#60727b" strokeWidth="3" />
             <path d="M173 59 Q210 39 247 59 L243 88 Q210 108 177 88Z" fill="#17272f" stroke="#53656e" strokeWidth="2.5" />
-            <path d="M184 69 L201 65 L201 78 L184 82Z M219 65 L236 69 L236 82 L219 78Z" fill="url(#coreLight)" stroke="#a8f3fa" strokeWidth="1.5" filter="url(#coreGlow)" />
-            <path d="M198 99 L222 99 L216 106 L204 106Z" fill="#52636b" />
+            <g className="robot-brows" fill="none" stroke="#a9f4fa" strokeWidth="4" strokeLinecap="round">
+              <path d="M181 61 Q191 54 202 61 M218 61 Q229 54 239 61" />
+            </g>
+            <g className="robot-eyes" fill="url(#coreLight)" filter="url(#coreGlow)">
+              <ellipse className="robot-eye robot-eye-left" cx="192" cy="76" rx="10" ry="7" />
+              <ellipse className="robot-eye robot-eye-right" cx="228" cy="76" rx="10" ry="7" />
+              <circle cx="195" cy="75" r="2.5" fill="#fff" /><circle cx="231" cy="75" r="2.5" fill="#fff" />
+            </g>
+            <path className="robot-mouth" d="M198 99 Q210 105 222 99" fill="none" stroke="#a9f4fa" strokeWidth="3.5" strokeLinecap="round" />
             <path d="M165 62 L151 70 L153 96 L169 101 M255 62 L269 70 L267 96 L251 101" fill="url(#shellSide)" stroke="#60727b" strokeWidth="3" />
             <path d="M185 119 L235 119 L241 142 L179 142Z" fill="url(#jointMetal)" stroke="#60727b" strokeWidth="2.5" />
 
@@ -115,12 +136,12 @@ export default function RobotCompanion() {
         </svg>
         <div className="robot-axis robot-axis-right">MODE / {copy.name}</div>
       </div>
-      <div className="robot-live-readout" aria-live="polite">
+      <div className="robot-live-readout">
         <div><span>ACTIVE PROCESS</span><strong>{copy.name}</strong></div>
         <div><span>CURRENT ACTION</span><strong>{copy.action}</strong></div>
         <p>{copy.detail}</p>
       </div>
-      <div className="robot-stage-footer"><span>HUMAN-CENTRED ENGINEERING</span><span>SCROLL TO CHANGE MODE <b>↘</b></span></div>
+      <div className="robot-stage-footer"><span>YOUR PORTFOLIO COMPANION</span><button type="button" className="robot-speak-button" onClick={speak} disabled={speaking}>{speaking ? "SPEAKING…" : "▶ HEAR ME"}</button><span>SCROLL TO CHANGE MODE <b>↘</b></span></div>
     </aside>
   );
 }
