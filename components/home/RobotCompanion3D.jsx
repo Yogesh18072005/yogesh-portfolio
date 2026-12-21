@@ -237,11 +237,15 @@ export default function RobotCompanion3D() {
     const clock = new THREE.Clock();
     const pointer = { x: 0, y: 0, active: false };
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
-    const state = { action: "idle", previous: "idle", awake: false, stage: "understand", targetX: 0, targetY: -0.66, x: 0, y: -0.66, targetScale: window.innerWidth < 600 ? 0.34 : 0.52, scale: window.innerWidth < 600 ? 0.34 : 0.52, actionAt: 0, nextAction: 5.5, hoverTarget: null, hoverKind: null, pointSide: 1 };
-    const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk", "read", "point", "examine"];
-    const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2, read: 3.6, point: 3.1, examine: 4.0 };
+    const state = { action: "idle", previous: "idle", awake: false, stage: "understand", layer: "background", targetX: 0, targetY: -0.66, x: 0, y: -0.66, targetScale: window.innerWidth < 600 ? 0.34 : 0.52, scale: window.innerWidth < 600 ? 0.34 : 0.52, actionAt: 0, nextAction: 5.5, hoverTarget: null, hoverKind: null, pointSide: 1, surfDirection: 1, surfSpeed: 1 };
+    const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk", "read", "point", "examine", "surf"];
+    const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2, read: 3.6, point: 3.1, examine: 4.0, surf: 6.8 };
     const clamp = THREE.MathUtils.clamp;
 
+    const setLayer = (layer) => {
+      state.layer = layer;
+      element.dataset.layer = layer;
+    };
     const place = (x, y) => {
       const halfH = 2.2;
       const halfW = halfH * viewport.aspect;
@@ -268,6 +272,7 @@ export default function RobotCompanion3D() {
       place(worldX + side * gap, worldY - (isCard ? 0.12 : 0.08));
     };
     place(viewport.aspect * 0.67, -0.66);
+    setLayer("background");
 
     const resize = () => {
       viewport.width = window.innerWidth;
@@ -293,7 +298,8 @@ export default function RobotCompanion3D() {
     };
 
     const chooseIdle = () => {
-      // The robot should explore real page content, not replay poses at one fixed coordinate.
+      // Pick a behaviour mode first: stay atmospheric, occupy page content, or cross the viewport.
+      const mode = Math.random();
       const candidates = [...document.querySelectorAll(
         "main h1,main h2,main h3,main [data-project-card],main .home-project,main article,main button,main a,[data-robot-react]"
       )].filter((node) => {
@@ -304,16 +310,44 @@ export default function RobotCompanion3D() {
           && rect.right > 12 && rect.left < viewport.width - 12
           && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0.05;
       });
-      const target = candidates.length
-        ? candidates[Math.floor(Math.random() * candidates.length)]
-        : null;
-      const choices = actionNames.filter((name) => name !== state.previous && name !== "read" && name !== "point" && name !== "examine");
-      if (target && Math.random() < 0.78) {
+      const target = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null;
+
+      state.hoverKind = null;
+      if (mode < 0.22) {
+        setLayer("background");
+        resetCompanionScale();
+        state.surfDirection = Math.random() < 0.5 ? -1 : 1;
+        state.surfSpeed = 0.78 + Math.random() * 0.72;
+        chooseAction("surf");
+        return;
+      }
+
+      if (target && mode < 0.78) {
         const kind = target.matches("[data-project-card],.home-project,article") ? "card"
           : target.matches("h1,h2,h3") ? "heading"
           : target.matches("button") ? "button" : "link";
+        const rect = target.getBoundingClientRect();
         state.hoverKind = kind;
-        state.pointSide = target.getBoundingClientRect().left + target.getBoundingClientRect().width / 2 > viewport.width * 0.52 ? 1 : -1;
+        state.pointSide = rect.left + rect.width / 2 > viewport.width * 0.52 ? 1 : -1;
+
+        if (kind === "heading" && Math.random() < 0.34) {
+          // A short nap on the actual text: foreground layer, scaled to the text block.
+          setLayer("foreground");
+          const centerX = (rect.left + rect.width / 2) / viewport.width * 2 - 1;
+          const centerY = 1 - (rect.top + rect.height / 2) / viewport.height * 2;
+          const worldX = centerX * viewport.aspect * 2.2;
+          const worldY = centerY * 2.2;
+          const fitWidth = rect.width * 0.72;
+          const fitHeight = Math.max(rect.height * 1.15, 86);
+          const pixels = Math.min(fitWidth, fitHeight, 190);
+          const scaleOnePixels = viewport.height * (3.25 / 4.4);
+          state.targetScale = clamp(pixels / scaleOnePixels, 0.18, viewport.width < 600 ? 0.38 : 0.48);
+          place(worldX, worldY - 0.08);
+          chooseAction("sleep");
+          return;
+        }
+
+        setLayer("foreground");
         approachElement(target, kind);
         chooseAction(kind === "card" ? (Math.random() < 0.5 ? "examine" : "lean")
           : kind === "heading" ? (Math.random() < 0.5 ? "read" : "peek")
@@ -321,13 +355,16 @@ export default function RobotCompanion3D() {
           : "point");
         return;
       }
-      state.hoverKind = null;
+
+      // Atmospheric mode: remain behind the page and drift to a fresh position.
+      setLayer("background");
       resetCompanionScale();
-      const next = choices[Math.floor(Math.random() * choices.length)];
-      chooseAction(next);
       const edge = Math.random() < 0.5 ? -1 : 1;
       const roamX = (Math.random() * 0.76 + 0.12) * viewport.aspect * 2.2 * edge;
       const roamY = Math.random() * 1.35 - 0.88;
+      const choices = ["idle", "inspect", "stretch", "float", "peek", "walk", "dance"];
+      const next = choices.filter((name) => name !== state.previous)[Math.floor(Math.random() * (choices.filter((name) => name !== state.previous).length || 1))];
+      chooseAction(next);
       place(roamX, roamY);
     };
 
@@ -343,6 +380,7 @@ export default function RobotCompanion3D() {
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       state.awake = true;
+      setLayer("foreground");
       const tag = target.tagName?.toLowerCase();
       const kind = target.matches("[data-project-card],.home-project,article") ? "card"
         : target.matches("h1,h2,h3,h4") ? "heading"
@@ -362,6 +400,7 @@ export default function RobotCompanion3D() {
         state.hoverTarget = null;
         state.hoverKind = null;
         state.awake = false;
+        setLayer("background");
         resetCompanionScale();
         state.nextAction = clock.elapsedTime + 2.5;
       }
@@ -407,8 +446,18 @@ export default function RobotCompanion3D() {
       frame = window.requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
       if (!reducedMotion && !state.awake && time >= state.nextAction) chooseIdle();
+      if (state.action === "surf" && time >= state.nextAction) {
+        state.awake = false;
+        chooseIdle();
+      }
 
       const blend = reducedMotion ? 0.045 : 0.075;
+      if (state.action === "surf" && !reducedMotion) {
+        const halfW = 2.2 * viewport.aspect;
+        const travel = Math.max(0.5, halfW - 0.55);
+        state.targetX = Math.sin((time - state.actionAt) * state.surfSpeed * 1.15) * travel;
+        state.targetY = -0.72 + Math.sin((time - state.actionAt) * state.surfSpeed * 2.3) * 0.1;
+      }
       state.x = smooth(state.x, state.targetX, blend);
       state.y = smooth(state.y, state.targetY, blend);
       state.scale = smooth(state.scale, state.targetScale, blend);
@@ -443,6 +492,7 @@ export default function RobotCompanion3D() {
           break;
         case "examine": headTilt = 0.18; headYaw = pointer.active ? -pointer.x * 0.32 : Math.sin(phase * 1.2) * 0.12; rightShoulder = -0.58; rightElbow = -0.72; torsoLean = 0.1; break;
         case "walk": leftShoulder = Math.sin(phase * 4) * 0.38; rightShoulder = -leftShoulder; legSwing = Math.sin(phase * 4) * 0.38; break;
+        case "surf": leftShoulder = 0.72 + Math.sin(phase * 3.4) * 0.12; rightShoulder = -0.72 - Math.sin(phase * 3.4) * 0.12; leftElbow = 0.28; rightElbow = -0.28; torsoLean = Math.sin(phase * 2.2) * 0.14; headTilt = -0.08; legSwing = Math.sin(phase * 3.4) * 0.18; bob = Math.abs(Math.sin(phase * 3.4)) * 0.045; break;
         default: torsoLean = Math.sin(time * 0.75) * 0.025;
       }
 
