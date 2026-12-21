@@ -209,3 +209,84 @@
 @media(prefers-reduced-motion:reduce){
   .robot-thought-bubble{animation:none}
 }
+
+
+/* White manga thought cloud with a three-dot tail aimed at the robot's head. */
+.robot-thought-bubble{
+  position:fixed;
+  isolation:isolate;
+  overflow:visible;
+  width:min(306px,calc(100vw - 28px));
+  padding:22px 24px 20px;
+  color:#111820;
+  background:#fff;
+  border:2px solid #111820;
+  border-radius:48% 52% 46% 54% / 52% 45% 55% 48%;
+  box-shadow:0 5px 0 rgba(0,0,0,.12),0 12px 30px rgba(0,0,0,.2);
+  transform:translateY(-100%) rotate(-1deg);
+  animation:manga-cloud-appear .38s cubic-bezier(.2,.9,.25,1.15) both;
+}
+/* Cloud lobes sit behind the main white shape to create a comic-style scalloped edge. */
+.robot-thought-bubble::before,
+.robot-thought-bubble::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  display:block;
+  background:#fff;
+  border:2px solid #111820;
+  border-radius:50%;
+}
+.robot-thought-bubble::before{
+  width:72px;height:48px;
+  left:34px;top:-9px;
+}
+.robot-thought-bubble::after{
+  width:78px;height:54px;
+  right:42px;top:-12px;
+}
+.robot-thought-tail{
+  position:absolute;
+  left:13px;
+  bottom:-31px;
+  width:42px;
+  height:34px;
+  pointer-events:none;
+}
+.robot-thought-tail i{
+  position:absolute;
+  display:block;
+  border:2px solid #111820;
+  border-radius:50%;
+  background:#fff;
+}
+.robot-thought-tail i:nth-child(1){width:13px;height:13px;left:0;top:0}
+.robot-thought-tail i:nth-child(2){width:9px;height:9px;left:13px;top:15px}
+.robot-thought-tail i:nth-child(3){width:6px;height:6px;left:26px;top:27px}
+.robot-thought-bubble .robot-conversation-kicker{
+  color:#63737a;
+  font:800 9px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.13em;
+}
+.robot-thought-bubble p{
+  color:#111820;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+}
+.robot-thought-bubble .robot-conversation-actions a,
+.robot-thought-bubble .robot-conversation-actions button{
+  color:#087f98;
+  font-weight:800;
+}
+.robot-thought-bubble .robot-conversation-actions .robot-conversation-dismiss{color:#52636a}
+@keyframes manga-cloud-appear{
+  0%{opacity:0;transform:translateY(calc(-100% + 9px)) rotate(-4deg) scale(.86)}
+  75%{opacity:1;transform:translateY(-100%) rotate(1deg) scale(1.025)}
+  100%{opacity:1;transform:translateY(-100%) rotate(-1deg) scale(1)}
+}
+@media(max-width:600px){
+  .robot-thought-bubble{width:min(276px,calc(100vw - 24px));padding:18px 20px}
+  .robot-thought-tail{left:10px}
+}
+@media(prefers-reduced-motion:reduce){.robot-thought-bubble{animation:none}}
