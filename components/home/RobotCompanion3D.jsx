@@ -1,0 +1,382 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function rounded(parent, size, material, position, radius = 0.08, segments = 3) {
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(size[0], size[1], size[2], segments, radius), material);
+  mesh.position.set(...position);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function capsule(parent, radius, length, material, position) {
+  const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius, length, 5, 10), material);
+  mesh.position.set(...position);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function makeRobot(scene) {
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0xd8e0e2, metalness: 0.62, roughness: 0.27, clearcoat: 0.72, clearcoatRoughness: 0.2 });
+  const shellLight = new THREE.MeshPhysicalMaterial({ color: 0xf1f4f2, metalness: 0.34, roughness: 0.24, clearcoat: 0.9 });
+  const graphite = new THREE.MeshPhysicalMaterial({ color: 0x202b32, metalness: 0.86, roughness: 0.3 });
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x07131a, metalness: 0.72, roughness: 0.16, clearcoat: 1 });
+  const joint = new THREE.MeshStandardMaterial({ color: 0x53636a, metalness: 0.9, roughness: 0.32 });
+  const cyan = new THREE.MeshStandardMaterial({ color: 0x6ceaff, emissive: 0x21bcd7, emissiveIntensity: 2.6, metalness: 0.28, roughness: 0.2 });
+  const mutedCyan = new THREE.MeshStandardMaterial({ color: 0x4d9eaa, emissive: 0x126a7a, emissiveIntensity: 0.65, metalness: 0.6, roughness: 0.28 });
+  const warm = new THREE.MeshStandardMaterial({ color: 0xb58b5b, metalness: 0.82, roughness: 0.28 });
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.58, 48),
+    new THREE.MeshBasicMaterial({ color: 0x071017, transparent: true, opacity: 0.22, depthWrite: false })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -1.105;
+  shadow.scale.set(1.25, 0.58, 1);
+  root.add(shadow);
+
+  const pelvis = new THREE.Group();
+  pelvis.position.y = -0.02;
+  root.add(pelvis);
+  rounded(pelvis, [0.52, 0.3, 0.38], graphite, [0, 0, 0], 0.12);
+  rounded(pelvis, [0.36, 0.12, 0.4], shell, [0, -0.12, 0], 0.045);
+
+  const torso = new THREE.Group();
+  torso.position.y = 0.12;
+  pelvis.add(torso);
+  rounded(torso, [0.76, 0.78, 0.43], shell, [0, 0.43, 0], 0.17, 5);
+  rounded(torso, [0.61, 0.56, 0.12], graphite, [0, 0.46, 0.245], 0.12, 5);
+  rounded(torso, [0.49, 0.12, 0.045], shellLight, [0, 0.77, 0.318], 0.04);
+  rounded(torso, [0.49, 0.09, 0.045], shellLight, [0, 0.15, 0.318], 0.035);
+  const core = new THREE.Group();
+  core.position.set(0, 0.47, 0.326);
+  torso.add(core);
+  const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.022, 10, 48), mutedCyan);
+  core.add(coreRing);
+  const coreLens = new THREE.Mesh(new THREE.CircleGeometry(0.112, 40), cyan);
+  coreLens.position.z = 0.012;
+  core.add(coreLens);
+  rounded(torso, [0.075, 0.2, 0.035], warm, [-0.28, 0.46, 0.31], 0.025);
+  rounded(torso, [0.075, 0.2, 0.035], warm, [0.28, 0.46, 0.31], 0.025);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.2, 12), joint);
+  neck.position.set(0, 0.88, 0);
+  torso.add(neck);
+
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.99, 0);
+  torso.add(headPivot);
+  rounded(headPivot, [0.88, 0.7, 0.68], shellLight, [0, 0.27, 0], 0.22, 6);
+  rounded(headPivot, [0.77, 0.34, 0.085], dark, [0, 0.28, 0.354], 0.13, 6);
+  const eyeL = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [-0.19, 0.3, 0.405], 0.035, 4);
+  const eyeR = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [0.19, 0.3, 0.405], 0.035, 4);
+  rounded(headPivot, [0.13, 0.018, 0.018], mutedCyan, [0, 0.145, 0.406], 0.008);
+  for (const side of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.065, 24), graphite);
+    ear.rotation.z = Math.PI / 2;
+    ear.position.set(side * 0.45, 0.26, 0);
+    headPivot.add(ear);
+    const earLight = new THREE.Mesh(new THREE.CircleGeometry(0.045, 24), mutedCyan);
+    earLight.position.set(side * 0.486, 0.26, 0);
+    earLight.rotation.y = side * Math.PI / 2;
+    headPivot.add(earLight);
+  }
+  rounded(headPivot, [0.2, 0.055, 0.12], graphite, [0, 0.65, -0.04], 0.035);
+  rounded(headPivot, [0.11, 0.035, 0.035], warm, [0.22, 0.48, 0.22], 0.014);
+
+  const arms = [];
+  for (const side of [-1, 1]) {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.43, 0.72, 0);
+    torso.add(shoulder);
+    const shoulderCap = rounded(shoulder, [0.34, 0.32, 0.48], shell, [side * 0.025, -0.02, 0], 0.13, 5);
+    shoulderCap.rotation.z = side * -0.12;
+    rounded(shoulder, [0.08, 0.2, 0.04], warm, [side * 0.17, -0.01, 0.2], 0.025);
+    const upper = capsule(shoulder, 0.115, 0.28, graphite, [side * 0.045, -0.25, 0]);
+    upper.rotation.z = side * -0.08;
+    const elbow = new THREE.Group();
+    elbow.position.set(side * 0.045, -0.45, 0);
+    shoulder.add(elbow);
+    const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 16), joint);
+    elbow.add(elbowJoint);
+    const forearm = capsule(elbow, 0.105, 0.29, shell, [side * 0.012, -0.2, 0]);
+    forearm.rotation.z = side * 0.04;
+    rounded(elbow, [0.19, 0.12, 0.25], shellLight, [side * 0.012, -0.37, 0], 0.055);
+    const hand = new THREE.Group();
+    hand.position.set(side * 0.012, -0.42, 0.015);
+    elbow.add(hand);
+    rounded(hand, [0.17, 0.19, 0.15], graphite, [0, -0.035, 0], 0.055);
+    for (let finger = 0; finger < 3; finger++) {
+      const x = (finger - 1) * 0.052;
+      capsule(hand, 0.027, 0.075, shell, [x, -0.16, 0.005]);
+    }
+    const thumb = capsule(hand, 0.028, 0.07, shell, [side * 0.105, -0.06, 0.015]);
+    thumb.rotation.z = side * -0.8;
+    arms.push({ shoulder, elbow, hand, side });
+  }
+
+  const legs = [];
+  for (const side of [-1, 1]) {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.2, -0.14, 0);
+    pelvis.add(hip);
+    capsule(hip, 0.14, 0.32, shell, [0, -0.22, 0]);
+    const knee = new THREE.Group();
+    knee.position.y = -0.43;
+    hip.add(knee);
+    const kneeJoint = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 16), joint);
+    knee.add(kneeJoint);
+    capsule(knee, 0.112, 0.31, graphite, [0, -0.2, 0]);
+    const ankle = new THREE.Group();
+    ankle.position.y = -0.4;
+    knee.add(ankle);
+    rounded(ankle, [0.25, 0.13, 0.4], shellLight, [0, -0.065, 0.085], 0.06, 4);
+    rounded(ankle, [0.17, 0.035, 0.27], graphite, [0, -0.13, 0.1], 0.018);
+    rounded(ankle, [0.09, 0.025, 0.04], mutedCyan, [0, -0.015, 0.285], 0.01);
+    legs.push({ hip, knee, ankle, side });
+  }
+
+  const rim = new THREE.PointLight(0x52dff5, 1.5, 2.4);
+  rim.position.set(0, 0.5, 0.65);
+  torso.add(rim);
+
+  return { root, torso, pelvis, headPivot, arms, legs, eyeL, eyeR, core, shadow };
+}
+
+function smooth(current, target, amount) {
+  return current + (target - current) * amount;
+}
+
+export default function RobotCompanion3D() {
+  const host = useRef(null);
+
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return undefined;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+    } catch {
+      element.dataset.webgl = "unavailable";
+      return undefined;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.setClearColor(0x000000, 0);
+    element.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-2, 2, 2, -2, 0.1, 50);
+    camera.position.set(0, 0.1, 12);
+    camera.lookAt(0, 0, 0);
+    scene.add(new THREE.HemisphereLight(0xe9f8ff, 0x35404a, 2.05));
+    const key = new THREE.DirectionalLight(0xfff3e7, 3.2);
+    key.position.set(-3.5, 5, 6);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x63d8f2, 2.4);
+    fill.position.set(4, 1.5, 3);
+    scene.add(fill);
+    const back = new THREE.DirectionalLight(0x9ba8ff, 1.3);
+    back.position.set(0, 3, -4);
+    scene.add(back);
+
+    const rig = makeRobot(scene);
+    const reducedMotion = window.matchMedia(reducedMotionQuery).matches;
+    const clock = new THREE.Clock();
+    const pointer = { x: 0, y: 0, active: false };
+    const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
+    const state = { action: "idle", previous: "idle", awake: false, stage: "understand", targetX: 0, targetY: -0.66, x: 0, y: -0.66, actionAt: 0, nextAction: 5.5, hoverTarget: null };
+    const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk"];
+    const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2 };
+    const clamp = THREE.MathUtils.clamp;
+
+    const place = (x, y) => {
+      const halfH = 2.2;
+      const halfW = halfH * viewport.aspect;
+      state.targetX = clamp(x, -halfW + 0.48, halfW - 0.48);
+      state.targetY = clamp(y, -1.15, 0.52);
+    };
+    place(viewport.aspect * 0.67, -0.66);
+
+    const resize = () => {
+      viewport.width = window.innerWidth;
+      viewport.height = window.innerHeight;
+      viewport.aspect = viewport.width / viewport.height;
+      const halfH = 2.2;
+      camera.left = -halfH * viewport.aspect;
+      camera.right = halfH * viewport.aspect;
+      camera.top = halfH;
+      camera.bottom = -halfH;
+      camera.updateProjectionMatrix();
+      renderer.setSize(viewport.width, viewport.height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      place(viewport.aspect * 0.67, -0.66);
+      if (viewport.width < 600) rig.root.scale.setScalar(0.76);
+      else rig.root.scale.setScalar(0.9);
+    };
+
+    const chooseAction = (name) => {
+      state.previous = state.action;
+      state.action = name;
+      state.actionAt = clock.elapsedTime;
+      state.nextAction = clock.elapsedTime + (actionDuration[name] || 3.5);
+    };
+
+    const chooseIdle = () => {
+      const choices = actionNames.filter((name) => name !== state.previous && name !== "walk");
+      chooseAction(choices[Math.floor(Math.random() * choices.length)]);
+      if (state.action === "peek") place(viewport.aspect * 0.61, -0.63);
+      if (state.action === "walk") place(-viewport.aspect * 0.56, -0.72);
+    };
+
+    const onPointerMove = (event) => {
+      pointer.x = (event.clientX / viewport.width) * 2 - 1;
+      pointer.y = 1 - (event.clientY / viewport.height) * 2;
+      pointer.active = true;
+    };
+    const onPointerLeave = () => { pointer.active = false; };
+    const onPointerOver = (event) => {
+      const target = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react]") : null;
+      if (!target || target === state.hoverTarget) return;
+      state.hoverTarget = target;
+      state.awake = true;
+      chooseAction("wave");
+      const rect = target.getBoundingClientRect();
+      const targetX = ((rect.left + rect.width / 2) / viewport.width * 2 - 1) * viewport.aspect * 2.2;
+      const targetY = (1 - (rect.top + rect.height / 2) / viewport.height * 2) * 2.2;
+      place(targetX + (targetX > 0 ? -0.48 : 0.48), clamp(targetY - 0.25, -1.1, 0.4));
+    };
+    const onPointerOut = (event) => {
+      const from = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react]") : null;
+      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest("a,button,[role='button'],[data-robot-react]") : null;
+      if (from && from !== to) {
+        state.hoverTarget = null;
+        state.awake = false;
+        state.nextAction = clock.elapsedTime + 2.5;
+      }
+    };
+    const onScroll = () => {
+      const sections = [...document.querySelectorAll("[data-scroll-stage]")];
+      if (!sections.length) return;
+      const center = window.innerHeight * 0.53;
+      const active = sections.map((node) => ({ node, rect: node.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.top < center && rect.bottom > center)
+        .sort((a, b) => Math.abs(a.rect.top + a.rect.height / 2 - center) - Math.abs(b.rect.top + b.rect.height / 2 - center))[0];
+      if (active) {
+        const next = active.node.getAttribute("data-scroll-stage");
+        if (next && next !== state.stage) {
+          state.stage = next;
+          chooseAction(next === "build" ? "inspect" : next === "plan" ? "peek" : next === "improve" ? "lean" : "idle");
+        }
+      }
+    };
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave);
+    document.addEventListener("pointerover", onPointerOver, true);
+    document.addEventListener("pointerout", onPointerOut, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    let frame = 0;
+    let disposed = false;
+    const animate = () => {
+      if (disposed) return;
+      frame = window.requestAnimationFrame(animate);
+      const time = clock.getElapsedTime();
+      const dt = Math.min(clock.getDelta(), 0.04);
+      if (!reducedMotion && !state.awake && time >= state.nextAction) chooseIdle();
+
+      const blend = reducedMotion ? 0.045 : 0.075;
+      state.x = smooth(state.x, state.targetX, blend);
+      state.y = smooth(state.y, state.targetY, blend);
+      rig.root.position.set(state.x, state.y + (reducedMotion ? 0 : Math.sin(time * 1.6) * 0.025), 0);
+      const phase = time - state.actionAt;
+      const wave = Math.sin(phase * 4.2);
+      const sway = Math.sin(time * 1.25);
+      const head = rig.headPivot;
+      const torso = rig.torso;
+      const left = rig.arms[0], right = rig.arms[1];
+      const legL = rig.legs[0], legR = rig.legs[1];
+      let leftShoulder = 0.08, rightShoulder = -0.08, leftElbow = 0.06, rightElbow = -0.06;
+      let torsoLean = 0, headTilt = Math.sin(time * 0.7) * 0.025, headYaw = pointer.active ? -pointer.x * 0.12 : sway * 0.08;
+      let legSwing = 0, bob = 0;
+
+      switch (state.action) {
+        case "wave": rightShoulder = -1.55 + Math.sin(phase * 5) * 0.08; rightElbow = -0.75 + Math.sin(phase * 4) * 0.18; headTilt = -0.08; break;
+        case "stretch": leftShoulder = 1.8 + Math.sin(phase * 2.2) * 0.08; rightShoulder = -1.8 - Math.sin(phase * 2.2) * 0.08; torsoLean = -0.04; break;
+        case "inspect": headTilt = 0.14 + Math.sin(phase * 2) * 0.035; headYaw = pointer.active ? -pointer.x * 0.28 : Math.sin(phase * 1.1) * 0.24; rightShoulder = -0.42; rightElbow = -0.55; break;
+        case "lean": torsoLean = 0.19; headTilt = -0.13; leftShoulder = 0.32; rightShoulder = -0.28; break;
+        case "sleep": headTilt = 0.34; torsoLean = -0.04; leftShoulder = 0.28; rightShoulder = -0.28; leftElbow = 0.35; rightElbow = -0.35; break;
+        case "dance": leftShoulder = 0.9 + wave * 0.32; rightShoulder = -0.9 - wave * 0.32; leftElbow = 0.45; rightElbow = -0.45; torsoLean = Math.sin(phase * 5) * 0.12; bob = Math.abs(Math.sin(phase * 5)) * 0.07; legSwing = Math.sin(phase * 5) * 0.28; break;
+        case "float": leftShoulder = 0.5; rightShoulder = -0.5; bob = Math.sin(phase * 2.1) * 0.12; torsoLean = Math.sin(phase * 1.5) * 0.035; break;
+        case "peek": headTilt = -0.22; torsoLean = 0.12; rightShoulder = -0.55; break;
+        case "walk": leftShoulder = Math.sin(phase * 4) * 0.38; rightShoulder = -leftShoulder; legSwing = Math.sin(phase * 4) * 0.38; break;
+        default: torsoLean = Math.sin(time * 0.75) * 0.025;
+      }
+
+      torso.rotation.z = smooth(torso.rotation.z, torsoLean, blend);
+      torso.position.y = smooth(torso.position.y, 0.12 + bob, blend);
+      head.rotation.z = smooth(head.rotation.z, headTilt, blend);
+      head.rotation.y = smooth(head.rotation.y, headYaw, blend);
+      head.rotation.x = smooth(head.rotation.x, pointer.active ? pointer.y * 0.045 : 0, blend);
+      left.shoulder.rotation.z = smooth(left.shoulder.rotation.z, leftShoulder, blend);
+      right.shoulder.rotation.z = smooth(right.shoulder.rotation.z, rightShoulder, blend);
+      left.elbow.rotation.z = smooth(left.elbow.rotation.z, leftElbow, blend);
+      right.elbow.rotation.z = smooth(right.elbow.rotation.z, rightElbow, blend);
+      legL.hip.rotation.z = smooth(legL.hip.rotation.z, legSwing, blend);
+      legR.hip.rotation.z = smooth(legR.hip.rotation.z, -legSwing, blend);
+      legL.knee.rotation.z = smooth(legL.knee.rotation.z, Math.max(0, -legSwing) * 0.55, blend);
+      legR.knee.rotation.z = smooth(legR.knee.rotation.z, Math.max(0, legSwing) * 0.55, blend);
+      rig.eyeL.scale.y = smooth(rig.eyeL.scale.y, state.action === "sleep" ? 0.08 : 1, 0.18);
+      rig.eyeR.scale.y = smooth(rig.eyeR.scale.y, state.action === "sleep" ? 0.08 : 1, 0.18);
+      rig.core.rotation.z = Math.sin(time * 0.7) * 0.06;
+      rig.shadow.material.opacity = 0.18 + (1 - bob * 2) * 0.035;
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      disposed = true;
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("pointerover", onPointerOver, true);
+      document.removeEventListener("pointerout", onPointerOut, true);
+      window.removeEventListener("scroll", onScroll);
+      scene.traverse((object) => {
+        if (object.geometry) object.geometry.dispose();
+        if (object.material) {
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
+      });
+      renderer.dispose();
+      if (renderer.domElement.parentNode === element) element.removeChild(renderer.domElement);
+    };
+  }, []);
+
+  return (
+    <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d">
+      <span className="sr-only">A 3D robot companion explores the portfolio and reacts to the page.</span>
+    </div>
+  );
+}
