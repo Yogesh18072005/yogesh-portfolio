@@ -264,15 +264,59 @@ export default function RobotCompanion3D() {
       }
       state.nextAction = clock.elapsedTime + duration;
     };
-    const anchorNearRobot = () => {
-      const px = (state.targetX / (viewport.aspect * 2.2) + 1) * 0.5 * viewport.width;
-      const py = (1 - state.targetY / 2.2) * 0.5 * viewport.height;
-      // Place the cloud beside the robot; its three-dot tail points down-left
-      // toward the robot's head rather than floating independently on the page.
-      const left = clamp(px + 40, 12, viewport.width - 340);
-      const headY = py - (viewport.width < 600 ? 43 : 68);
-      const top = clamp(headY - 30, 92, viewport.height - 205);
-      return { left, top };
+    const layoutCompanionForTopic = (target = null) => {
+      const rect = target?.getBoundingClientRect?.();
+      const mobile = viewport.width < 600;
+      const margin = mobile ? 14 : 28;
+      const robotHalf = mobile ? 34 : 54;
+      let robotX = viewport.width * 0.86;
+      let robotY = viewport.height * 0.58;
+      let robotScale = mobile ? 0.27 : 0.40;
+      let bubbleWidth = mobile ? 250 : 292;
+      let bubbleSide = "right";
+
+      if (rect && rect.width > 0 && rect.height > 0) {
+        const leftSpace = Math.max(0, rect.left - margin);
+        const rightSpace = Math.max(0, viewport.width - rect.right - margin);
+        const verticalSpace = Math.max(rect.top, viewport.height - rect.bottom);
+        const topicIsWide = rect.width > viewport.width * 0.68;
+
+        if (!topicIsWide && Math.max(leftSpace, rightSpace) > robotHalf + 72) {
+          const useRight = rightSpace >= leftSpace;
+          const freeSpace = useRight ? rightSpace : leftSpace;
+          robotX = useRight
+            ? rect.right + Math.min(freeSpace * 0.56, robotHalf + 72)
+            : rect.left - Math.min(freeSpace * 0.56, robotHalf + 72);
+          bubbleSide = useRight ? "right" : "left";
+          robotY = clamp(rect.top + rect.height * 0.48, 110, viewport.height - 130);
+          robotScale = clamp(freeSpace / 470, mobile ? 0.19 : 0.25, mobile ? 0.31 : 0.49);
+          bubbleWidth = clamp(freeSpace - robotHalf - 12, mobile ? 174 : 205, mobile ? 270 : 316);
+        } else {
+          // Wide sections have no useful side gutter: use the clearest upper/lower corner.
+          const useTop = rect.top > viewport.height - rect.bottom;
+          robotX = clamp(viewport.width * (useTop ? 0.86 : 0.88), margin + robotHalf, viewport.width - margin - robotHalf);
+          robotY = useTop
+            ? clamp(rect.top - 76, 105, viewport.height - 125)
+            : clamp(rect.bottom + 76, 105, viewport.height - 125);
+          robotScale = clamp(Math.max(verticalSpace, viewport.width * 0.22) / 520, mobile ? 0.19 : 0.26, mobile ? 0.30 : 0.43);
+          bubbleWidth = mobile ? 238 : 286;
+        }
+      }
+
+      robotX = clamp(robotX, margin + robotHalf, viewport.width - margin - robotHalf);
+      robotY = clamp(robotY, 105, viewport.height - 118);
+      const worldX = (robotX / viewport.width * 2 - 1) * viewport.aspect * 2.2;
+      const worldY = (1 - robotY / viewport.height * 2) * 2.2;
+      place(worldX, worldY);
+      state.targetScale = robotScale;
+
+      const headY = robotY - (mobile ? 39 : 62);
+      const gap = 16;
+      let left = bubbleSide === "left" ? robotX - bubbleWidth - gap : robotX + gap;
+      if (left + bubbleWidth > viewport.width - margin) left = robotX - bubbleWidth - gap;
+      if (left < margin) left = clamp(robotX + gap, margin, viewport.width - bubbleWidth - margin);
+      const top = clamp(headY - 24, 76, viewport.height - 170);
+      return { left, top, width: bubbleWidth, tailSide: left < robotX ? "right" : "left" };
     };
 
     const topicFor = (target, pathname = window.location.pathname) => {
@@ -362,8 +406,7 @@ export default function RobotCompanion3D() {
       if (!topic || (!force && seenTopics.current.has(topic.id))) return;
       seenTopics.current.add(topic.id);
       state.activeTopic = topic.id;
-      const rect = target?.getBoundingClientRect?.();
-      const anchor = anchorNearRobot();
+      const anchor = layoutCompanionForTopic(target || sectionAtViewportCenter());
       setConversation({ ...topic, ...anchor, expanded: false });
     };
 
@@ -631,7 +674,7 @@ export default function RobotCompanion3D() {
     <>
       <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d" />
       {conversation && (
-        <aside className="robot-conversation robot-thought-bubble" style={{ left: conversation.left, top: conversation.top }} aria-live="polite" aria-label="Robot guide">
+        <aside className="robot-conversation robot-thought-bubble" data-tail-side={conversation.tailSide || "left"} style={{ left: conversation.left, top: conversation.top, width: conversation.width }} aria-live="polite" aria-label="Robot guide">
           <span className="robot-thought-tail" aria-hidden="true"><i /><i /><i /></span>
           <span className="robot-conversation-kicker">PORTFOLIO GUIDE / {conversation.label}</span>
           <p>{conversation.expanded ? conversation.explanation : conversation.question}</p>
