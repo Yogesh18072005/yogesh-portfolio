@@ -370,7 +370,9 @@ export default function RobotCompanion3D() {
       state.targetScale = clamp(scalePx / (viewport.height * (3.25 / 4.4)), viewport.width < 600 ? 0.19 : 0.17, viewport.width < 600 ? 0.34 : 0.39);
       if (Math.max(leftSpace, rightSpace) < 95) {
         const below = rect.bottom + 82 < viewport.height - 50;
-        place((rect.left + rect.width / 2) / viewport.width * 2.2 * viewport.aspect - viewport.aspect * 2.2, ((viewport.height - (below ? rect.bottom + 62 : rect.top - 62)) / viewport.height * 2 - 1) * 2.2);
+        const centerX = (rect.left + rect.width / 2) / viewport.width;
+        const screenY = below ? rect.bottom + 62 : rect.top - 62;
+        place((centerX * 2 - 1) * viewport.aspect * 2.2, (1 - screenY / viewport.height * 2) * 2.2);
       } else {
         const worldX = (xPx / viewport.width * 2 - 1) * viewport.aspect * 2.2;
         const worldY = (1 - yPx / viewport.height * 2) * 2.2;
@@ -407,6 +409,13 @@ export default function RobotCompanion3D() {
         return rect.bottom > 90 && rect.top < viewport.height - 90;
       }) || main;
     };
+
+    const onPointerMove = (event) => {
+      pointer.x = (event.clientX / viewport.width) * 2 - 1;
+      pointer.y = 1 - (event.clientY / viewport.height) * 2;
+      pointer.active = true;
+    };
+    const onPointerLeave = () => { pointer.active = false; };
 
     const onScroll = () => {
       const target = sectionAtViewportCenter();
@@ -455,9 +464,11 @@ export default function RobotCompanion3D() {
 
     const initialTopic = topicFor(sectionAtViewportCenter());
     state.activeTopic = initialTopic.id;
-    window.setTimeout(() => showTopic(initialTopic), 1600);
+    const initialTimer = window.setTimeout(() => showTopic(initialTopic), 1600);
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
@@ -578,7 +589,10 @@ export default function RobotCompanion3D() {
       disposed = true;
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(initialTimer);
       document.removeEventListener("pointerover", onPointerOver, true);
       document.removeEventListener("pointerout", onPointerOut, true);
       routeObserver.disconnect();
