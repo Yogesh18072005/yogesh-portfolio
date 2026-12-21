@@ -424,6 +424,7 @@ export default function RobotCompanion3D() {
     const onPointerLeave = () => { pointer.active = false; };
 
     const onScroll = () => {
+      if (state.hoverTarget) return;
       const target = sectionAtViewportCenter();
       if (!target) return;
       const topic = topicFor(target);
@@ -441,7 +442,7 @@ export default function RobotCompanion3D() {
     const interactiveSelector = "a[href],button,[role='button'],[data-robot-react]";
     const onPointerOver = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
-      const target = origin?.closest("h1,h2,h3," + interactiveSelector);
+      const target = origin?.closest("[data-project-card],.home-project,.project-row,article") || origin?.closest("h1,h2,h3," + interactiveSelector);
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       const topic = topicFor(target);
@@ -458,8 +459,9 @@ export default function RobotCompanion3D() {
     };
     const onPointerOut = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
-      const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest("h1,h2,h3," + interactiveSelector) : null;
-      const from = origin?.closest("h1,h2,h3," + interactiveSelector);
+      const nextOrigin = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+      const next = nextOrigin?.closest("[data-project-card],.home-project,.project-row,article") || nextOrigin?.closest("h1,h2,h3," + interactiveSelector);
+      const from = origin?.closest("[data-project-card],.home-project,.project-row,article") || origin?.closest("h1,h2,h3," + interactiveSelector);
       if (from && from !== next) {
         state.hoverTarget = null;
         setLayer("background");
