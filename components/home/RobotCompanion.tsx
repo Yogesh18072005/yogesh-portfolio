@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 type Stage = "understand" | "plan" | "build" | "improve";
-type IdleAction = "sleep" | "stretch" | "inspect" | "lean" | "look" | "wave";
-const idleActions: IdleAction[] = ["sleep", "stretch", "inspect", "lean", "look", "wave"];
-const idleLines: Record<IdleAction, string> = { sleep: "Taking a tiny recharge break. Psst… come say hello.", stretch: "System stretch! Even helpful robots need to loosen up.", inspect: "Running a quiet scan. There’s always something interesting here.", lean: "Just hanging out. This portfolio has a lot to explore.", look: "Did something move over there? I’m keeping an eye on things.", wave: "A little wave in case you’re new around here." };
+type IdleAction = "sleep" | "stretch" | "inspect" | "lean" | "look" | "wave" | "surf-left" | "surf-right" | "dance" | "float" | "peek";
+const idleActions: IdleAction[] = ["sleep", "stretch", "inspect", "lean", "look", "wave", "surf-left", "surf-right", "dance", "float", "peek"];
+const idleLines: Record<IdleAction, string> = { sleep: "Taking a tiny recharge break. Psst… come say hello.", stretch: "System stretch! Even helpful robots need to loosen up.", inspect: "Running a quiet scan. There’s always something interesting here.", lean: "Just hanging out. This portfolio has a lot to explore.", look: "Did something move over there? I’m keeping an eye on things.", wave: "A little wave in case you’re new around here.", "surf-left": "Catch me if you can — cruising across the scene!", "surf-right": "Whoosh! Taking the scenic route to the other side.", dance: "A little robot dance. No reason. Just vibes.", float: "Defying gravity for a moment. Normal system behaviour.", peek: "Psst… I’m checking out what’s happening over there." };
 
 const stageCopy: Record<Stage, { index: string; name: string; action: string; detail: string; line: string; voice: string }> = {
   understand: { index: "01", name: "CURIOUS", action: "Observe", detail: "Getting to know the work", line: "Hey! Welcome in. I’ll show you how ideas turn into useful things.", voice: "Hey! Welcome in. I’ll show you how ideas turn into useful things." },
@@ -77,7 +77,7 @@ export default function RobotCompanion() {
       <div className="robot-display" onPointerEnter={(event) => { setAwake(true); const bounds = event.currentTarget.getBoundingClientRect(); setCursorSide(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right"); }} onPointerMove={(event) => { const bounds = event.currentTarget.getBoundingClientRect(); setCursorSide(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right"); }} onPointerLeave={() => setAwake(false)}>
         <div className="robot-axis robot-axis-left">SYSTEM / {copy.index}</div>
         {!awake && idleAction === "sleep" && <span className="robot-sleep-z">Z<span>z</span><i>z</i></span>}
-        {!awake && ["inspect", "stretch", "wave"].includes(idleAction) && <span className="robot-idle-note">{idleAction === "inspect" ? "SCANNING…" : idleAction === "stretch" ? "MORNING ROUTINE" : "HELLO THERE"}</span>}
+        {!awake && ["inspect", "stretch", "wave", "surf-left", "surf-right", "dance", "float", "peek"].includes(idleAction) && <span className="robot-idle-note">{idleAction === "inspect" ? "SCANNING…" : idleAction === "stretch" ? "MORNING ROUTINE" : idleAction === "surf-left" || idleAction === "surf-right" ? "CRUISING…" : idleAction === "dance" ? "GROOVE MODE" : idleAction === "float" ? "LOW GRAVITY" : idleAction === "peek" ? "JUST PEEKING" : "HELLO THERE"}</span>}
         {awake && <span className="robot-wake-flash">OH! HELLO.</span>}
         <span className="robot-hover-hint">{awake ? "I SEE YOU" : "HOVER TO WAKE"}</span>
         <svg className="robot-figure" viewBox="0 0 420 540" role="img" aria-label={`Humanoid robot in ${copy.action.toLowerCase()} mode`}>
