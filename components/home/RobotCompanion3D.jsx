@@ -227,8 +227,8 @@ export default function RobotCompanion3D() {
       renderer.setSize(viewport.width, viewport.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       place(viewport.aspect * 0.67, -0.66);
-      if (viewport.width < 600) rig.root.scale.setScalar(0.76);
-      else rig.root.scale.setScalar(0.9);
+      if (viewport.width < 600) rig.root.scale.setScalar(0.5);
+      else rig.root.scale.setScalar(0.68);
     };
 
     const chooseAction = (name) => {
@@ -239,10 +239,10 @@ export default function RobotCompanion3D() {
     };
 
     const chooseIdle = () => {
-      const choices = actionNames.filter((name) => name !== state.previous && name !== "walk");
+      const choices = actionNames.filter((name) => name !== state.previous);
       chooseAction(choices[Math.floor(Math.random() * choices.length)]);
       if (state.action === "peek") place(viewport.aspect * 0.61, -0.63);
-      if (state.action === "walk") place(-viewport.aspect * 0.56, -0.72);
+      if (state.action === "walk") place((Math.random() * 1.25 - 0.62) * viewport.aspect * 2.2, -0.72);
     };
 
     const onPointerMove = (event) => {
@@ -287,6 +287,7 @@ export default function RobotCompanion3D() {
       }
     };
 
+    resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave);
