@@ -168,3 +168,53 @@ html body .hero-robot-stage.robot-idle-peek{animation:roamer-peek 1.8s ease-in-o
   html body .hero-robot-stage .robot-speech{right:0!important;bottom:195px!important;width:min(210px,72vw)!important;font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){html body .hero-robot-stage{animation:none!important}}
+
+
+/* Action-specific silhouette changes: the companion changes shape, not just position. */
+html body .hero-robot-stage .robot-body{transform-box:fill-box;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+html body .hero-robot-stage .robot-head{transform-box:fill-box;transform-origin:50% 85%;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+html body .hero-robot-stage .robot-arm{transform-box:fill-box;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+html body .hero-robot-stage .robot-arm-left{transform-origin:90% 15%}
+html body .hero-robot-stage .robot-arm-right{transform-origin:10% 15%}
+html body .hero-robot-stage .robot-shape-sleep .robot-body{transform:translateY(18px) scaleX(1.13) scaleY(.78) rotate(-5deg)}
+html body .hero-robot-stage .robot-shape-sleep .robot-head{transform:rotate(-24deg) translateY(8px)}
+html body .hero-robot-stage .robot-shape-sleep .robot-arm-left{transform:rotate(35deg) translate(12px,12px)}
+html body .hero-robot-stage .robot-shape-sleep .robot-arm-right{transform:rotate(-35deg) translate(-12px,12px)}
+html body .hero-robot-stage .robot-shape-stretch .robot-body{transform:scaleX(.9) scaleY(1.12) translateY(-12px)}
+html body .hero-robot-stage .robot-shape-stretch .robot-head{transform:translateY(-12px) rotate(4deg)}
+html body .hero-robot-stage .robot-shape-stretch .robot-arm-left{transform:rotate(-105deg) translate(-8px,-12px)}
+html body .hero-robot-stage .robot-shape-stretch .robot-arm-right{transform:rotate(105deg) translate(8px,-12px)}
+html body .hero-robot-stage .robot-shape-inspect .robot-body{transform:scaleX(.94) rotate(-4deg)}
+html body .hero-robot-stage .robot-shape-inspect .robot-head{transform:rotate(18deg) translate(5px,-3px) scale(1.08)}
+html body .hero-robot-stage .robot-shape-inspect .robot-arm-right{transform:rotate(-22deg) translate(-5px,-5px)}
+html body .hero-robot-stage .robot-shape-lean .robot-body{transform:translate(18px,5px) scaleX(.88) skewY(-5deg) rotate(9deg)}
+html body .hero-robot-stage .robot-shape-lean .robot-head{transform:rotate(-12deg) translateX(-4px)}
+html body .hero-robot-stage .robot-shape-lean .robot-arm-left{transform:rotate(28deg) translate(7px,4px)}
+html body .hero-robot-stage .robot-shape-look .robot-body{transform:scaleX(.92) rotate(2deg)}
+html body .hero-robot-stage .robot-shape-look .robot-head{transform:translateX(13px) rotate(20deg) scale(1.06)}
+html body .hero-robot-stage .robot-shape-wave .robot-arm-right{transform:rotate(-118deg) translate(-9px,-8px)}
+html body .hero-robot-stage .robot-shape-wave .robot-head{transform:rotate(8deg) translateY(-4px)}
+html body .hero-robot-stage .robot-shape-surf-left .robot-body{transform:skewX(-13deg) rotate(-12deg) scaleX(1.08)}
+html body .hero-robot-stage .robot-shape-surf-left .robot-head{transform:rotate(15deg) translateY(-5px)}
+html body .hero-robot-stage .robot-shape-surf-left .robot-arm-left{transform:rotate(-48deg)}
+html body .hero-robot-stage .robot-shape-surf-left .robot-arm-right{transform:rotate(38deg)}
+html body .hero-robot-stage .robot-shape-surf-right .robot-body{transform:skewX(13deg) rotate(12deg) scaleX(1.08)}
+html body .hero-robot-stage .robot-shape-surf-right .robot-head{transform:rotate(-15deg) translateY(-5px)}
+html body .hero-robot-stage .robot-shape-surf-right .robot-arm-left{transform:rotate(-38deg)}
+html body .hero-robot-stage .robot-shape-surf-right .robot-arm-right{transform:rotate(48deg)}
+html body .hero-robot-stage .robot-shape-dance .robot-body{transform:scaleX(1.12) scaleY(.9) rotate(8deg)}
+html body .hero-robot-stage .robot-shape-dance .robot-head{transform:rotate(-18deg) translateY(-7px) scale(1.08)}
+html body .hero-robot-stage .robot-shape-dance .robot-arm-left{transform:rotate(-72deg)}
+html body .hero-robot-stage .robot-shape-dance .robot-arm-right{transform:rotate(68deg)}
+html body .hero-robot-stage .robot-shape-float .robot-body{transform:scaleX(.84) scaleY(1.16) translateY(-8px)}
+html body .hero-robot-stage .robot-shape-float .robot-head{transform:translateY(-10px) scale(1.04)}
+html body .hero-robot-stage .robot-shape-float .robot-arm-left{transform:rotate(-28deg) translateY(-8px)}
+html body .hero-robot-stage .robot-shape-float .robot-arm-right{transform:rotate(28deg) translateY(-8px)}
+html body .hero-robot-stage .robot-shape-peek .robot-body{transform:scaleX(.72) scaleY(.94) translateX(22px) rotate(8deg)}
+html body .hero-robot-stage .robot-shape-peek .robot-head{transform:translate(-13px,4px) rotate(-22deg) scale(1.12)}
+html body .hero-robot-stage .robot-shape-peek .robot-arm-right{transform:rotate(-55deg) translate(-12px,0)}
+html body .hero-robot-stage .robot-shape-awake .robot-head{transform:translateY(-8px) scale(1.1) rotate(5deg)}
+html body .hero-robot-stage .robot-shape-awake .robot-arm-right{transform:rotate(-105deg) translate(-7px,-8px)}
+@media(prefers-reduced-motion:reduce){
+ html body .hero-robot-stage .robot-body,html body .hero-robot-stage .robot-head,html body .hero-robot-stage .robot-arm{transition:none!important}
+}
