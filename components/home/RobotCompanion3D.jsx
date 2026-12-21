@@ -93,7 +93,7 @@ function makeRobot(scene) {
   rounded(headPivot, [0.77, 0.34, 0.085], dark, [0, 0.28, 0.354], 0.13, 6);
   const eyeL = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [-0.19, 0.3, 0.405], 0.035, 4);
   const eyeR = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [0.19, 0.3, 0.405], 0.035, 4);
-  rounded(headPivot, [0.13, 0.018, 0.018], mutedCyan, [0, 0.145, 0.406], 0.008);
+  const mouth = rounded(headPivot, [0.13, 0.018, 0.018], mutedCyan, [0, 0.145, 0.406], 0.008);
   // Brow ridge and cheek armour frame the optical display like a designed faceplate.
   const brow = rounded(headPivot, [0.62, 0.055, 0.095], graphite, [0, 0.49, 0.335], 0.025, 4);
   brow.rotation.z = -0.025;
@@ -187,7 +187,7 @@ function makeRobot(scene) {
   rim.position.set(0, 0.5, 0.65);
   torso.add(rim);
 
-  return { root, torso, pelvis, headPivot, arms, legs, eyeL, eyeR, pupilL, pupilR, brow, core, shadow };
+  return { root, torso, pelvis, headPivot, arms, legs, eyeL, eyeR, pupilL, pupilR, brow, mouth, core, shadow };
 }
 
 function smooth(current, target, amount) {
@@ -668,6 +668,18 @@ export default function RobotCompanion3D() {
       rig.pupilR.position.y = smooth(rig.pupilR.position.y, 0.3 + gazeY, 0.18);
       const browTilt = curious ? -0.12 : focused ? 0.035 : sleepy ? 0.08 : 0;
       rig.brow.rotation.z = smooth(rig.brow.rotation.z, browTilt, 0.1);
+      const friendly = state.action === "wave" || state.action === "peek";
+      const mouthWidth = sleepy ? 0.72 : friendly ? 1.55 : focused ? 0.82 : 1;
+      rig.mouth.scale.x = smooth(rig.mouth.scale.x, mouthWidth, 0.12);
+      rig.mouth.scale.y = smooth(rig.mouth.scale.y, sleepy ? 1.5 : 1, 0.12);
+
+      // Tiny secondary movements keep the character alive without making it fidget.
+      const breath = Math.sin(time * 1.65) * 0.006;
+      torso.scale.y = smooth(torso.scale.y, 1 + breath, 0.08);
+      const nod = focused ? Math.sin(phase * 2.1) * 0.035 : state.action === "wave" ? Math.sin(phase * 3) * 0.025 : 0;
+      head.rotation.x = smooth(head.rotation.x, (pointer.active ? pointer.y * 0.04 : 0) + nod, 0.09);
+      left.hand.rotation.z = smooth(left.hand.rotation.z, Math.sin(time * 0.8) * 0.025, 0.08);
+      right.hand.rotation.z = smooth(right.hand.rotation.z, Math.sin(time * 0.8 + 0.7) * 0.025, 0.08);
       rig.core.rotation.z = Math.sin(time * 0.7) * 0.06;
       rig.shadow.material.opacity = 0.18 + (1 - bob * 2) * 0.035;
       renderer.render(scene, camera);
