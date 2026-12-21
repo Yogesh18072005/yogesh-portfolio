@@ -447,3 +447,105 @@
   .home-page.immersive-home .robot-body{animation:none}
   .home-page.immersive-home .robot-arm,.home-page.immersive-home .robot-body,.home-page.immersive-home .robot-core{transition:none}
 }
+
+
+/* Character pass: give the companion a readable face, voice and personality */
+.home-page.immersive-home .hero-robot-stage{
+  min-height:680px;
+  border:1px solid rgba(91,224,244,.42);
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(22,170,197,.22),transparent 48%),
+    linear-gradient(145deg,rgba(9,34,44,.98),rgba(3,10,16,.98));
+  box-shadow:inset 0 0 80px rgba(31,191,216,.11),0 30px 100px rgba(0,0,0,.48),0 0 38px rgba(28,180,207,.08);
+}
+.home-page.immersive-home .robot-speech{
+  position:relative;z-index:4;
+  width:min(92%,390px);min-height:72px;
+  margin:16px auto 0;padding:15px 18px 15px 38px;
+  border:1px solid rgba(116,231,246,.48);
+  border-radius:16px 16px 16px 4px;
+  background:linear-gradient(135deg,rgba(16,56,68,.96),rgba(7,25,34,.96));
+  color:#effcff;
+  font:500 13px/1.55 var(--font-sans,Arial,sans-serif);
+  box-shadow:0 12px 34px rgba(0,0,0,.28),0 0 28px rgba(45,201,225,.09);
+  animation:robot-speech-in .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.home-page.immersive-home .robot-speech:after{
+  content:"";position:absolute;left:20px;bottom:-8px;width:14px;height:14px;
+  background:#0b2c38;border-right:1px solid rgba(116,231,246,.48);
+  border-bottom:1px solid rgba(116,231,246,.48);transform:rotate(45deg);
+}
+.home-page.immersive-home .robot-speech-dot{
+  position:absolute;left:17px;top:20px;width:9px;height:9px;border-radius:50%;
+  background:#79edff;box-shadow:0 0 12px #4bd8f0;
+}
+.home-page.immersive-home .robot-display{min-height:455px}
+.home-page.immersive-home .robot-figure{
+  width:min(100%,405px);max-height:480px;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.48)) drop-shadow(0 0 18px rgba(48,194,216,.13));
+}
+.home-page.immersive-home .robot-figure .robot-body{
+  animation:robot-character-idle 4.4s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-figure .robot-eye{
+  transform-box:fill-box;transform-origin:center;
+  animation:robot-blink 5.2s infinite;
+}
+.home-page.immersive-home .robot-figure .robot-eye-right{animation-delay:.04s}
+.home-page.immersive-home .robot-figure .robot-brows,
+.home-page.immersive-home .robot-figure .robot-mouth{
+  transition:transform .45s ease,stroke .35s ease,opacity .35s ease;
+}
+.home-page.immersive-home .robot-stage-understand .robot-brows{transform:translateY(-3px)}
+.home-page.immersive-home .robot-stage-understand .robot-mouth{transform:translateY(1px);stroke:#d2fbff}
+.home-page.immersive-home .robot-stage-plan .robot-brows{transform:translateY(5px) scaleX(.92)}
+.home-page.immersive-home .robot-stage-plan .robot-mouth{transform:scaleX(.68);transform-origin:210px 102px}
+.home-page.immersive-home .robot-stage-build .robot-brows{transform:translateY(-5px) scaleX(1.08)}
+.home-page.immersive-home .robot-stage-build .robot-mouth{transform:translateY(1px) scaleX(1.2)}
+.home-page.immersive-home .robot-stage-improve .robot-brows{transform:translateY(-2px) scaleX(.96)}
+.home-page.immersive-home .robot-stage-improve .robot-mouth{transform:translateY(2px) scaleX(.85)}
+.home-page.immersive-home .robot-stage-plan .robot-eye{transform:scaleY(.72) translateY(2px)}
+.home-page.immersive-home .robot-stage-build .robot-eye{transform:scale(1.12)}
+.home-page.immersive-home .robot-stage-improve .robot-eye{transform:scaleY(.9)}
+.home-page.immersive-home .robot-live-readout{
+  border-top-color:rgba(116,231,246,.28);
+}
+.home-page.immersive-home .robot-live-readout strong{color:#c9f8ff}
+.home-page.immersive-home .robot-speak-button{
+  appearance:none;cursor:pointer;
+  border:1px solid rgba(112,228,244,.48);border-radius:999px;
+  padding:7px 11px;background:rgba(42,170,192,.13);
+  color:#baf5ff;font:700 8px/1 var(--font-mono,monospace);
+  letter-spacing:.1em;white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.home-page.immersive-home .robot-speak-button:hover:not(:disabled){
+  background:rgba(42,170,192,.28);border-color:#8ceeff;transform:translateY(-1px);
+}
+.home-page.immersive-home .robot-speak-button:disabled{opacity:.65;cursor:default}
+.home-page.immersive-home .robot-speak-button:focus-visible{
+  outline:2px solid #baf5ff;outline-offset:3px;
+}
+@keyframes robot-blink{
+  0%,44%,48%,100%{transform:scaleY(1)}
+  46%{transform:scaleY(.08)}
+}
+@keyframes robot-character-idle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-7px) rotate(.6deg)}
+}
+@keyframes robot-speech-in{
+  from{opacity:0;transform:translateY(8px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:560px){
+  .home-page.immersive-home .hero-robot-stage{min-height:620px}
+  .home-page.immersive-home .robot-speech{width:96%;font-size:12px;padding:12px 13px 12px 32px}
+  .home-page.immersive-home .robot-speech-dot{left:12px;top:17px}
+  .home-page.immersive-home .robot-display{min-height:405px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-speech,
+  .home-page.immersive-home .robot-figure .robot-body,
+  .home-page.immersive-home .robot-figure .robot-eye{animation:none}
+}
