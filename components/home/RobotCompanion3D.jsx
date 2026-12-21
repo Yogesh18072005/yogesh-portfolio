@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -196,6 +196,7 @@ function smooth(current, target, amount) {
 
 export default function RobotCompanion3D() {
   const host = useRef(null);
+  const [conversation, setConversation] = useState(null);
 
   useEffect(() => {
     const element = host.current;
@@ -238,6 +239,57 @@ export default function RobotCompanion3D() {
     const pointer = { x: 0, y: 0, active: false };
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
     const state = { action: "idle", previous: "idle", awake: false, stage: "understand", layer: "background", targetX: 0, targetY: -0.66, x: 0, y: -0.66, targetScale: window.innerWidth < 600 ? 0.34 : 0.52, scale: window.innerWidth < 600 ? 0.34 : 0.52, actionAt: 0, nextAction: 5.5, hoverTarget: null, hoverKind: null, pointSide: 1, surfDirection: 1, surfSpeed: 1 };
+    const makeConversation = (target, kind = "section") => {
+      const text = (target?.innerText || target?.textContent || "").replace(/\\s+/g, " ").trim();
+      const href = target?.closest("a")?.getAttribute("href") || target?.getAttribute?.("href") || "";
+      const slug = href.toLowerCase();
+      const normalized = text.toLowerCase();
+      if (slug.includes("autotube") || normalized.includes("autotube")) return {
+        topic: "AutoTubeAI", message: "Curious about AutoTubeAI? Want me to show you how it turns an idea into a video?",
+        detail: "AutoTubeAI connects research, scripting, narration, visuals, rendering and review in one local-first workflow.",
+        href: "/projects/autotubeai", action: "Explore AutoTubeAI"
+      };
+      if (slug.includes("brandpulse") || normalized.includes("brandpulse")) return {
+        topic: "BrandPulse", message: "Want to see what BrandPulse is building?",
+        detail: "BrandPulse explores AI visibility and business intelligence: understanding how brands appear across AI-powered discovery.",
+        href: "/projects/brandpulse", action: "Explore BrandPulse"
+      };
+      if (slug.includes("viralcut") || normalized.includes("viralcut")) return {
+        topic: "ViralCut", message: "Interested in how ViralCut finds the moments worth sharing?",
+        detail: "ViralCut is a video workflow for finding useful moments and turning them into vertical clips.",
+        href: "/projects/viralcut", action: "Explore ViralCut"
+      };
+      if (slug.includes("about") || /yogesh|about me|who i am|background/.test(normalized)) return {
+        topic: "Yogesh", message: "Would you like to know about Yogesh?",
+        detail: "He's a computer science student who enjoys building useful software, AI-powered tools and thoughtful user experiences.",
+        href: "/about", action: "Meet Yogesh"
+      };
+      if (slug.includes("projects") || /project|what i build|selected work/.test(normalized)) return {
+        topic: "Projects", message: "Want a quick tour of the projects?",
+        detail: "I can introduce AutoTubeAI, BrandPulse and ViralCut, and explain the problem each one is trying to solve.",
+        href: "/projects", action: "See the projects"
+      };
+      if (slug.includes("lab") || /lab|experiment|prototype/.test(normalized)) return {
+        topic: "Lab", message: "Curious about the experiments happening in the lab?",
+        detail: "The lab is where prototypes, technical explorations and ideas get tested before they become products.",
+        href: "/lab", action: "Visit the lab"
+      };
+      if (slug.includes("contact") || /contact|connect|say hello/.test(normalized)) return {
+        topic: "Contact", message: "Would you like to get in touch with Yogesh?",
+        detail: "If you have an opportunity, collaboration idea or interesting problem, this is where to start.",
+        href: "/contact", action: "Get in touch"
+      };
+      return {
+        topic: kind === "heading" ? "This section" : "The portfolio",
+        message: kind === "heading" ? "Want me to explain this part?" : "Want to explore what Yogesh builds?",
+        detail: "I can guide you through the projects, the ideas behind them and the way they are built.",
+        href: "/projects", action: "Explore the work"
+      };
+    };
+    const promptAbout = (target, kind) => {
+      const next = makeConversation(target, kind);
+      setConversation((current) => current?.topic === next.topic ? current : next);
+    };
     const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk", "read", "point", "examine", "surf"];
     const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2, read: 3.6, point: 3.1, examine: 4.0, surf: 6.8 };
     const clamp = THREE.MathUtils.clamp;
@@ -386,6 +438,7 @@ export default function RobotCompanion3D() {
         : target.matches("h1,h2,h3,h4") ? "heading"
         : target.matches("button,[role='button']") ? "button" : "link";
       state.hoverKind = kind;
+      promptAbout(target, kind);
       const targetRect = target.getBoundingClientRect();
       state.pointSide = targetRect.left + targetRect.width / 2 > viewport.width * 0.52 ? 1 : -1;
       approachElement(target, kind);
@@ -422,6 +475,7 @@ export default function RobotCompanion3D() {
         if (next !== state.stage) {
           state.stage = next;
           state.awake = false;
+          promptAbout(active.node, "section");
           state.hoverTarget = null;
           state.hoverKind = null;
           setLayer("background");
@@ -542,8 +596,19 @@ export default function RobotCompanion3D() {
   }, []);
 
   return (
-    <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d">
-      <span className="sr-only">A 3D robot companion explores the portfolio and reacts to the page.</span>
-    </div>
+    <>
+      <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d" />
+      {conversation && (
+        <aside className="robot-conversation" aria-live="polite" aria-label="Robot guide">
+          <span className="robot-conversation-kicker">YOUR PORTFOLIO GUIDE · {conversation.topic}</span>
+          <p>{conversation.message}</p>
+          <div className="robot-conversation-actions">
+            <a href={conversation.href}>{conversation.action} <span aria-hidden="true">↗</span></a>
+            <button type="button" onClick={() => setConversation((current) => current ? { ...current, message: current.detail, action: "Got it", href: "#" } : current)}>Tell me</button>
+            <button type="button" className="robot-conversation-dismiss" aria-label="Dismiss guide message" onClick={() => setConversation(null)}>×</button>
+          </div>
+        </aside>
+      )}
+    </>
   );
 }
