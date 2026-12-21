@@ -1,5 +1,5 @@
 /* One roaming companion: viewport-level, transparent, and shared by every route. */
-.hero-robot-stage{
+html body .home-page.immersive-home .hero-robot-stage{
   position:fixed!important;
   z-index:80!important;
   right:clamp(12px,4vw,64px)!important;
@@ -18,12 +18,12 @@
   isolation:isolate;
   transition:filter .35s ease;
 }
-.hero-robot-stage .robot-stage-header,
-.hero-robot-stage .robot-stage-grid,
-.hero-robot-stage .robot-axis,
-.hero-robot-stage .robot-live-readout,
-.hero-robot-stage .robot-stage-footer{display:none!important}
-.hero-robot-stage .robot-display{
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-stage-header,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-stage-grid,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-axis,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-live-readout,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-stage-footer{display:none!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-display{
   position:absolute!important;
   right:0!important;
   bottom:0!important;
@@ -38,8 +38,8 @@
   cursor:grab!important;
   touch-action:pan-y;
 }
-.hero-robot-stage .robot-display:active{cursor:grabbing!important}
-.hero-robot-stage .robot-figure{
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-display:active{cursor:grabbing!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-figure{
   width:190px!important;
   height:auto!important;
   max-height:250px!important;
@@ -47,7 +47,7 @@
   overflow:visible!important;
   filter:drop-shadow(0 12px 15px rgba(0,0,0,.38)) drop-shadow(0 0 10px rgba(48,194,216,.12))!important;
 }
-.hero-robot-stage .robot-speech{
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-speech{
   position:absolute!important;
   z-index:5!important;
   right:4px!important;
@@ -61,23 +61,23 @@
   box-shadow:0 8px 25px rgba(0,0,0,.25)!important;
   pointer-events:none!important;
 }
-.hero-robot-stage .robot-speech:after{left:auto!important;right:22px!important}
-.hero-robot-stage .robot-speech-dot{left:12px!important;top:15px!important;width:7px!important;height:7px!important}
-.hero-robot-stage .robot-hover-hint{
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-speech:after{left:auto!important;right:22px!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-speech-dot{left:12px!important;top:15px!important;width:7px!important;height:7px!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-hover-hint{
   bottom:3px!important;
   font-size:6px!important;
   text-shadow:0 1px 5px #000;
 }
-.hero-robot-stage .robot-idle-note,
-.hero-robot-stage .robot-sleep-z,
-.hero-robot-stage .robot-wake-flash{font-size:7px!important}
-.hero-robot-stage .robot-idle-note{top:12px!important;right:2px!important}
-.hero-robot-stage .robot-wake-flash{top:12px!important;right:2px!important}
-.hero-robot-stage.robot-idle-surf-left{animation:roamer-traverse-left 3.6s cubic-bezier(.45,0,.2,1) both}
-.hero-robot-stage.robot-idle-surf-right{animation:roamer-traverse-right 3.6s cubic-bezier(.45,0,.2,1) both}
-.hero-robot-stage.robot-idle-dance{animation:roamer-dance 1.5s ease-in-out 2}
-.hero-robot-stage.robot-idle-float{animation:roamer-float 2.8s ease-in-out}
-.hero-robot-stage.robot-idle-peek{animation:roamer-peek 1.8s ease-in-out}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-idle-note,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-sleep-z,
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-wake-flash{font-size:7px!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-idle-note{top:12px!important;right:2px!important}
+html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-wake-flash{top:12px!important;right:2px!important}
+html body .home-page.immersive-home .hero-robot-stage.robot-idle-surf-left{animation:roamer-traverse-left 3.6s cubic-bezier(.45,0,.2,1) both}
+html body .home-page.immersive-home .hero-robot-stage.robot-idle-surf-right{animation:roamer-traverse-right 3.6s cubic-bezier(.45,0,.2,1) both}
+html body .home-page.immersive-home .hero-robot-stage.robot-idle-dance{animation:roamer-dance 1.5s ease-in-out 2}
+html body .home-page.immersive-home .hero-robot-stage.robot-idle-float{animation:roamer-float 2.8s ease-in-out}
+html body .home-page.immersive-home .hero-robot-stage.robot-idle-peek{animation:roamer-peek 1.8s ease-in-out}
 @keyframes roamer-traverse-left{
   0%{transform:translateX(0) rotate(0)}
   15%{transform:translateX(-8vw) rotate(-5deg)}
@@ -109,11 +109,11 @@
   68%{transform:translate(-8vw,0) rotate(-5deg)}
 }
 @media(max-width:700px){
-  .hero-robot-stage{right:8px!important;bottom:10px!important;width:145px!important;height:220px!important}
-  .hero-robot-stage .robot-display{width:145px!important;height:190px!important}
-  .hero-robot-stage .robot-figure{width:140px!important;max-height:185px!important}
-  .hero-robot-stage .robot-speech{right:0!important;bottom:195px!important;width:min(210px,72vw)!important;font-size:10px!important}
-  .hero-robot-stage .robot-hover-hint{display:none!important}
+  html body .home-page.immersive-home .hero-robot-stage{right:8px!important;bottom:10px!important;width:145px!important;height:220px!important}
+  html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-display{width:145px!important;height:190px!important}
+  html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-figure{width:140px!important;max-height:185px!important}
+  html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-speech{right:0!important;bottom:195px!important;width:min(210px,72vw)!important;font-size:10px!important}
+  html body .home-page.immersive-home .home-page.immersive-home .hero-robot-stage .robot-hover-hint{display:none!important}
   @keyframes roamer-traverse-left{
     0%{transform:translateX(0)}
     50%{transform:translateX(-55vw) rotate(5deg)}
@@ -126,5 +126,5 @@
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-robot-stage{animation:none!important}
+  html body .home-page.immersive-home .hero-robot-stage{animation:none!important}
 }
