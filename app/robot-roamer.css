@@ -8,10 +8,14 @@
   height:100dvh;
   overflow:hidden;
   pointer-events:none;
-  opacity:.78;
+  opacity:.62;
   mix-blend-mode:screen;
   contain:layout paint style;
+  transition:opacity .55s ease;
 }
+/* The companion deliberately changes depth: atmospheric behind content, playful in front. */
+.robot-world[data-layer="background"]{z-index:0;opacity:.58}
+.robot-world[data-layer="foreground"]{z-index:45;opacity:.98;mix-blend-mode:normal}
 .robot-world canvas{
   display:block;
   width:100%;
@@ -20,7 +24,8 @@
 }
 .robot-world[data-webgl="unavailable"]{display:none}
 @media(max-width:600px){
-  .robot-world{opacity:.3}
+  .robot-world[data-layer="background"]{opacity:.28}
+  .robot-world[data-layer="foreground"]{opacity:.94}
 }
 @media(prefers-reduced-motion:reduce){
   .robot-world{transition:none}
