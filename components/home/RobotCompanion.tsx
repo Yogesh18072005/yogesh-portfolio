@@ -99,7 +99,7 @@ export default function RobotCompanion() {
         {!awake && ["inspect", "stretch", "wave", "surf-left", "surf-right", "dance", "float", "peek"].includes(idleAction) && <span className="robot-idle-note">{idleAction === "inspect" ? "SCANNING…" : idleAction === "stretch" ? "MORNING ROUTINE" : idleAction === "surf-left" || idleAction === "surf-right" ? "CRUISING…" : idleAction === "dance" ? "GROOVE MODE" : idleAction === "float" ? "LOW GRAVITY" : idleAction === "peek" ? "JUST PEEKING" : "HELLO THERE"}</span>}
         {awake && <span className="robot-wake-flash">OH! HELLO.</span>}
         <span className="robot-hover-hint">{awake ? "I SEE YOU" : "HOVER TO WAKE"}</span>
-        <svg className="robot-figure" viewBox="0 0 420 540" role="img" aria-label={`Humanoid robot in ${copy.action.toLowerCase()} mode`}>
+        <svg className={`robot-figure robot-shape-${awake ? "awake" : idleAction}`} viewBox="0 0 420 540" role="img" aria-label={`Humanoid robot in ${copy.action.toLowerCase()} mode`}>
           <defs>
             <linearGradient id="shellMain" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#f8fbfc" /><stop offset=".38" stopColor="#c5d0d5" /><stop offset=".72" stopColor="#82939b" /><stop offset="1" stopColor="#dce5e8" />
