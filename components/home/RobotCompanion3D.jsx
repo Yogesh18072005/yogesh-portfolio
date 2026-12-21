@@ -322,8 +322,10 @@ export default function RobotCompanion3D() {
       chooseAction(kind === "card" ? "examine" : kind === "heading" ? "read" : kind === "button" ? "wave" : "point");
     };
     const onPointerOut = (event) => {
-      const from = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
-      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
+      const origin = event.target instanceof Element ? event.target : null;
+      const next = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+      const from = origin ? (origin.closest("[data-project-card],.home-project,article") || origin.closest("h1,h2,h3,h4,button,[role='button'],[data-robot-react],a")) : null;
+      const to = next ? (next.closest("[data-project-card],.home-project,article") || next.closest("h1,h2,h3,h4,button,[role='button'],[data-robot-react],a")) : null;
       if (from && from !== to) {
         state.hoverTarget = null;
         state.hoverKind = null;
