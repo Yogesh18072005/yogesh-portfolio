@@ -619,3 +619,30 @@
   .home-page.immersive-home .robot-is-sleeping .robot-figure .robot-body,
   .home-page.immersive-home .robot-is-awake .robot-figure .robot-body{transition:none}
 }
+
+
+/* Autonomous character choreography: varied idle poses instead of one repeated sleep state */
+.home-page.immersive-home .robot-is-idle .robot-figure .robot-body{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .7s ease}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-figure .robot-body{transform:translate(10px,15px) rotate(4deg) scale(.96);transform-origin:210px 270px;filter:saturate(.65) brightness(.82)}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-eye{transform:scaleY(.06)!important;animation:none!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-arm-left{transform:rotate(16deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-arm-right{transform:rotate(-18deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-figure .robot-body{transform:translateY(-12px) rotate(-2deg) scale(1.015);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-arm-left{transform:rotate(-48deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-arm-right{transform:rotate(48deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-inspect .robot-figure .robot-body{transform:translate(-9px,2px) rotate(-5deg) scale(1.01);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-inspect .robot-arm-right{transform:rotate(-28deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-lean .robot-figure .robot-body{transform:translate(13px,8px) rotate(7deg) scale(.98);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-lean .robot-arm-left{transform:rotate(26deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-figure .robot-body{transform:translateY(-3px) rotate(2deg);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-brows{transform:translateY(-8px)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-eye{transform:scale(1.18)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-figure .robot-body{transform:translateY(-5px) rotate(-1deg);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-arm-right{transform:rotate(-52deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-mouth{transform:scaleX(1.3) translateY(-2px)!important}
+.home-page.immersive-home .robot-is-awake .robot-figure .robot-body{animation:robot-greet .7s ease-in-out 1}
+.home-page.immersive-home .robot-is-awake .robot-arm-right{animation:robot-wave 1.1s ease-in-out 2;transform-origin:275px 170px}
+.home-page.immersive-home .robot-idle-note{position:absolute;z-index:3;top:13%;right:9%;padding:7px 9px;border:1px solid rgba(130,239,255,.42);background:rgba(7,31,40,.82);color:#baf6ff;font:700 8px/1 var(--font-mono,monospace);letter-spacing:.12em;animation:robot-pop .4s ease both}
+@keyframes robot-greet{0%{transform:translateY(8px) scale(.97)}55%{transform:translateY(-13px) scale(1.04)}100%{transform:translateY(-8px) scale(1.025)}}
+@keyframes robot-wave{0%,100%{transform:rotate(-38deg)}25%,75%{transform:rotate(-58deg)}50%{transform:rotate(-27deg)}}
+@media(prefers-reduced-motion:reduce){.home-page.immersive-home .robot-is-awake .robot-figure .robot-body,.home-page.immersive-home .robot-is-awake .robot-arm-right{animation:none}}
