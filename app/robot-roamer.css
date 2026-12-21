@@ -1,14 +1,15 @@
-/* Full-viewport transparent stage for the procedural 3D companion. */
+/* The companion is part of the environment, not a foreground widget. */
 .robot-world{
   position:fixed;
   inset:0;
-  z-index:30;
+  z-index:0;
   width:100vw;
   height:100vh;
   height:100dvh;
   overflow:hidden;
   pointer-events:none;
-  isolation:isolate;
+  opacity:.48;
+  mix-blend-mode:screen;
   contain:layout paint style;
 }
 .robot-world canvas{
@@ -19,7 +20,7 @@
 }
 .robot-world[data-webgl="unavailable"]{display:none}
 @media(max-width:600px){
-  .robot-world{z-index:24}
+  .robot-world{opacity:.3}
 }
 @media(prefers-reduced-motion:reduce){
   .robot-world{transition:none}
