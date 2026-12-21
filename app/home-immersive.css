@@ -356,3 +356,94 @@
 .home-page.immersive-home .identity-hero .hero-text-reveal .hero-char{
   -webkit-text-fill-color:currentColor!important;
 }
+
+ 
+/* Interactive robot companion — clean proportions, section-aware movement */
+.home-page.immersive-home .hero-robot-stage{
+  min-height:640px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.home-page.immersive-home .robot-display{
+  position:relative;
+  flex:1;
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.home-page.immersive-home .robot-figure{
+  width:min(100%,390px);
+  height:auto;
+  max-height:500px;
+  margin:0 auto;
+  overflow:visible;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.38));
+}
+.home-page.immersive-home .robot-body{
+  transform-origin:210px 270px;
+  animation:robot-idle 4.8s ease-in-out infinite;
+  transition:transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.home-page.immersive-home .robot-arm{
+  transform-box:view-box;
+  transition:transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.home-page.immersive-home .robot-arm-left{transform-origin:145px 170px}
+.home-page.immersive-home .robot-arm-right{transform-origin:275px 170px}
+.home-page.immersive-home .robot-core{
+  transition:filter .5s ease,opacity .5s ease;
+}
+.home-page.immersive-home .robot-axis{
+  position:absolute;z-index:2;top:48%;
+  color:#83aab5;font:600 7px/1.3 var(--font-mono,monospace);
+  letter-spacing:.12em;writing-mode:vertical-rl;
+}
+.home-page.immersive-home .robot-axis-left{left:8px;transform:rotate(180deg)}
+.home-page.immersive-home .robot-axis-right{right:8px}
+.home-page.immersive-home .robot-live-readout{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;
+  padding:13px 4px 12px;border-top:1px solid rgba(139,216,232,.2);
+}
+.home-page.immersive-home .robot-live-readout div{display:grid;gap:5px}
+.home-page.immersive-home .robot-live-readout span{
+  color:#7699a3;font:600 7px/1.3 var(--font-mono,monospace);letter-spacing:.12em;
+}
+.home-page.immersive-home .robot-live-readout strong{
+  color:#e0f2f5;font:600 11px/1.3 var(--font-mono,monospace);letter-spacing:.04em;
+}
+.home-page.immersive-home .robot-live-readout p{
+  grid-column:1/-1;margin:0;color:#9eb4bb;
+  font:10px/1.4 var(--font-mono,monospace);letter-spacing:.035em;
+}
+.home-page.immersive-home .robot-stage-footer b{color:#8bd8e8}
+.home-page.immersive-home .robot-stage-plan .robot-arm-left{transform:rotate(-7deg)}
+.home-page.immersive-home .robot-stage-plan .robot-arm-right{transform:rotate(7deg)}
+.home-page.immersive-home .robot-stage-plan .robot-body{transform:translateY(-3px) scale(1.008)}
+.home-page.immersive-home .robot-stage-build .robot-arm-left{transform:rotate(12deg)}
+.home-page.immersive-home .robot-stage-build .robot-arm-right{transform:rotate(-22deg)}
+.home-page.immersive-home .robot-stage-build .robot-body{transform:translateY(-5px) scale(1.015)}
+.home-page.immersive-home .robot-stage-improve .robot-arm-left{transform:rotate(-15deg)}
+.home-page.immersive-home .robot-stage-improve .robot-arm-right{transform:rotate(15deg)}
+.home-page.immersive-home .robot-stage-improve .robot-core{filter:drop-shadow(0 0 12px rgba(105,225,240,.95))}
+@keyframes robot-idle{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@media(max-width:999px){
+  .home-page.immersive-home .hero-robot-stage{min-height:600px}
+  .home-page.immersive-home .robot-display{min-height:450px}
+}
+@media(max-width:560px){
+  .home-page.immersive-home .hero-robot-stage{min-height:560px;padding:13px 10px}
+  .home-page.immersive-home .robot-display{min-height:410px}
+  .home-page.immersive-home .robot-figure{width:min(100%,330px);max-height:420px}
+  .home-page.immersive-home .robot-axis{font-size:6px}
+  .home-page.immersive-home .robot-live-readout{gap:8px;padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-body{animation:none}
+  .home-page.immersive-home .robot-arm,.home-page.immersive-home .robot-body,.home-page.immersive-home .robot-core{transition:none}
+}
