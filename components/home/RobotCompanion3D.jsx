@@ -423,19 +423,45 @@ export default function RobotCompanion3D() {
     };
     const onPointerLeave = () => { pointer.active = false; };
 
-    const onScroll = () => {
-      if (state.hoverTarget) return;
-      const target = sectionAtViewportCenter();
+    let lastScrollY = window.scrollY;
+    const guideSection = (section, travel = false) => {
+      if (!section || state.hoverTarget) return;
+      const stage = section.getAttribute("data-scroll-stage") || "";
+      const target = stage === "build"
+        ? section.querySelector(".home-project,.project-row,[data-project-card],h2")
+        : stage === "improve"
+          ? section.querySelector("a.button-bright,h2,h3")
+          : section.querySelector("h1,h2,h3") || section;
       if (!target) return;
-      const topic = topicFor(target);
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom < 72 || rect.top > viewport.height - 72) return;
+      const fromX = state.x, fromY = state.y;
+      safeApproach(target, target.matches(".home-project,.project-row,[data-project-card],article") ? "card" : "heading");
+      state.surfFromX = fromX;
+      state.surfFromY = fromY;
+      state.surfToX = state.targetX;
+      state.surfToY = state.targetY;
+      setLayer("foreground");
+      if (travel) {
+        state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
+        setAction("surf", 1.65);
+      } else {
+        const action = stage === "build" ? "examine" : stage === "plan" ? "read" : stage === "improve" ? "point" : "peek";
+        setAction(action, 2.8);
+      }
+    };
+    const onScroll = () => {
+      if (state.hoverTarget) { lastScrollY = window.scrollY; return; }
+      const currentScrollY = window.scrollY;
+      const movedFar = Math.abs(currentScrollY - lastScrollY) > viewport.height * 0.72;
+      lastScrollY = currentScrollY;
+      const section = sectionAtViewportCenter();
+      if (!section) return;
+      const topic = topicFor(section);
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
         showTopic(topic);
-        if (!state.hoverTarget) {
-          setLayer("background");
-          const actions = ["inspect", "peek", "float", "walk"];
-          setAction(actions[Math.floor(Math.random() * actions.length)], 2.8);
-        }
+        guideSection(section, movedFar);
       }
     };
 
@@ -503,39 +529,18 @@ export default function RobotCompanion3D() {
       frame = window.requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
       if (!reducedMotion && !state.hoverTarget && time >= state.nextAction) {
-        const choice = Math.random();
-        const headings = [...document.querySelectorAll("main h1,main h2,main h3")].filter((node) => {
-          const rect = node.getBoundingClientRect();
-          return rect.width > 80 && rect.height > 22 && rect.bottom > 90 && rect.top < viewport.height - 100;
-        });
-        if (choice < 0.14) {
-          setLayer("background");
-          state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
-          state.surfSpeed = 0.7 + Math.random() * 0.35;
-          setAction("surf", 6.5);
-        } else if (choice < 0.29 && headings.length) {
-          const heading = headings[Math.floor(Math.random() * headings.length)];
-          setLayer("foreground");
-          safeApproach(heading, "heading");
-          setAction("sleep", 5.2);
-        } else {
-          const options = ["idle", "inspect", "stretch", "peek", "float", "walk", "dance"];
-          const available = options.filter((name) => name !== state.previous);
-          const action = available[Math.floor(Math.random() * available.length)];
-          setLayer("background");
-          state.targetScale = viewport.width < 600 ? 0.29 : 0.43;
-          if (action === "walk" || action === "float") {
-            place((Math.random() * 1.1 - 0.55) * viewport.aspect * 2.2, -0.78 + Math.random() * 0.5);
-          }
-          setAction(action, 3 + Math.random() * 3.2);
-        }
+        // Once its brief interaction is complete, the guide returns to an unobtrusive
+        // observation position. It does not wander or perform unrelated idle tricks.
+        setLayer("background");
+        state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
+        setAction("idle", 6.5);
       }
 
       if (!reducedMotion && state.action === "surf") {
-        const halfW = 2.2 * viewport.aspect;
-        const travel = Math.max(0.45, halfW - 0.58);
-        state.targetX = Math.sin((time - state.actionAt) * state.surfSpeed) * travel;
-        state.targetY = -0.86 + Math.sin((time - state.actionAt) * 2.2) * 0.08;
+        const progress = clamp((time - state.actionAt) / 1.55, 0, 1);
+        const eased = progress * progress * (3 - 2 * progress);
+        state.targetX = smooth(state.surfFromX, state.surfToX, eased);
+        state.targetY = smooth(state.surfFromY, state.surfToY, eased);
       }
       const blend = reducedMotion ? 0.045 : 0.065;
       state.x = smooth(state.x, state.targetX, blend);
