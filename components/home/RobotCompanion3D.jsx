@@ -237,8 +237,8 @@ export default function RobotCompanion3D() {
     const clock = new THREE.Clock();
     const pointer = { x: 0, y: 0, active: false };
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
-    const state = { action: "idle", previous: "idle", awake: false, stage: "understand", targetX: 0, targetY: -0.66, x: 0, y: -0.66, actionAt: 0, nextAction: 5.5, hoverTarget: null };
-    const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk"];
+    const state = { action: "idle", previous: "idle", awake: false, stage: "understand", targetX: 0, targetY: -0.66, x: 0, y: -0.66, targetScale: window.innerWidth < 600 ? 0.34 : 0.52, scale: window.innerWidth < 600 ? 0.34 : 0.52, actionAt: 0, nextAction: 5.5, hoverTarget: null, hoverKind: null };
+    const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk", "read", "point", "examine"];
     const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2 };
     const clamp = THREE.MathUtils.clamp;
 
@@ -246,7 +246,26 @@ export default function RobotCompanion3D() {
       const halfH = 2.2;
       const halfW = halfH * viewport.aspect;
       state.targetX = clamp(x, -halfW + 0.48, halfW - 0.48);
-      state.targetY = clamp(y, -1.15, 0.52);
+      state.targetY = clamp(y, -1.15, 0.72);
+    };
+    const resetCompanionScale = () => {
+      state.targetScale = viewport.width < 600 ? 0.34 : 0.52;
+    };
+    const approachElement = (target, kind) => {
+      const rect = target.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const worldX = (centerX / viewport.width * 2 - 1) * viewport.aspect * 2.2;
+      const worldY = (1 - centerY / viewport.height * 2) * 2.2;
+      const isCard = kind === "card";
+      const desiredPixels = isCard
+        ? clamp(rect.height * 0.72, 170, 340)
+        : clamp(Math.max(rect.height, parseFloat(getComputedStyle(target).fontSize) || 16) * 1.55, 118, 245);
+      const modelPixelsAtScaleOne = viewport.height * (3.25 / 4.4);
+      state.targetScale = clamp(desiredPixels / modelPixelsAtScaleOne, viewport.width < 600 ? 0.2 : 0.18, viewport.width < 600 ? 0.46 : 0.58);
+      const side = centerX > viewport.width * 0.52 ? -1 : 1;
+      const gap = isCard ? 0.9 : 0.62;
+      place(worldX + side * gap, worldY - (isCard ? 0.12 : 0.08));
     };
     place(viewport.aspect * 0.67, -0.66);
 
@@ -263,8 +282,7 @@ export default function RobotCompanion3D() {
       renderer.setSize(viewport.width, viewport.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       place(viewport.aspect * 0.67, -0.66);
-      if (viewport.width < 600) rig.root.scale.setScalar(0.5);
-      else rig.root.scale.setScalar(0.68);
+      resetCompanionScale();
     };
 
     const chooseAction = (name) => {
@@ -288,22 +306,26 @@ export default function RobotCompanion3D() {
     };
     const onPointerLeave = () => { pointer.active = false; };
     const onPointerOver = (event) => {
-      const target = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
+      const target = event.target instanceof Element ? event.target.closest("[data-project-card],.home-project,article, a,button,[role='button'],[data-robot-react],h1,h2,h3,h4") : null;
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       state.awake = true;
-      chooseAction("wave");
-      const rect = target.getBoundingClientRect();
-      const targetX = ((rect.left + rect.width / 2) / viewport.width * 2 - 1) * viewport.aspect * 2.2;
-      const targetY = (1 - (rect.top + rect.height / 2) / viewport.height * 2) * 2.2;
-      place(targetX + (targetX > 0 ? -0.48 : 0.48), clamp(targetY - 0.25, -1.1, 0.4));
+      const tag = target.tagName?.toLowerCase();
+      const kind = target.matches("[data-project-card],.home-project,article") ? "card"
+        : target.matches("h1,h2,h3,h4") ? "heading"
+        : target.matches("button,[role='button']") ? "button" : "link";
+      state.hoverKind = kind;
+      approachElement(target, kind);
+      chooseAction(kind === "card" ? "examine" : kind === "heading" ? "read" : kind === "button" ? "wave" : "point");
     };
     const onPointerOut = (event) => {
       const from = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
       const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
       if (from && from !== to) {
         state.hoverTarget = null;
+        state.hoverKind = null;
         state.awake = false;
+        resetCompanionScale();
         state.nextAction = clock.elapsedTime + 2.5;
       }
     };
@@ -343,6 +365,8 @@ export default function RobotCompanion3D() {
       const blend = reducedMotion ? 0.045 : 0.075;
       state.x = smooth(state.x, state.targetX, blend);
       state.y = smooth(state.y, state.targetY, blend);
+      state.scale = smooth(state.scale, state.targetScale, blend);
+      rig.root.scale.setScalar(state.scale);
       rig.root.position.set(state.x, state.y + (reducedMotion ? 0 : Math.sin(time * 1.6) * 0.025), 0);
       const phase = time - state.actionAt;
       const wave = Math.sin(phase * 4.2);
@@ -364,6 +388,9 @@ export default function RobotCompanion3D() {
         case "dance": leftShoulder = 0.9 + wave * 0.32; rightShoulder = -0.9 - wave * 0.32; leftElbow = 0.45; rightElbow = -0.45; torsoLean = Math.sin(phase * 5) * 0.12; bob = Math.abs(Math.sin(phase * 5)) * 0.07; legSwing = Math.sin(phase * 5) * 0.28; break;
         case "float": leftShoulder = 0.5; rightShoulder = -0.5; bob = Math.sin(phase * 2.1) * 0.12; torsoLean = Math.sin(phase * 1.5) * 0.035; break;
         case "peek": headTilt = -0.22; torsoLean = 0.12; rightShoulder = -0.55; break;
+        case "read": headTilt = 0.2 + Math.sin(phase * 1.5) * 0.025; rightShoulder = -0.22; rightElbow = -0.9; torsoLean = -0.035; break;
+        case "point": headTilt = -0.08; rightShoulder = -1.05; rightElbow = -0.18; torsoLean = 0.035; break;
+        case "examine": headTilt = 0.18; headYaw = pointer.active ? -pointer.x * 0.32 : Math.sin(phase * 1.2) * 0.12; rightShoulder = -0.58; rightElbow = -0.72; torsoLean = 0.1; break;
         case "walk": leftShoulder = Math.sin(phase * 4) * 0.38; rightShoulder = -leftShoulder; legSwing = Math.sin(phase * 4) * 0.38; break;
         default: torsoLean = Math.sin(time * 0.75) * 0.025;
       }
