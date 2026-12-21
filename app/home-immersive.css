@@ -784,3 +784,12 @@ body:has(.home-page.immersive-home){background:#050607!important}
   .home-page.immersive-home .robot-head .robot-cheek,
   .home-page.immersive-home .robot-antenna-light{animation:none}
 }
+
+
+/* Tighten the identity label-to-headline rhythm on the homepage. */
+.home-page.immersive-home .identity-hero .hero-copy .hero-index{
+  margin:8px 0 0!important;
+}
+.home-page.immersive-home .identity-hero .hero-copy .hero-text-reveal{
+  margin:8px 0 22px!important;
+}
