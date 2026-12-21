@@ -604,7 +604,7 @@ export default function RobotCompanion3D() {
           <p>{conversation.message}</p>
           <div className="robot-conversation-actions">
             <a href={conversation.href}>{conversation.action} <span aria-hidden="true">↗</span></a>
-            <button type="button" onClick={() => setConversation((current) => current ? { ...current, message: current.detail, action: "Got it", href: "#" } : current)}>Tell me</button>
+            {conversation.detail && <button type="button" onClick={() => setConversation((current) => current ? { ...current, message: current.detail, detail: null } : current)}>Tell me</button>}
             <button type="button" className="robot-conversation-dismiss" aria-label="Dismiss guide message" onClick={() => setConversation(null)}>×</button>
           </div>
         </aside>
