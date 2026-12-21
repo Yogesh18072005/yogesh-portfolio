@@ -451,6 +451,8 @@ export default function RobotCompanion3D() {
       const topic = topicFor(section);
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
+        // Reveal one contextual thought as the visitor reaches a new topic.
+        showTopic(topic, false);
       }
       if (section !== state.activeSection) {
         state.activeSection = section;
@@ -470,10 +472,9 @@ export default function RobotCompanion3D() {
         setLayer("background");
         setAction("examine", 2.8);
       }
-      if (topic.id !== state.activeTopic) {
-        state.activeTopic = topic.id;
-        showTopic(topic, false, target);
-      }
+      if (topic.id !== state.activeTopic) state.activeTopic = topic.id;
+      // Let each topic speak once, even when the current section was already active.
+      showTopic(topic, false, target);
     };
     const onPointerOut = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
@@ -490,7 +491,11 @@ export default function RobotCompanion3D() {
     const initialTopic = topicFor(sectionAtViewportCenter());
     state.activeTopic = initialTopic.id;
     setLayer("background");
-    const initialTimer = 0;
+    // A short pause lets the page settle, then the robot introduces itself on every route.
+    const initialTimer = window.setTimeout(() => {
+      showTopic(topicFor(sectionAtViewportCenter()), true);
+    }, 1100);
+    let activePathname = window.location.pathname;
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -504,8 +509,14 @@ export default function RobotCompanion3D() {
       window.clearTimeout(routeTimer);
       routeTimer = window.setTimeout(() => {
         const topic = topicFor(sectionAtViewportCenter());
-        if (topic.id !== state.activeTopic) {
+        const pathname = window.location.pathname;
+        if (pathname !== activePathname) {
+          activePathname = pathname;
           state.activeTopic = topic.id;
+          showTopic(topic, true);
+        } else if (topic.id !== state.activeTopic) {
+          state.activeTopic = topic.id;
+          showTopic(topic, false);
         }
         const section = sectionAtViewportCenter();
         if (section && section !== state.activeSection) {
