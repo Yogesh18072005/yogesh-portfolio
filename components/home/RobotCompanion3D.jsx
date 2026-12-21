@@ -241,7 +241,7 @@ export default function RobotCompanion3D() {
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
     const state = {
       action: "idle", previous: "idle", layer: "background",
-      targetX: viewport.aspect * 0.61, targetY: -0.08, x: viewport.aspect * 0.61, y: -0.08,
+      targetX: viewport.aspect * 0.80, targetY: -0.08, x: viewport.aspect * 0.80, y: -0.08,
       targetScale: viewport.width < 600 ? 0.31 : 0.48, scale: viewport.width < 600 ? 0.31 : 0.48,
       actionAt: 0, nextAction: 4.5, hoverTarget: null, activeTopic: "",
       pointSide: 1, surfDirection: 1, surfSpeed: 1, sectionIndex: -1, activeSection: null
@@ -399,7 +399,7 @@ export default function RobotCompanion3D() {
       camera.updateProjectionMatrix();
       renderer.setSize(viewport.width, viewport.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      place(viewport.aspect * 0.61, -0.08);
+      place(viewport.aspect * 0.80, -0.08);
     };
 
     const sectionAtViewportCenter = () => {
