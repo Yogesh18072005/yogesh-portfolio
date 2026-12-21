@@ -257,10 +257,11 @@ export default function RobotCompanion3D() {
       state.targetY = clamp(y, -1.22, 0.82);
     };
     const setAction = (name, duration = 3.5) => {
-      if (state.action === name) return;
-      state.previous = state.action;
-      state.action = name;
-      state.actionAt = clock.elapsedTime;
+      if (state.action !== name) {
+        state.previous = state.action;
+        state.action = name;
+        state.actionAt = clock.elapsedTime;
+      }
       state.nextAction = clock.elapsedTime + duration;
     };
     const anchorNearRobot = () => {
@@ -424,7 +425,7 @@ export default function RobotCompanion3D() {
     const interactiveSelector = "a[href],button,[role='button'],[data-robot-react]";
     const onPointerOver = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
-      const target = origin?.closest(interactiveSelector);
+      const target = origin?.closest("h1,h2,h3," + interactiveSelector);
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       const topic = topicFor(target);
@@ -441,8 +442,8 @@ export default function RobotCompanion3D() {
     };
     const onPointerOut = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
-      const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest(interactiveSelector) : null;
-      const from = origin?.closest(interactiveSelector);
+      const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest("h1,h2,h3," + interactiveSelector) : null;
+      const from = origin?.closest("h1,h2,h3," + interactiveSelector);
       if (from && from !== next) {
         state.hoverTarget = null;
         setLayer("background");
@@ -467,15 +468,32 @@ export default function RobotCompanion3D() {
       frame = window.requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
       if (!reducedMotion && !state.hoverTarget && time >= state.nextAction) {
-        const options = ["idle", "inspect", "stretch", "peek", "float", "walk"];
-        const available = options.filter((name) => name !== state.previous);
-        const action = available[Math.floor(Math.random() * available.length)];
-        setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.29 : 0.43;
-        if (action === "walk" || action === "float") {
-          place((Math.random() * 1.1 - 0.55) * viewport.aspect * 2.2, -0.78 + Math.random() * 0.5);
+        const choice = Math.random();
+        const headings = [...document.querySelectorAll("main h1,main h2,main h3")].filter((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.width > 80 && rect.height > 22 && rect.bottom > 90 && rect.top < viewport.height - 100;
+        });
+        if (choice < 0.14) {
+          setLayer("background");
+          state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
+          state.surfSpeed = 0.7 + Math.random() * 0.35;
+          setAction("surf", 6.5);
+        } else if (choice < 0.29 && headings.length) {
+          const heading = headings[Math.floor(Math.random() * headings.length)];
+          setLayer("foreground");
+          safeApproach(heading, "heading");
+          setAction("sleep", 5.2);
+        } else {
+          const options = ["idle", "inspect", "stretch", "peek", "float", "walk", "dance"];
+          const available = options.filter((name) => name !== state.previous);
+          const action = available[Math.floor(Math.random() * available.length)];
+          setLayer("background");
+          state.targetScale = viewport.width < 600 ? 0.29 : 0.43;
+          if (action === "walk" || action === "float") {
+            place((Math.random() * 1.1 - 0.55) * viewport.aspect * 2.2, -0.78 + Math.random() * 0.5);
+          }
+          setAction(action, 3 + Math.random() * 3.2);
         }
-        setAction(action, 3 + Math.random() * 3.2);
       }
 
       if (!reducedMotion && state.action === "surf") {
