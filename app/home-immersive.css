@@ -27,3 +27,65 @@
  .home-page.immersive-home .home-hero{background:linear-gradient(90deg,rgba(5,6,7,.45),rgba(5,6,7,.1))!important}
  .home-page.immersive-home .home-project{background:rgba(13,15,17,.97)}
 }
+
+/* Contrast and control audit — homepage only */
+.home-page.immersive-home .site-nav{
+  background:rgba(5,6,7,.92);
+  border-bottom:1px solid rgba(220,226,232,.16);
+  color:#f3f4f5;
+  backdrop-filter:blur(16px);
+}
+.home-page.immersive-home .site-brand,
+.home-page.immersive-home .site-nav .nav-link,
+.home-page.immersive-home .nav-availability,
+.home-page.immersive-home .command-palette-trigger{
+  color:#e8ebee;
+}
+.home-page.immersive-home .site-nav .nav-link:hover,
+.home-page.immersive-home .site-nav .nav-link.active,
+.home-page.immersive-home .site-brand:hover{color:#f0a36b}
+.home-page.immersive-home .nav-availability{
+  border:1px solid rgba(224,145,83,.5);
+  background:rgba(224,145,83,.1);
+}
+.home-page.immersive-home .nav-availability i{background:#8fc58c;box-shadow:0 0 0 4px rgba(143,197,140,.12)}
+.home-page.immersive-home .site-nav-toggle{
+  border:1px solid rgba(220,226,232,.28);
+  background:#111519;
+  color:#f1f3f4;
+}
+.home-page.immersive-home .site-nav-toggle span{background:currentColor}
+.home-page.immersive-home .command-palette-trigger{
+  border-color:rgba(220,226,232,.24);
+  background:#111519;
+}
+.home-page.immersive-home .command-palette-trigger kbd{
+  border-color:rgba(220,226,232,.22);
+  background:#20252a;
+  color:#d6dbe0;
+}
+.home-page.immersive-home .featured-heading h2,
+.home-page.immersive-home .home-focus h2,
+.home-page.immersive-home .approach-title h2{color:#f2f3f4}
+.home-page.immersive-home .featured-heading p,
+.home-page.immersive-home .approach-intro,
+.home-page.immersive-home .potential-statement{color:#c4c9ce}
+.home-page.immersive-home .home-project p{color:#d0d5d9}
+.home-page.immersive-home .home-project small,
+.home-page.immersive-home .home-project-proof{color:#b9c0c6}
+.home-page.immersive-home .home-project-top{color:#c3c9ce}
+.home-page.immersive-home .home-project:focus-visible,
+.home-page.immersive-home .button-bright:focus-visible,
+.home-page.immersive-home .text-link:focus-visible,
+.home-page.immersive-home .site-nav a:focus-visible,
+.home-page.immersive-home .site-nav button:focus-visible{
+  outline:2px solid #ffb477;
+  outline-offset:4px;
+}
+.home-page.immersive-home .home-project{background:linear-gradient(145deg,#171b1f,#0d1013);border-color:#46515a}
+.home-page.immersive-home .home-project:hover{border-color:#e58a48}
+@media(max-width:760px){
+  .home-page.immersive-home .site-nav{background:rgba(5,6,7,.97)}
+  .home-page.immersive-home .site-nav .site-nav-menu{border-top-color:rgba(220,226,232,.16)}
+}
+
