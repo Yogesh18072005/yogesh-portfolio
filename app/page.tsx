@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
-import RobotCompanion from "@/components/home/RobotCompanion";
 import "./home-immersive.css";
 
 
@@ -57,7 +56,7 @@ export default function Home() {
           <p className="hero-proof-line">CURIOUS BY NATURE · HANDS-ON BY CHOICE · ALWAYS BUILDING</p>
           <div className="hero-footnote"><span>01 / 04</span><span>SCROLL TO EXPLORE MY WORLD</span></div>
         </div>
-        <RobotCompanion />     </section>
+      </section>
 
       <section className="home-focus" data-scroll-stage="plan">
         <div className="section-topline"><span>WHAT I EXPLORE</span><span>INTERESTS / 02</span></div>
