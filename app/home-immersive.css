@@ -100,7 +100,7 @@ body:has(.home-page.immersive-home){background:#050607!important}
   background-image:
     radial-gradient(ellipse 42% 42% at 79% 36%,rgba(32,111,133,.16),transparent 72%),
     linear-gradient(115deg,transparent 0 58%,rgba(87,153,170,.035) 58.1%,transparent 58.3%),
-    linear-gradient(180deg,#05090d 0%,#081117 55%,#05090d 100%)!important;
+    linear-gradient(180deg,rgba(5,9,13,.42) 0%,rgba(8,17,23,.22) 55%,rgba(5,9,13,.38) 100%)!important;
 }
 .home-page.immersive-home .hero-cta .button-bright{
   background:#9addeb;color:#061116;border-color:#9addeb;
