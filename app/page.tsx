@@ -56,6 +56,25 @@ export default function Home() {
           <p className="hero-proof-line">CURIOUS BY NATURE · HANDS-ON BY CHOICE · ALWAYS BUILDING</p>
           <div className="hero-footnote"><span>01 / 04</span><span>SCROLL TO EXPLORE MY WORLD</span></div>
         </div>
+        <aside className="hero-console" aria-label="Engineering workspace visual">
+          <div className="console-topline"><span><i /> PERSONAL ENGINEERING SYSTEM</span><span>SYS / 001</span></div>
+          <div className="console-core">
+            <div className="console-orbit console-orbit-one" />
+            <div className="console-orbit console-orbit-two" />
+            <div className="console-crosshair" />
+            <div className="console-core-mark"><span>Y</span><small>BUILD / LEARN / REFINE</small></div>
+            <span className="console-axis axis-top">01 — UNDERSTAND</span>
+            <span className="console-axis axis-right">02 — CONNECT</span>
+            <span className="console-axis axis-bottom">03 — BUILD</span>
+            <span className="console-axis axis-left">04 — EVALUATE</span>
+          </div>
+          <div className="console-readout">
+            <div><span>ACTIVE DOMAINS</span><strong>03</strong></div>
+            <div><span>CORE FOCUS</span><strong>PRODUCT ENGINEERING</strong></div>
+            <div><span>APPROACH</span><strong>THINK → MAKE → IMPROVE</strong></div>
+          </div>
+          <div className="console-footer"><span>INTERFACE / PERSONAL PORTFOLIO</span><span>READY <b>●</b></span></div>
+        </aside>
       </section>
 
       <section className="home-focus" data-scroll-stage="plan">
