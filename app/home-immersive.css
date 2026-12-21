@@ -287,3 +287,35 @@
    font-size:clamp(2.5rem,10.5vw,3.8rem);
  }
 }
+
+/* Hero contrast correction: dark identity text on a light label, crisp hook on the dark canvas */
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow{
+  width:fit-content;
+  max-width:100%;
+  padding:9px 13px;
+  border:1px solid rgba(197,220,226,.82);
+  border-radius:3px;
+  background:linear-gradient(110deg,#e8f0f2 0%,#cbdde2 100%);
+  color:#14252d!important;
+  text-shadow:none!important;
+  font-weight:750!important;
+  letter-spacing:.105em!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.2);
+}
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow i{
+  background:#147f96!important;
+  box-shadow:0 0 0 3px rgba(20,127,150,.12)!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal,
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-word{
+  color:#f5f8fa!important;
+  text-shadow:0 3px 24px rgba(0,0,0,.48);
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal em,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-word{
+  color:#75e2f2!important;
+  text-shadow:0 2px 22px rgba(65,195,218,.2);
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-char{
+  color:inherit!important;
+}
