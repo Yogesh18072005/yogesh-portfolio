@@ -52,6 +52,25 @@ export default function RobotCompanion() {
     return () => clearTimeout(timeout);
   }, [awake]);
 
+  useEffect(() => {
+    const findInteractive = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest("a,button,[role='button']") : null;
+    const onPointerOver = (event: PointerEvent) => {
+      if (findInteractive(event.target)) setAwake(true);
+    };
+    const onPointerOut = (event: PointerEvent) => {
+      const from = findInteractive(event.target);
+      const to = findInteractive(event.relatedTarget);
+      if (from && from !== to) setAwake(false);
+    };
+    document.addEventListener("pointerover", onPointerOver);
+    document.addEventListener("pointerout", onPointerOut);
+    return () => {
+      document.removeEventListener("pointerover", onPointerOver);
+      document.removeEventListener("pointerout", onPointerOut);
+    };
+  }, []);
+
   const copy = stageCopy[stage];
 
   const speak = () => {
