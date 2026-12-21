@@ -305,3 +305,43 @@
   transition:width .25s ease,padding .25s ease;
 }
 .robot-thought-bubble p{overflow-wrap:anywhere}
+
+
+/* Final composition: keep the cloud beside the robot's head, not floating above it. */
+.robot-thought-bubble{
+  transform:none;
+  max-height:min(230px,calc(100dvh - 36px));
+  overflow:visible;
+  border-radius:42% 48% 43% 50% / 42% 40% 52% 48%;
+}
+.robot-thought-bubble::before{left:18%;top:-12px}
+.robot-thought-bubble::after{right:19%;top:-15px}
+.robot-thought-tail{
+  top:50%;
+  bottom:auto;
+  left:-30px;
+  width:40px;
+  height:42px;
+  transform:translateY(-50%) rotate(-24deg);
+}
+.robot-thought-tail i:nth-child(1){left:20px;top:0}
+.robot-thought-tail i:nth-child(2){left:8px;top:14px}
+.robot-thought-tail i:nth-child(3){left:0;top:29px}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail{
+  left:auto;
+  right:-30px;
+  transform:translateY(-50%) rotate(24deg) scaleX(-1);
+}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(1){left:20px;right:auto}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(2){left:8px;right:auto}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(3){left:0;right:auto}
+@keyframes manga-cloud-appear{
+  0%{opacity:0;transform:scale(.88) rotate(-3deg)}
+  75%{opacity:1;transform:scale(1.025) rotate(1deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@media(max-width:600px){
+  .robot-thought-bubble{padding:17px 18px;max-height:calc(100dvh - 28px)}
+  .robot-thought-tail{left:-25px}
+  .robot-thought-bubble[data-tail-side="right"] .robot-thought-tail{right:-25px}
+}
