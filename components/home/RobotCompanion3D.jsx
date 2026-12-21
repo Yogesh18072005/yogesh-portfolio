@@ -275,6 +275,7 @@ export default function RobotCompanion3D() {
     const topicFor = (target, pathname = window.location.pathname) => {
       const href = target?.closest?.("a")?.getAttribute("href") || target?.getAttribute?.("href") || "";
       const route = href.startsWith("/") ? href : pathname;
+      const contextNode = target?.closest?.("[data-scroll-stage],[data-robot-topic]") || target;
       const path = route.toLowerCase();
       const text = (target?.innerText || target?.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
 
@@ -321,7 +322,7 @@ export default function RobotCompanion3D() {
         href: "/contact", cta: "Get in touch"
       };
 
-      const stage = target?.getAttribute?.("data-scroll-stage") || "";
+      const stage = contextNode?.getAttribute?.("data-scroll-stage") || contextNode?.getAttribute?.("data-robot-topic") || "";
       if (stage === "plan") return {
         id: "approach", label: "HOW HE THINKS",
         question: "Want to see how Yogesh approaches a problem?",
@@ -460,6 +461,19 @@ export default function RobotCompanion3D() {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
+    let routeTimer = 0;
+    const routeObserver = new MutationObserver(() => {
+      window.clearTimeout(routeTimer);
+      routeTimer = window.setTimeout(() => {
+        const topic = topicFor(sectionAtViewportCenter());
+        if (topic.id !== state.activeTopic) {
+          state.activeTopic = topic.id;
+          showTopic(topic);
+          setLayer("background");
+        }
+      }, 120);
+    });
+    routeObserver.observe(document.body, { childList: true, subtree: true });
 
     let frame = 0;
     let disposed = false;
@@ -567,6 +581,8 @@ export default function RobotCompanion3D() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerover", onPointerOver, true);
       document.removeEventListener("pointerout", onPointerOut, true);
+      routeObserver.disconnect();
+      window.clearTimeout(routeTimer);
       scene.traverse((object) => {
         if (object.geometry) object.geometry.dispose();
         if (object.material) {
