@@ -242,7 +242,7 @@ export default function RobotCompanion3D() {
     const state = {
       action: "idle", previous: "idle", layer: "background",
       targetX: viewport.aspect * 0.67, targetY: -0.66, x: viewport.aspect * 0.67, y: -0.66,
-      targetScale: viewport.width < 600 ? 0.29 : 0.43, scale: viewport.width < 600 ? 0.29 : 0.43,
+      targetScale: viewport.width < 600 ? 0.22 : 0.30, scale: viewport.width < 600 ? 0.22 : 0.30,
       actionAt: 0, nextAction: 4.5, hoverTarget: null, activeTopic: "",
       pointSide: 1, surfDirection: 1, surfSpeed: 1, sectionIndex: -1, activeSection: null
     };
@@ -441,12 +441,13 @@ export default function RobotCompanion3D() {
       state.surfFromY = fromY;
       state.surfToX = state.targetX;
       state.surfToY = state.targetY;
-      setLayer("foreground");
+      setLayer("background");
       if (travel) {
-        state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
+        state.targetScale = viewport.width < 600 ? 0.20 : 0.27;
         setAction("surf", 1.65);
       } else {
         const action = stage === "build" ? "examine" : stage === "plan" ? "read" : stage === "improve" ? "point" : "peek";
+        state.targetScale = viewport.width < 600 ? 0.21 : 0.28;
         setAction(action, 2.8);
       }
     };
@@ -460,7 +461,6 @@ export default function RobotCompanion3D() {
       const topic = topicFor(section);
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
-        showTopic(topic);
       }
       if (section !== state.activeSection) {
         state.activeSection = section;
@@ -468,18 +468,19 @@ export default function RobotCompanion3D() {
       }
     };
 
-    const interactiveSelector = "a[href],button,[role='button'],[data-robot-react]";
+    const interactiveSelector = "[data-project-card],.home-project,.project-row,article";
     const onPointerOver = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
-      const target = origin?.closest("[data-project-card],.home-project,.project-row,article") || origin?.closest("h1,h2,h3," + interactiveSelector);
+      const target = origin?.closest(interactiveSelector);
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       const topic = topicFor(target);
       const rect = target.getBoundingClientRect();
       if (rect.width > 28 && rect.height > 18 && rect.bottom > 0 && rect.top < viewport.height) {
-        setLayer("foreground");
-        safeApproach(target, target.matches("[data-project-card],.home-project,.project-row,article") ? "card" : "link");
-        setAction(target.matches("[data-project-card],.home-project,.project-row") ? "examine" : "point", 2.7);
+        setLayer("background");
+        safeApproach(target, "card");
+        state.targetScale = viewport.width < 600 ? 0.23 : 0.30;
+        setAction("examine", 2.2);
       }
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
@@ -489,20 +490,20 @@ export default function RobotCompanion3D() {
     const onPointerOut = (event) => {
       const origin = event.target instanceof Element ? event.target : null;
       const nextOrigin = event.relatedTarget instanceof Element ? event.relatedTarget : null;
-      const next = nextOrigin?.closest("[data-project-card],.home-project,.project-row,article") || nextOrigin?.closest("h1,h2,h3," + interactiveSelector);
-      const from = origin?.closest("[data-project-card],.home-project,.project-row,article") || origin?.closest("h1,h2,h3," + interactiveSelector);
+      const next = nextOrigin?.closest(interactiveSelector);
+      const from = origin?.closest(interactiveSelector);
       if (from && from !== next) {
         state.hoverTarget = null;
         setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.29 : 0.43;
-        state.nextAction = clock.elapsedTime + 1.4;
+        state.targetScale = viewport.width < 600 ? 0.22 : 0.30;
+        state.nextAction = clock.elapsedTime + 1.0;
       }
     };
 
     const initialTopic = topicFor(sectionAtViewportCenter());
     state.activeTopic = initialTopic.id;
     setLayer("background");
-    const initialTimer = window.setTimeout(() => showTopic(initialTopic), 1600);
+    const initialTimer = 0;
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -539,7 +540,7 @@ export default function RobotCompanion3D() {
         // Once its brief interaction is complete, the guide returns to an unobtrusive
         // observation position. It does not wander or perform unrelated idle tricks.
         setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.25 : 0.34;
+        state.targetScale = viewport.width < 600 ? 0.20 : 0.27;
         setAction("idle", 6.5);
       }
 
