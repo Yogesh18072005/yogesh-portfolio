@@ -355,11 +355,14 @@ export default function RobotCompanion3D() {
       };
     };
 
-    const showTopic = (topic, force = false) => {
+    const showTopic = (topic, force = false, target = null) => {
       if (!topic || (!force && seenTopics.current.has(topic.id))) return;
       seenTopics.current.add(topic.id);
       state.activeTopic = topic.id;
-      const anchor = anchorNearRobot();
+      const rect = target?.getBoundingClientRect?.();
+      const anchor = rect && rect.width > 0
+        ? { left: clamp(rect.left + rect.width / 2 - 164, 12, viewport.width - 340), top: clamp(rect.top - 14, 118, viewport.height - 28) }
+        : anchorNearRobot();
       setConversation({ ...topic, ...anchor, expanded: false });
     };
 
@@ -479,12 +482,12 @@ export default function RobotCompanion3D() {
       if (rect.width > 28 && rect.height > 18 && rect.bottom > 0 && rect.top < viewport.height) {
         setLayer("background");
         safeApproach(target, "card");
-        state.targetScale = viewport.width < 600 ? 0.23 : 0.30;
-        setAction("examine", 2.2);
+        state.targetScale = viewport.width < 600 ? 0.28 : 0.36;
+        setAction("examine", 2.8);
       }
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
-        showTopic(topic);
+        showTopic(topic, false, target);
       }
     };
     const onPointerOut = (event) => {
@@ -519,7 +522,6 @@ export default function RobotCompanion3D() {
         const topic = topicFor(sectionAtViewportCenter());
         if (topic.id !== state.activeTopic) {
           state.activeTopic = topic.id;
-          showTopic(topic);
         }
         const section = sectionAtViewportCenter();
         if (section && section !== state.activeSection) {
@@ -636,7 +638,7 @@ export default function RobotCompanion3D() {
     <>
       <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d" />
       {conversation && (
-        <aside className="robot-conversation" style={{ left: conversation.left, top: conversation.top }} aria-live="polite" aria-label="Robot guide">
+        <aside className="robot-conversation robot-thought-bubble" style={{ left: conversation.left, top: conversation.top }} aria-live="polite" aria-label="Robot guide">
           <span className="robot-conversation-kicker">PORTFOLIO GUIDE / {conversation.label}</span>
           <p>{conversation.expanded ? conversation.explanation : conversation.question}</p>
           <div className="robot-conversation-actions">
