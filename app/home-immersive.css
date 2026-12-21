@@ -1,8 +1,11 @@
+/* Keep the canvas visible behind the transparent home composition. */
+body:has(.home-page.immersive-home){background:#050607!important}
+
 /* HOME ONLY — black titanium / amber neural-core visual system */
 .home-page.immersive-home{
   --home-bg:#050607;--home-panel:#0b0d10;--home-text:#f1f2f3;--home-muted:#a5aab0;
-  background:#050607!important;color:var(--home-text);
-  background-image:radial-gradient(ellipse 55% 48% at 74% 37%,rgba(104,65,35,.13),transparent 72%),linear-gradient(180deg,#050607 0%,#080a0c 58%,#050607 100%)!important;
+  background:transparent!important;color:var(--home-text);
+  background-image:radial-gradient(ellipse 55% 48% at 74% 37%,rgba(104,65,35,.13),transparent 72%),linear-gradient(180deg,rgba(5,6,7,.42) 0%,rgba(8,10,12,.22) 58%,rgba(5,6,7,.38) 100%)!important;
 }
 .home-page.immersive-home .home-hero,.home-page.immersive-home .home-focus,.home-page.immersive-home .featured-home,.home-page.immersive-home .home-invite,.home-page.immersive-home .site-footer{position:relative;z-index:1;background:transparent!important;color:var(--home-text)}
 .home-page.immersive-home .eyebrow,.home-page.immersive-home .hero-index,.home-page.immersive-home .hero-proof-line,.home-page.immersive-home .hero-footnote,.home-page.immersive-home .section-topline,.home-page.immersive-home .focus-words,.home-page.immersive-home .featured-heading p,.home-page.immersive-home .approach-intro{color:#aeb3b8}
