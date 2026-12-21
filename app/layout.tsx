@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import MotionEnhancer from "@/components/MotionEnhancer";
+import RobotCompanion from "@/components/home/RobotCompanion";
+import "./robot-roamer.css";
 
 export const metadata: Metadata = {
   title: "Yogesh Chhikara — Full-Stack Developer & AI/ML",
@@ -22,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><MotionEnhancer />{children}</body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><MotionEnhancer /><RobotCompanion />{children}</body></html>;
 }
