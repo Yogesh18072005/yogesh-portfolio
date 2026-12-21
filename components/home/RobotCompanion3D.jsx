@@ -265,8 +265,8 @@ export default function RobotCompanion3D() {
       state.nextAction = clock.elapsedTime + duration;
     };
     const anchorNearRobot = () => {
-      const px = (state.x / (viewport.aspect * 2.2) + 1) * 0.5 * viewport.width;
-      const py = (1 - state.y / 2.2) * 0.5 * viewport.height;
+      const px = (state.targetX / (viewport.aspect * 2.2) + 1) * 0.5 * viewport.width;
+      const py = (1 - state.targetY / 2.2) * 0.5 * viewport.height;
       const left = clamp(px + (px > viewport.width * 0.58 ? -330 : 28), 12, viewport.width - 352);
       const top = clamp(py - 24, 72, viewport.height - 170);
       return { left, top };
@@ -439,15 +439,15 @@ export default function RobotCompanion3D() {
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       const topic = topicFor(target);
-      if (topic.id !== state.activeTopic) {
-        state.activeTopic = topic.id;
-        showTopic(topic);
-      }
       const rect = target.getBoundingClientRect();
       if (rect.width > 28 && rect.height > 18 && rect.bottom > 0 && rect.top < viewport.height) {
         setLayer("foreground");
         safeApproach(target, target.matches("[data-project-card],.home-project,.project-row,article") ? "card" : "link");
         setAction(target.matches("[data-project-card],.home-project,.project-row") ? "examine" : "point", 2.7);
+      }
+      if (topic.id !== state.activeTopic) {
+        state.activeTopic = topic.id;
+        showTopic(topic);
       }
     };
     const onPointerOut = (event) => {
@@ -464,6 +464,7 @@ export default function RobotCompanion3D() {
 
     const initialTopic = topicFor(sectionAtViewportCenter());
     state.activeTopic = initialTopic.id;
+    setLayer("background");
     const initialTimer = window.setTimeout(() => showTopic(initialTopic), 1600);
     resize();
     window.addEventListener("resize", resize);
@@ -472,6 +473,7 @@ export default function RobotCompanion3D() {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
+    onScroll();
     let routeTimer = 0;
     const routeObserver = new MutationObserver(() => {
       window.clearTimeout(routeTimer);
