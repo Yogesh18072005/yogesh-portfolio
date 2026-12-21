@@ -47,7 +47,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><i /> B.TECH COMPUTER SCIENCE · SRM UNIVERSITY SONIPAT</div>
           <p className="hero-index">FULL-STACK DEVELOPMENT / PRACTICAL AI &amp; ML / PRODUCT ENGINEERING</p>
-          <HeroWordReveal><span className="hero-word">YOGESH</span><br /><em><span className="hero-word">CHHIKARA.</span></em></HeroWordReveal>
+          <HeroWordReveal><span className="hero-word">I turn complex ideas</span><br /><em><span className="hero-word">into software people can use.</span></em></HeroWordReveal>
           <p className="hero-summary">I’m a B.Tech Computer Science student at SRM University Sonipat. I enjoy understanding how technology works, experimenting with AI/ML, and building full-stack products that turn ideas into useful tools.</p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore my projects <ArrowUpRight size={17} /></Link>
