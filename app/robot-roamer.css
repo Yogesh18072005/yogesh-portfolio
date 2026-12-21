@@ -290,3 +290,18 @@
   .robot-thought-tail{left:10px}
 }
 @media(prefers-reduced-motion:reduce){.robot-thought-bubble{animation:none}}
+
+
+/* The thought trail switches sides so its last dot always points back toward the robot. */
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail{
+  left:auto;
+  right:13px;
+}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(1){left:auto;right:0}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(2){left:auto;right:13px}
+.robot-thought-bubble[data-tail-side="right"] .robot-thought-tail i:nth-child(3){left:auto;right:26px}
+.robot-thought-bubble{
+  max-width:calc(100vw - 24px);
+  transition:width .25s ease,padding .25s ease;
+}
+.robot-thought-bubble p{overflow-wrap:anywhere}
