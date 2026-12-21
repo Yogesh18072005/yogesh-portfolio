@@ -267,8 +267,11 @@ export default function RobotCompanion3D() {
     const anchorNearRobot = () => {
       const px = (state.targetX / (viewport.aspect * 2.2) + 1) * 0.5 * viewport.width;
       const py = (1 - state.targetY / 2.2) * 0.5 * viewport.height;
-      const left = clamp(px + (px > viewport.width * 0.58 ? -330 : 28), 12, viewport.width - 352);
-      const top = clamp(py - 24, 72, viewport.height - 170);
+      // Place the cloud beside the robot; its three-dot tail points down-left
+      // toward the robot's head rather than floating independently on the page.
+      const left = clamp(px + 40, 12, viewport.width - 340);
+      const headY = py - (viewport.width < 600 ? 43 : 68);
+      const top = clamp(headY - 30, 92, viewport.height - 205);
       return { left, top };
     };
 
@@ -629,6 +632,7 @@ export default function RobotCompanion3D() {
       <div className="robot-world" ref={host} aria-hidden="true" data-robot-companion="3d" />
       {conversation && (
         <aside className="robot-conversation robot-thought-bubble" style={{ left: conversation.left, top: conversation.top }} aria-live="polite" aria-label="Robot guide">
+          <span className="robot-thought-tail" aria-hidden="true"><i /><i /><i /></span>
           <span className="robot-conversation-kicker">PORTFOLIO GUIDE / {conversation.label}</span>
           <p>{conversation.expanded ? conversation.explanation : conversation.question}</p>
           <div className="robot-conversation-actions">
