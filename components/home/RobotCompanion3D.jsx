@@ -323,6 +323,12 @@ export default function RobotCompanion3D() {
       };
 
       const stage = contextNode?.getAttribute?.("data-scroll-stage") || contextNode?.getAttribute?.("data-robot-topic") || "";
+      if (stage === "understand") return {
+        id: "yogesh-intro", label: "MEET YOGESH",
+        question: "Would you like to know about Yogesh?",
+        explanation: "Yogesh is a computer science student who enjoys building full-stack products, exploring practical AI/ML and turning complex ideas into useful software.",
+        href: "/about", cta: "Meet Yogesh"
+      };
       if (stage === "plan") return {
         id: "approach", label: "HOW HE THINKS",
         question: "Want to see how Yogesh approaches a problem?",
