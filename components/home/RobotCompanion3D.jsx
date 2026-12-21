@@ -187,7 +187,7 @@ function makeRobot(scene) {
   rim.position.set(0, 0.5, 0.65);
   torso.add(rim);
 
-  return { root, torso, pelvis, headPivot, arms, legs, eyeL, eyeR, core, shadow };
+  return { root, torso, pelvis, headPivot, arms, legs, eyeL, eyeR, pupilL, pupilR, brow, core, shadow };
 }
 
 function smooth(current, target, amount) {
@@ -267,56 +267,66 @@ export default function RobotCompanion3D() {
     const layoutCompanionForTopic = (target = null) => {
       const rect = target?.getBoundingClientRect?.();
       const mobile = viewport.width < 600;
-      const margin = mobile ? 14 : 28;
-      const robotHalf = mobile ? 34 : 54;
-      let robotX = viewport.width * 0.86;
+      const margin = mobile ? 12 : 24;
+      const robotHalf = mobile ? 34 : 58;
+      let robotX = viewport.width * 0.84;
       let robotY = viewport.height * 0.58;
-      let robotScale = mobile ? 0.27 : 0.40;
-      let bubbleWidth = mobile ? 250 : 292;
-      let bubbleSide = "right";
+      let robotScale = mobile ? 0.25 : 0.39;
+      let bubbleWidth = mobile ? 238 : 292;
+      let robotSide = "right";
 
       if (rect && rect.width > 0 && rect.height > 0) {
         const leftSpace = Math.max(0, rect.left - margin);
         const rightSpace = Math.max(0, viewport.width - rect.right - margin);
-        const verticalSpace = Math.max(rect.top, viewport.height - rect.bottom);
         const topicIsWide = rect.width > viewport.width * 0.68;
-
-        if (!topicIsWide && Math.max(leftSpace, rightSpace) > robotHalf + 72) {
-          const useRight = rightSpace >= leftSpace;
-          const freeSpace = useRight ? rightSpace : leftSpace;
-          robotX = useRight
-            ? rect.right + Math.min(freeSpace * 0.56, robotHalf + 72)
-            : rect.left - Math.min(freeSpace * 0.56, robotHalf + 72);
-          bubbleSide = useRight ? "right" : "left";
-          robotY = clamp(rect.top + rect.height * 0.48, 110, viewport.height - 130);
-          robotScale = clamp(freeSpace / 470, mobile ? 0.19 : 0.25, mobile ? 0.31 : 0.49);
-          bubbleWidth = clamp(freeSpace - robotHalf - 12, mobile ? 174 : 205, mobile ? 270 : 316);
+        if (!topicIsWide && Math.max(leftSpace, rightSpace) > robotHalf + 64) {
+          const onRight = rightSpace >= leftSpace;
+          const freeSpace = onRight ? rightSpace : leftSpace;
+          robotSide = onRight ? "right" : "left";
+          robotX = onRight
+            ? rect.right + Math.min(freeSpace * 0.48, robotHalf + 54)
+            : rect.left - Math.min(freeSpace * 0.48, robotHalf + 54);
+          robotY = clamp(rect.top + rect.height * 0.48, 112, viewport.height - 132);
+          robotScale = clamp(freeSpace / 520, mobile ? 0.18 : 0.23, mobile ? 0.29 : 0.43);
+          bubbleWidth = clamp(freeSpace - robotHalf - 20, mobile ? 166 : 198, mobile ? 250 : 300);
         } else {
-          // Wide sections have no useful side gutter: use the clearest upper/lower corner.
-          const useTop = rect.top > viewport.height - rect.bottom;
-          robotX = clamp(viewport.width * (useTop ? 0.86 : 0.88), margin + robotHalf, viewport.width - margin - robotHalf);
-          robotY = useTop
-            ? clamp(rect.top - 76, 105, viewport.height - 125)
-            : clamp(rect.bottom + 76, 105, viewport.height - 125);
-          robotScale = clamp(Math.max(verticalSpace, viewport.width * 0.22) / 520, mobile ? 0.19 : 0.26, mobile ? 0.30 : 0.43);
-          bubbleWidth = mobile ? 238 : 286;
+          const upper = rect.top > viewport.height - rect.bottom;
+          robotX = clamp(viewport.width * 0.86, margin + robotHalf, viewport.width - margin - robotHalf);
+          robotY = upper
+            ? clamp(rect.top - 72, 112, viewport.height - 132)
+            : clamp(rect.bottom + 72, 112, viewport.height - 132);
+          robotScale = mobile ? 0.23 : 0.35;
+          bubbleWidth = mobile ? 226 : 274;
+          robotSide = robotX > viewport.width * 0.5 ? "right" : "left";
         }
       }
 
       robotX = clamp(robotX, margin + robotHalf, viewport.width - margin - robotHalf);
-      robotY = clamp(robotY, 105, viewport.height - 118);
+      robotY = clamp(robotY, 112, viewport.height - 132);
       const worldX = (robotX / viewport.width * 2 - 1) * viewport.aspect * 2.2;
       const worldY = (1 - robotY / viewport.height * 2) * 2.2;
       place(worldX, worldY);
       state.targetScale = robotScale;
 
-      const headY = robotY - (mobile ? 39 : 62);
-      const gap = 16;
-      let left = bubbleSide === "left" ? robotX - bubbleWidth - gap : robotX + gap;
-      if (left + bubbleWidth > viewport.width - margin) left = robotX - bubbleWidth - gap;
-      if (left < margin) left = clamp(robotX + gap, margin, viewport.width - bubbleWidth - margin);
-      const top = clamp(headY - 24, 76, viewport.height - 170);
-      return { left, top, width: bubbleWidth, tailSide: left < robotX ? "right" : "left" };
+      // Match the bubble to the rendered head position, not a guessed fixed offset.
+      const headY = robotY - (1.38 * robotScale * viewport.height / 4.4);
+      const bubbleHeight = mobile ? 176 : 184;
+      const gap = mobile ? 9 : 14;
+      let bubbleOnRight = robotSide === "right";
+      let left = bubbleOnRight
+        ? robotX + robotHalf + gap
+        : robotX - robotHalf - gap - bubbleWidth;
+      if (left + bubbleWidth > viewport.width - margin) {
+        bubbleOnRight = false;
+        left = robotX - robotHalf - gap - bubbleWidth;
+      }
+      if (left < margin) {
+        bubbleOnRight = true;
+        left = robotX + robotHalf + gap;
+      }
+      left = clamp(left, margin, viewport.width - bubbleWidth - margin);
+      const top = clamp(headY - bubbleHeight * 0.48, 18, viewport.height - bubbleHeight - 18);
+      return { left, top, width: bubbleWidth, tailSide: bubbleOnRight ? "left" : "right" };
     };
 
     const topicFor = (target, pathname = window.location.pathname) => {
@@ -640,8 +650,24 @@ export default function RobotCompanion3D() {
       legR.hip.rotation.z = smooth(legR.hip.rotation.z, -legSwing, blend);
       legL.knee.rotation.z = smooth(legL.knee.rotation.z, Math.max(0, -legSwing) * 0.5, blend);
       legR.knee.rotation.z = smooth(legR.knee.rotation.z, Math.max(0, legSwing) * 0.5, blend);
-      rig.eyeL.scale.y = smooth(rig.eyeL.scale.y, state.action === "sleep" ? 0.08 : 1, 0.18);
-      rig.eyeR.scale.y = smooth(rig.eyeR.scale.y, state.action === "sleep" ? 0.08 : 1, 0.18);
+      // Expression layer: the face reacts independently from the body pose.
+      const blinkPulse = Math.pow(Math.max(0, Math.sin(time * 1.31 + 0.7)), 34);
+      const sleepy = state.action === "sleep";
+      const curious = state.action === "peek" || state.action === "inspect";
+      const focused = state.action === "read" || state.action === "examine";
+      const eyeOpen = sleepy ? 0.055 : (1 - blinkPulse * 0.94) * (focused ? 0.76 : 1);
+      rig.eyeL.scale.y = smooth(rig.eyeL.scale.y, eyeOpen, 0.32);
+      rig.eyeR.scale.y = smooth(rig.eyeR.scale.y, eyeOpen, 0.32);
+      rig.eyeL.scale.x = smooth(rig.eyeL.scale.x, curious ? 1.16 : 1, 0.12);
+      rig.eyeR.scale.x = smooth(rig.eyeR.scale.x, curious ? 1.16 : 1, 0.12);
+      const gazeX = pointer.active ? clamp(pointer.x * 0.035, -0.026, 0.026) : Math.sin(time * 0.42) * 0.012;
+      const gazeY = pointer.active ? clamp(pointer.y * 0.025, -0.018, 0.018) : Math.sin(time * 0.63) * 0.008;
+      rig.pupilL.position.x = smooth(rig.pupilL.position.x, -0.19 + gazeX, 0.18);
+      rig.pupilR.position.x = smooth(rig.pupilR.position.x, 0.19 + gazeX, 0.18);
+      rig.pupilL.position.y = smooth(rig.pupilL.position.y, 0.3 + gazeY, 0.18);
+      rig.pupilR.position.y = smooth(rig.pupilR.position.y, 0.3 + gazeY, 0.18);
+      const browTilt = curious ? -0.12 : focused ? 0.035 : sleepy ? 0.08 : 0;
+      rig.brow.rotation.z = smooth(rig.brow.rotation.z, browTilt, 0.1);
       rig.core.rotation.z = Math.sin(time * 0.7) * 0.06;
       rig.shadow.material.opacity = 0.18 + (1 - bob * 2) * 0.035;
       renderer.render(scene, camera);
