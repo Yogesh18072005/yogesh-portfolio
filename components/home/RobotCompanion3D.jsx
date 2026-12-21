@@ -241,8 +241,8 @@ export default function RobotCompanion3D() {
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
     const state = {
       action: "idle", previous: "idle", layer: "background",
-      targetX: viewport.aspect * 0.67, targetY: -0.66, x: viewport.aspect * 0.67, y: -0.66,
-      targetScale: viewport.width < 600 ? 0.22 : 0.30, scale: viewport.width < 600 ? 0.22 : 0.30,
+      targetX: viewport.aspect * 0.61, targetY: -0.08, x: viewport.aspect * 0.61, y: -0.08,
+      targetScale: viewport.width < 600 ? 0.31 : 0.48, scale: viewport.width < 600 ? 0.31 : 0.48,
       actionAt: 0, nextAction: 4.5, hoverTarget: null, activeTopic: "",
       pointSide: 1, surfDirection: 1, surfSpeed: 1, sectionIndex: -1, activeSection: null
     };
@@ -360,9 +360,7 @@ export default function RobotCompanion3D() {
       seenTopics.current.add(topic.id);
       state.activeTopic = topic.id;
       const rect = target?.getBoundingClientRect?.();
-      const anchor = rect && rect.width > 0
-        ? { left: clamp(rect.left + rect.width / 2 - 164, 12, viewport.width - 340), top: clamp(rect.top - 14, 118, viewport.height - 28) }
-        : anchorNearRobot();
+      const anchor = anchorNearRobot();
       setConversation({ ...topic, ...anchor, expanded: false });
     };
 
@@ -401,7 +399,7 @@ export default function RobotCompanion3D() {
       camera.updateProjectionMatrix();
       renderer.setSize(viewport.width, viewport.height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      place(viewport.aspect * 0.67, -0.66);
+      place(viewport.aspect * 0.61, -0.08);
     };
 
     const sectionAtViewportCenter = () => {
@@ -438,21 +436,10 @@ export default function RobotCompanion3D() {
       if (!target) return;
       const rect = target.getBoundingClientRect();
       if (rect.bottom < 72 || rect.top > viewport.height - 72) return;
-      const fromX = state.x, fromY = state.y;
-      safeApproach(target, target.matches(".home-project,.project-row,[data-project-card],article") ? "card" : "heading");
-      state.surfFromX = fromX;
-      state.surfFromY = fromY;
-      state.surfToX = state.targetX;
-      state.surfToY = state.targetY;
+      // Stay in one intentional position; section changes only alter the robot's pose.
       setLayer("background");
-      if (travel) {
-        state.targetScale = viewport.width < 600 ? 0.20 : 0.27;
-        setAction("surf", 1.65);
-      } else {
-        const action = stage === "build" ? "examine" : stage === "plan" ? "read" : stage === "improve" ? "point" : "peek";
-        state.targetScale = viewport.width < 600 ? 0.21 : 0.28;
-        setAction(action, 2.8);
-      }
+      const action = stage === "build" ? "examine" : stage === "plan" ? "read" : stage === "improve" ? "point" : "peek";
+      setAction(action, 3.2);
     };
     const onScroll = () => {
       if (state.hoverTarget) { lastScrollY = window.scrollY; return; }
@@ -481,8 +468,6 @@ export default function RobotCompanion3D() {
       const rect = target.getBoundingClientRect();
       if (rect.width > 28 && rect.height > 18 && rect.bottom > 0 && rect.top < viewport.height) {
         setLayer("background");
-        safeApproach(target, "card");
-        state.targetScale = viewport.width < 600 ? 0.28 : 0.36;
         setAction("examine", 2.8);
       }
       if (topic.id !== state.activeTopic) {
@@ -498,7 +483,6 @@ export default function RobotCompanion3D() {
       if (from && from !== next) {
         state.hoverTarget = null;
         setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.22 : 0.30;
         state.nextAction = clock.elapsedTime + 1.0;
       }
     };
@@ -542,22 +526,17 @@ export default function RobotCompanion3D() {
         // Once its brief interaction is complete, the guide returns to an unobtrusive
         // observation position. It does not wander or perform unrelated idle tricks.
         setLayer("background");
-        state.targetScale = viewport.width < 600 ? 0.20 : 0.27;
+        state.targetScale = viewport.width < 600 ? 0.31 : 0.48;
         setAction("idle", 6.5);
       }
 
-      if (!reducedMotion && state.action === "surf") {
-        const progress = clamp((time - state.actionAt) / 1.55, 0, 1);
-        const eased = progress * progress * (3 - 2 * progress);
-        state.targetX = smooth(state.surfFromX, state.surfToX, eased);
-        state.targetY = smooth(state.surfFromY, state.surfToY, eased);
-      }
-      const blend = reducedMotion ? 0.045 : 0.065;
-      state.x = smooth(state.x, state.targetX, blend);
-      state.y = smooth(state.y, state.targetY, blend);
+       const blend = reducedMotion ? 0.045 : 0.065;
+      // Fixed composition: no wandering, cursor chasing, or scroll surfing.
+      state.x = state.targetX;
+      state.y = state.targetY;
       state.scale = smooth(state.scale, state.targetScale, blend);
       rig.root.scale.setScalar(state.scale);
-      rig.root.position.set(state.x, state.y + (reducedMotion ? 0 : Math.sin(time * 1.5) * 0.022), 0);
+      rig.root.position.set(state.x, state.y + (reducedMotion ? 0 : Math.sin(time * 1.1) * 0.012), 0);
 
       const phase = time - state.actionAt;
       const wave = Math.sin(phase * 4.2);
