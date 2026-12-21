@@ -14,8 +14,8 @@
   transition:opacity .55s ease;
 }
 /* The companion deliberately changes depth: atmospheric behind content, playful in front. */
-.robot-world[data-layer="background"]{z-index:0;opacity:.48}
-.robot-world[data-layer="foreground"]{z-index:0;opacity:.48;mix-blend-mode:screen}
+.robot-world[data-layer="background"]{z-index:0;opacity:.72}
+.robot-world[data-layer="foreground"]{z-index:0;opacity:.72;mix-blend-mode:screen}
 .robot-world canvas{
   display:block;
   width:100%;
@@ -24,8 +24,8 @@
 }
 .robot-world[data-webgl="unavailable"]{display:none}
 @media(max-width:600px){
-  .robot-world[data-layer="background"]{opacity:.30}
-  .robot-world[data-layer="foreground"]{opacity:.32}
+  .robot-world[data-layer="background"]{opacity:.42}
+  .robot-world[data-layer="foreground"]{opacity:.42}
 }
 @media(prefers-reduced-motion:reduce){
   .robot-world{transition:none}
@@ -134,3 +134,8 @@
 @media(max-width:600px){
   .robot-thought-bubble{width:min(292px,calc(100vw - 24px));padding:12px 13px}
 }
+
+
+/* Stable hero-side composition: the robot reads as a designed character, not a cursor widget. */
+.robot-world{transition:opacity .7s ease}
+.robot-world canvas{filter:drop-shadow(0 12px 24px rgba(0,0,0,.28))}
