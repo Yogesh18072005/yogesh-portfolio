@@ -301,7 +301,6 @@ export default function RobotCompanion3D() {
       if (disposed) return;
       frame = window.requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
-      const dt = Math.min(clock.getDelta(), 0.04);
       if (!reducedMotion && !state.awake && time >= state.nextAction) chooseIdle();
 
       const blend = reducedMotion ? 0.045 : 0.075;
