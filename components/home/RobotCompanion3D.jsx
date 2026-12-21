@@ -59,6 +59,18 @@ function makeRobot(scene) {
   rounded(torso, [0.61, 0.56, 0.12], graphite, [0, 0.46, 0.245], 0.12, 5);
   rounded(torso, [0.49, 0.12, 0.045], shellLight, [0, 0.77, 0.318], 0.04);
   rounded(torso, [0.49, 0.09, 0.045], shellLight, [0, 0.15, 0.318], 0.035);
+  // Sculpted clavicle armour gives the upper body a recognisable, athletic silhouette.
+  const clavicleL = rounded(torso, [0.29, 0.16, 0.16], shellLight, [-0.2, 0.79, 0.2], 0.075, 5);
+  const clavicleR = rounded(torso, [0.29, 0.16, 0.16], shellLight, [0.2, 0.79, 0.2], 0.075, 5);
+  clavicleL.rotation.z = -0.16;
+  clavicleR.rotation.z = 0.16;
+  rounded(torso, [0.34, 0.035, 0.035], mutedCyan, [0, 0.06, 0.31], 0.012);
+  // Fine chest vents and service seams make the torso read as engineered hardware.
+  for (let i = 0; i < 3; i++) {
+    rounded(torso, [0.105, 0.018, 0.018], mutedCyan, [-0.2 + i * 0.2, 0.24, 0.318], 0.008);
+  }
+  rounded(torso, [0.11, 0.22, 0.035], graphite, [0.32, 0.46, 0.27], 0.025);
+  rounded(torso, [0.11, 0.22, 0.035], graphite, [-0.32, 0.46, 0.27], 0.025);
   const core = new THREE.Group();
   core.position.set(0, 0.47, 0.326);
   torso.add(core);
@@ -82,6 +94,21 @@ function makeRobot(scene) {
   const eyeL = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [-0.19, 0.3, 0.405], 0.035, 4);
   const eyeR = rounded(headPivot, [0.13, 0.075, 0.025], cyan, [0.19, 0.3, 0.405], 0.035, 4);
   rounded(headPivot, [0.13, 0.018, 0.018], mutedCyan, [0, 0.145, 0.406], 0.008);
+  // Brow ridge and cheek armour frame the optical display like a designed faceplate.
+  const brow = rounded(headPivot, [0.62, 0.055, 0.095], graphite, [0, 0.49, 0.335], 0.025, 4);
+  brow.rotation.z = -0.025;
+  const cheekL = rounded(headPivot, [0.16, 0.22, 0.12], shell, [-0.34, 0.03, 0.31], 0.055, 4);
+  const cheekR = rounded(headPivot, [0.16, 0.22, 0.12], shell, [0.34, 0.03, 0.31], 0.055, 4);
+  cheekL.rotation.z = -0.12;
+  cheekR.rotation.z = 0.12;
+  rounded(headPivot, [0.22, 0.025, 0.025], mutedCyan, [0, -0.02, 0.392], 0.01);
+  // Small optical pupils give the face direction and personality.
+  const pupilL = new THREE.Mesh(new THREE.CircleGeometry(0.022, 20), dark);
+  pupilL.position.set(-0.19, 0.3, 0.422);
+  headPivot.add(pupilL);
+  const pupilR = new THREE.Mesh(new THREE.CircleGeometry(0.022, 20), dark);
+  pupilR.position.set(0.19, 0.3, 0.422);
+  headPivot.add(pupilR);
   for (const side of [-1, 1]) {
     const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.065, 24), graphite);
     ear.rotation.z = Math.PI / 2;
@@ -103,6 +130,9 @@ function makeRobot(scene) {
     const shoulderCap = rounded(shoulder, [0.34, 0.32, 0.48], shell, [side * 0.025, -0.02, 0], 0.13, 5);
     shoulderCap.rotation.z = side * -0.12;
     rounded(shoulder, [0.08, 0.2, 0.04], warm, [side * 0.17, -0.01, 0.2], 0.025);
+    const shoulderInset = rounded(shoulder, [0.19, 0.09, 0.035], graphite, [side * 0.04, 0.015, 0.247], 0.03);
+    shoulderInset.rotation.z = side * -0.12;
+    rounded(shoulder, [0.11, 0.035, 0.025], mutedCyan, [side * 0.04, 0.015, 0.27], 0.012);
     const upper = capsule(shoulder, 0.115, 0.28, graphite, [side * 0.045, -0.25, 0]);
     upper.rotation.z = side * -0.08;
     const elbow = new THREE.Group();
@@ -113,6 +143,9 @@ function makeRobot(scene) {
     const forearm = capsule(elbow, 0.105, 0.29, shell, [side * 0.012, -0.2, 0]);
     forearm.rotation.z = side * 0.04;
     rounded(elbow, [0.19, 0.12, 0.25], shellLight, [side * 0.012, -0.37, 0], 0.055);
+    const forearmPlate = rounded(elbow, [0.16, 0.22, 0.045], shellLight, [side * 0.012, -0.2, 0.105], 0.04, 4);
+    forearmPlate.rotation.z = side * -0.06;
+    rounded(elbow, [0.08, 0.025, 0.02], mutedCyan, [side * 0.012, -0.22, 0.132], 0.009);
     const hand = new THREE.Group();
     hand.position.set(side * 0.012, -0.42, 0.015);
     elbow.add(hand);
@@ -144,6 +177,9 @@ function makeRobot(scene) {
     rounded(ankle, [0.25, 0.13, 0.4], shellLight, [0, -0.065, 0.085], 0.06, 4);
     rounded(ankle, [0.17, 0.035, 0.27], graphite, [0, -0.13, 0.1], 0.018);
     rounded(ankle, [0.09, 0.025, 0.04], mutedCyan, [0, -0.015, 0.285], 0.01);
+    const kneeGuard = rounded(knee, [0.22, 0.18, 0.08], shellLight, [0, -0.015, 0.09], 0.055, 4);
+    kneeGuard.rotation.x = -0.16;
+    rounded(hip, [0.055, 0.18, 0.035], mutedCyan, [side * 0.105, -0.22, 0.11], 0.015);
     legs.push({ hip, knee, ankle, side });
   }
 
