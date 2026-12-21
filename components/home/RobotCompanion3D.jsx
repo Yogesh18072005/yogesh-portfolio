@@ -239,7 +239,7 @@ export default function RobotCompanion3D() {
     const viewport = { width: window.innerWidth, height: window.innerHeight, aspect: window.innerWidth / window.innerHeight };
     const state = { action: "idle", previous: "idle", awake: false, stage: "understand", targetX: 0, targetY: -0.66, x: 0, y: -0.66, targetScale: window.innerWidth < 600 ? 0.34 : 0.52, scale: window.innerWidth < 600 ? 0.34 : 0.52, actionAt: 0, nextAction: 5.5, hoverTarget: null, hoverKind: null, pointSide: 1 };
     const actionNames = ["idle", "inspect", "wave", "stretch", "lean", "sleep", "dance", "float", "peek", "walk", "read", "point", "examine"];
-    const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2 };
+    const actionDuration = { sleep: 5.2, stretch: 2.7, inspect: 3.4, lean: 3.8, wave: 2.8, dance: 3.1, float: 3.7, peek: 2.6, walk: 4.4, idle: 4.2, read: 3.6, point: 3.1, examine: 4.0 };
     const clamp = THREE.MathUtils.clamp;
 
     const place = (x, y) => {
@@ -293,10 +293,42 @@ export default function RobotCompanion3D() {
     };
 
     const chooseIdle = () => {
-      const choices = actionNames.filter((name) => name !== state.previous);
-      chooseAction(choices[Math.floor(Math.random() * choices.length)]);
-      if (state.action === "peek") place(viewport.aspect * 0.61, -0.63);
-      if (state.action === "walk") place((Math.random() * 1.25 - 0.62) * viewport.aspect * 2.2, -0.72);
+      // The robot should explore real page content, not replay poses at one fixed coordinate.
+      const candidates = [...document.querySelectorAll(
+        "main h1,main h2,main h3,main [data-project-card],main .home-project,main article,main button,main a,[data-robot-react]"
+      )].filter((node) => {
+        if (!(node instanceof HTMLElement) || node === state.hoverTarget) return false;
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return rect.width > 36 && rect.height > 18 && rect.bottom > 70 && rect.top < viewport.height - 50
+          && rect.right > 12 && rect.left < viewport.width - 12
+          && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0.05;
+      });
+      const target = candidates.length
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : null;
+      const choices = actionNames.filter((name) => name !== state.previous && name !== "read" && name !== "point" && name !== "examine");
+      if (target && Math.random() < 0.78) {
+        const kind = target.matches("[data-project-card],.home-project,article") ? "card"
+          : target.matches("h1,h2,h3") ? "heading"
+          : target.matches("button") ? "button" : "link";
+        state.hoverKind = kind;
+        state.pointSide = target.getBoundingClientRect().left + target.getBoundingClientRect().width / 2 > viewport.width * 0.52 ? 1 : -1;
+        approachElement(target, kind);
+        chooseAction(kind === "card" ? (Math.random() < 0.5 ? "examine" : "lean")
+          : kind === "heading" ? (Math.random() < 0.5 ? "read" : "peek")
+          : kind === "button" ? (Math.random() < 0.5 ? "wave" : "point")
+          : "point");
+        return;
+      }
+      state.hoverKind = null;
+      resetCompanionScale();
+      const next = choices[Math.floor(Math.random() * choices.length)];
+      chooseAction(next);
+      const edge = Math.random() < 0.5 ? -1 : 1;
+      const roamX = (Math.random() * 0.76 + 0.12) * viewport.aspect * 2.2 * edge;
+      const roamY = Math.random() * 1.35 - 0.88;
+      place(roamX, roamY);
     };
 
     const onPointerMove = (event) => {
@@ -335,17 +367,26 @@ export default function RobotCompanion3D() {
       }
     };
     const onScroll = () => {
-      const sections = [...document.querySelectorAll("[data-scroll-stage]")];
+      const marked = [...document.querySelectorAll("[data-scroll-stage]")];
+      const sections = marked.length ? marked : [...document.querySelectorAll("main section,main article,[data-robot-zone]")];
       if (!sections.length) return;
       const center = window.innerHeight * 0.53;
-      const active = sections.map((node) => ({ node, rect: node.getBoundingClientRect() }))
+      const active = sections.map((node, index) => ({ node, index, rect: node.getBoundingClientRect() }))
         .filter(({ rect }) => rect.top < center && rect.bottom > center)
         .sort((a, b) => Math.abs(a.rect.top + a.rect.height / 2 - center) - Math.abs(b.rect.top + b.rect.height / 2 - center))[0];
       if (active) {
-        const next = active.node.getAttribute("data-scroll-stage");
-        if (next && next !== state.stage) {
+        const next = active.node.getAttribute("data-scroll-stage")
+          || active.node.getAttribute("data-robot-zone")
+          || active.node.id
+          || active.node.className?.toString().split(" ")[0]
+          || `section-${active.index}`;
+        if (next !== state.stage) {
           state.stage = next;
-          chooseAction(next === "build" ? "inspect" : next === "plan" ? "peek" : next === "improve" ? "lean" : "idle");
+          state.awake = false;
+          const stageActions = ["inspect", "peek", "lean", "read", "stretch", "float", "walk"];
+          const action = stageActions[(active.index + Math.floor(Math.random() * stageActions.length)) % stageActions.length];
+          chooseAction(action);
+          state.nextAction = clock.elapsedTime + 1.8;
         }
       }
     };
