@@ -252,7 +252,7 @@ export default function RobotCompanion3D() {
     };
     const onPointerLeave = () => { pointer.active = false; };
     const onPointerOver = (event) => {
-      const target = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react]") : null;
+      const target = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
       if (!target || target === state.hoverTarget) return;
       state.hoverTarget = target;
       state.awake = true;
@@ -263,8 +263,8 @@ export default function RobotCompanion3D() {
       place(targetX + (targetX > 0 ? -0.48 : 0.48), clamp(targetY - 0.25, -1.1, 0.4));
     };
     const onPointerOut = (event) => {
-      const from = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react]") : null;
-      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest("a,button,[role='button'],[data-robot-react]") : null;
+      const from = event.target instanceof Element ? event.target.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
+      const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest("a,button,[role='button'],[data-robot-react],h1,h2,h3,.home-project,[data-project-card]") : null;
       if (from && from !== to) {
         state.hoverTarget = null;
         state.awake = false;
