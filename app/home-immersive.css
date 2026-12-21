@@ -342,3 +342,17 @@
   background:#087f98!important;
   box-shadow:none!important;
 }
+
+/* Hero second line: use a warm, high-contrast accent against the blue-black scene */
+.home-page.immersive-home .identity-hero .hero-text-reveal em,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-word,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-char{
+  color:#ffbd78!important;
+  -webkit-text-fill-color:#ffbd78!important;
+  opacity:1!important;
+  text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 18px rgba(255,157,78,.22)!important;
+  filter:none!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-char{
+  -webkit-text-fill-color:currentColor!important;
+}
