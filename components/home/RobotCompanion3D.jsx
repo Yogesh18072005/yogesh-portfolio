@@ -422,6 +422,9 @@ export default function RobotCompanion3D() {
         if (next !== state.stage) {
           state.stage = next;
           state.awake = false;
+          state.hoverTarget = null;
+          state.hoverKind = null;
+          setLayer("background");
           const stageActions = ["inspect", "peek", "lean", "read", "stretch", "float", "walk"];
           const action = stageActions[(active.index + Math.floor(Math.random() * stageActions.length)) % stageActions.length];
           chooseAction(action);
