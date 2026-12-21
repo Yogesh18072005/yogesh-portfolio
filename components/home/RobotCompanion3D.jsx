@@ -244,7 +244,7 @@ export default function RobotCompanion3D() {
       targetX: viewport.aspect * 0.67, targetY: -0.66, x: viewport.aspect * 0.67, y: -0.66,
       targetScale: viewport.width < 600 ? 0.29 : 0.43, scale: viewport.width < 600 ? 0.29 : 0.43,
       actionAt: 0, nextAction: 4.5, hoverTarget: null, activeTopic: "",
-      pointSide: 1, surfDirection: 1, surfSpeed: 1, sectionIndex: -1
+      pointSide: 1, surfDirection: 1, surfSpeed: 1, sectionIndex: -1, activeSection: null
     };
     const clamp = THREE.MathUtils.clamp;
     const setLayer = (layer) => {
@@ -461,6 +461,9 @@ export default function RobotCompanion3D() {
       if (topic.id !== state.activeTopic) {
         state.activeTopic = topic.id;
         showTopic(topic);
+      }
+      if (section !== state.activeSection) {
+        state.activeSection = section;
         guideSection(section, movedFar);
       }
     };
@@ -516,7 +519,11 @@ export default function RobotCompanion3D() {
         if (topic.id !== state.activeTopic) {
           state.activeTopic = topic.id;
           showTopic(topic);
-          setLayer("background");
+        }
+        const section = sectionAtViewportCenter();
+        if (section && section !== state.activeSection) {
+          state.activeSection = section;
+          guideSection(section, false);
         }
       }, 120);
     });
