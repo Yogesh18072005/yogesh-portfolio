@@ -14,6 +14,8 @@ const stageCopy: Record<Stage, { index: string; name: string; action: string; de
 export default function RobotCompanion() {
   const [stage, setStage] = useState<Stage>("understand");
   const [speaking, setSpeaking] = useState(false);
+  const [awake, setAwake] = useState(false);
+  const [cursorSide, setCursorSide] = useState<"left" | "right">("right");
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-stage]"));
@@ -44,15 +46,18 @@ export default function RobotCompanion() {
   };
 
   return (
-    <aside className={`hero-robot-stage robot-stage-${stage}`} aria-label="Interactive engineering robot that responds to portfolio sections">
+    <aside className={`hero-robot-stage robot-stage-${stage} ${awake ? "robot-is-awake" : "robot-is-sleeping"} robot-cursor-${cursorSide}`} aria-label="Interactive engineering robot that responds to portfolio sections">
       <div className="robot-stage-header">
         <span><i /> ENGINEERING COMPANION / LIVE STATE</span>
         <span>FIG. 001</span>
       </div>
       <div className="robot-stage-grid" aria-hidden="true" />
-      <div className="robot-speech" key={stage} aria-live="polite"><span className="robot-speech-dot" />{copy.line}</div>
-      <div className="robot-display">
+      <div className="robot-speech" key={`${stage}-${awake}`} aria-live="polite"><span className="robot-speech-dot" />{awake ? (stage === "build" ? "Oh, a visitor! Want to see what I’ve been helping build?" : "Hey! You woke me up. Have a look around — I’ll react as you explore.") : "Zzz… just keeping the systems warm. Hover over me to wake me up."}</div>
+      <div className="robot-display" onPointerEnter={(event) => { setAwake(true); const bounds = event.currentTarget.getBoundingClientRect(); setCursorSide(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right"); }} onPointerMove={(event) => { const bounds = event.currentTarget.getBoundingClientRect(); setCursorSide(event.clientX < bounds.left + bounds.width / 2 ? "left" : "right"); }} onPointerLeave={() => setAwake(false)}>
         <div className="robot-axis robot-axis-left">SYSTEM / {copy.index}</div>
+        {!awake && <span className="robot-sleep-z">Z<span>z</span><i>z</i></span>}
+        {awake && <span className="robot-wake-flash">OH! HELLO.</span>}
+        <span className="robot-hover-hint">{awake ? "I SEE YOU" : "HOVER TO WAKE"}</span>
         <svg className="robot-figure" viewBox="0 0 420 540" role="img" aria-label={`Humanoid robot in ${copy.action.toLowerCase()} mode`}>
           <defs>
             <linearGradient id="shellMain" x1="0" y1="0" x2="1" y2="1">
@@ -141,7 +146,7 @@ export default function RobotCompanion() {
         <div><span>CURRENT ACTION</span><strong>{copy.action}</strong></div>
         <p>{copy.detail}</p>
       </div>
-      <div className="robot-stage-footer"><span>YOUR PORTFOLIO COMPANION</span><button type="button" className="robot-speak-button" onClick={speak} disabled={speaking}>{speaking ? "SPEAKING…" : "▶ HEAR ME"}</button><span>SCROLL TO CHANGE MODE <b>↘</b></span></div>
+      <div className="robot-stage-footer"><span>{awake ? "COMPANION ONLINE" : "COMPANION RESTING"}</span><button type="button" className="robot-speak-button" onClick={speak} disabled={speaking}>{speaking ? "SPEAKING…" : "▶ HEAR ME"}</button><span>SCROLL TO CHANGE MODE <b>↘</b></span></div>
     </aside>
   );
 }
