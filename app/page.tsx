@@ -2,81 +2,74 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import HeroWordReveal from "@/components/home/HeroWordReveal";
+import "./home-immersive.css";
 
 
 const projects = [
   {
     name: "AutoTubeAI",
-    tag: "GENERATIVE MEDIA / WORKFLOW ORCHESTRATION",
-    desc: "A local-first workspace that connects research, scripting, narration, rendering and review in one production flow.",
+    tag: "FULL-STACK PRODUCT / VIDEO WORKFLOW",
+    desc: "A local-first tool for taking a video from topic research and script to narration, visuals, rendering and review.",
+    proof: "Shows: workflow orchestration · APIs · background jobs · media processing",
     logo: "/project-logos/autotubeai.svg",
     href: "/projects/autotubeai",
     tone: "orange",
   },
   {
     name: "BrandPulse",
-    tag: "AI VISIBILITY / BUSINESS INTELLIGENCE",
-    desc: "An evidence-led platform for understanding how AI assistants represent a business and where its visibility can improve.",
+    tag: "AI / DATA / BUSINESS INTELLIGENCE",
+    desc: "A platform that examines how AI assistants describe a business, highlights visibility gaps and organizes evidence-backed improvements.",
+    proof: "Shows: AI integrations · data analysis · evidence-led reporting",
     logo: "/project-logos/brandpulse.svg",
     href: "/projects/brandpulse",
     tone: "violet",
   },
   {
     name: "ViralCut",
-    tag: "AI CREATIVE TOOLING",
-    desc: "A video workflow for finding meaningful moments, shaping vertical clips and building polished exports.",
+    tag: "VIDEO TOOLING / CREATIVE WORKFLOWS",
+    desc: "A tool for turning long videos into short clips through transcription, moment discovery, vertical reframing, captions and export.",
+    proof: "Shows: transcription · media processing · interactive editing",
     logo: "/project-logos/viralcut.svg",
     href: "/projects/viralcut",
     tone: "lime",
   },
 ];
 
-const principles = [
-  { number: "01", title: "Understand the problem", text: "Start with the person using the product, the friction they face and the outcome that would actually help." },
-  { number: "02", title: "Design the system", text: "Connect interfaces, APIs, data and background work into a flow that can be understood and improved." },
-  { number: "03", title: "Make it usable", text: "Treat clarity, feedback, performance and the small interaction details as part of the engineering." },
-];
+
 
 export default function Home() {
   return (
-    <main className="site-shell home-page portfolio-world immersive-home">
+    <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
       <SiteNav />
 
-      <section className="home-hero">
-        <div className="hero-grid-glow" />
+      <section className="home-hero identity-hero" data-scroll-stage="understand">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI/ML</div>
-          <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
-          <h1>Ideas deserve<br />more than <em>ordinary.</em><br /><span>They deserve engineering.</span></h1>
-          <p className="hero-summary">I’m Yogesh Chhikara — a computer science student exploring how thoughtful software, intelligent workflows and strong interfaces can turn useful ideas into real products.</p>
+          <div className="eyebrow"><i /> B.TECH COMPUTER SCIENCE · SRM UNIVERSITY SONIPAT</div>
+          <p className="hero-index">FULL-STACK DEVELOPMENT / PRACTICAL AI &amp; ML / PRODUCT ENGINEERING</p>
+          <HeroWordReveal><span className="hero-word">I turn complex ideas</span><br /><em><span className="hero-word">into software people can use.</span></em></HeroWordReveal>
+          <p className="hero-summary">I’m a B.Tech Computer Science student at SRM University Sonipat. I enjoy understanding how technology works, experimenting with AI/ML, and building full-stack products that turn ideas into useful tools.</p>
           <div className="hero-cta">
-            <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
-            <Link className="text-link" href="/about">How I think and build <ArrowRight size={16} /></Link>
+            <Link className="button-bright" href="/projects">Explore my projects <ArrowUpRight size={17} /></Link>
+            <Link className="text-link" href="/contact">Get in touch <ArrowRight size={16} /></Link>
           </div>
-          <div className="hero-footnote"><span>01 / 05</span><span>BUILT AROUND REAL PROBLEMS</span></div>
+          <p className="hero-proof-line">CURIOUS BY NATURE · HANDS-ON BY CHOICE · ALWAYS BUILDING</p>
+          <div className="hero-footnote"><span>01 / 04</span><span>SCROLL TO EXPLORE MY WORLD</span></div>
         </div>
-
-        <div className="hero-art" role="img" aria-label="Abstract geometric engineering sculpture">
-          <div className="art-ring ring-a" />
-          <div className="art-ring ring-b" />
-          <div className="art-orb"><div className="orb-core">Y<span>.</span></div></div>
-          <div className="art-cross cross-a" />
-          <div className="art-cross cross-b" />
-          <div className="art-label label-a">SYSTEMS / 001</div>
-          <div className="art-label label-b">IDEAS IN MOTION ↗</div>
-          <div className="art-satellite sat-a" />
-          <div className="art-satellite sat-b" />
-        </div>
-        <div className="hero-vertical">DESIGN × ENGINEERING × CURIOSITY</div>
       </section>
 
-      <section className="home-strip" aria-label="Areas of interest">
-        <div><span className="strip-number">01</span><strong>Build</strong><small>PRODUCTS WITH PURPOSE</small></div>
-        <div><span className="strip-number">02</span><strong>Connect</strong><small>AI / DATA / SYSTEMS</small></div>
-        <div><span className="strip-number">03</span><strong>Refine</strong><small>INTERACTION & EXPERIENCE</small></div>
+      <section className="home-focus" data-scroll-stage="plan">
+        <div className="section-topline"><span>WHAT I EXPLORE</span><span>INTERESTS / 02</span></div>
+        <h2>I like understanding how things work — <em>then making them useful.</em></h2>
+        <div className="focus-words" aria-label="Areas of interest">
+          <span>Software engineering</span><i />
+          <span>Artificial intelligence</span><i />
+          <span>Data and automation</span><i />
+          <span>Human-centred experiences</span>
+        </div>
       </section>
 
-      <section className="featured-home">
+      <section className="featured-home" data-scroll-stage="build">
         <div className="section-topline"><span>SELECTED WORK / PROJECTS</span><Link href="/projects">EXPLORE ALL PROJECTS <ArrowUpRight size={14} /></Link></div>
         <div className="featured-heading">
           <h2>Proof of<br /><em>curiosity.</em></h2>
@@ -87,34 +80,27 @@ export default function Home() {
             <Link href={project.href} className={"home-project " + project.tone} key={project.name}>
               <div className="home-project-top"><span>0{index + 1} / SELECTED BUILD</span><ArrowUpRight size={18} /></div>
               <div className="home-project-logo"><Image src={project.logo} alt={project.name + " logo"} width={74} height={74} /></div>
-              <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p></div>
+              <div><small>{project.tag}</small><h3>{project.name}<b>.</b></h3><p>{project.desc}</p><span className="home-project-proof">{project.proof}</span></div>
               <span className="project-enter">EXPLORE CASE STUDY <ArrowRight size={14} /></span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="home-invite">
+      <section className="home-invite home-potential" data-scroll-stage="improve">
         <div className="approach-heading">
           <div className="approach-title">
-            <span className="eyebrow">THE ENGINEERING APPROACH</span>
-            <h2>Think clearly.<br /><em>Build deliberately.</em></h2>
+            <span className="eyebrow">WHAT COMES NEXT</span>
+            <h2>Early in my journey.<br /><em>Big on building.</em></h2>
           </div>
-          <p className="approach-intro">Good software is more than a working screen. It is a chain of decisions — from understanding a problem to designing a dependable system and making the result feel effortless to use.</p>
+          <p className="approach-intro">I’m developing the ability to take on bigger problems by learning deeply, experimenting with new tools and building complete products. I care about both the engineering underneath and the experience people actually use.</p>
         </div>
-        <div className="approach-content">
-          <div className="approach-grid">
-            {principles.map((item) => (
-              <article className="approach-card" key={item.number}>
-                <span className="approach-number">{item.number}<i /></span>
-                <span className="approach-kicker">PRINCIPLE</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <span className="approach-card-index">ENGINEERING / {item.number}</span>
-              </article>
-            ))}
+        <div className="approach-content potential-content">
+          <p className="potential-statement">I want to keep growing into an engineer who can understand a difficult problem, design the right system and deliver software that makes a meaningful difference.</p>
+          <div className="hero-cta">
+            <Link className="button-bright" href="/about">More about me <ArrowUpRight size={16} /></Link>
+            <Link className="text-link" href="/lab">Explore my tech lab <ArrowRight size={16} /></Link>
           </div>
-          <Link className="button-bright" href="/about">More about my approach <ArrowUpRight size={16} /></Link>
         </div>
       </section>
 

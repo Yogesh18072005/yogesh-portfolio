@@ -18,7 +18,7 @@ export default function MotionEnhancer() {
 
   useEffect(() => {
     const main = document.querySelector<HTMLElement>("main.site-shell, main.page-wrap");
-    if (!main) return;
+    if (!main || pathname === "/") return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) return;

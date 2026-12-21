@@ -1,0 +1,795 @@
+/* Keep the canvas visible behind the transparent home composition. */
+body:has(.home-page.immersive-home){background:#050607!important}
+
+/* HOME ONLY — black titanium / amber neural-core visual system */
+.home-page.immersive-home{
+  --home-bg:#050607;--home-panel:#0b0d10;--home-text:#f1f2f3;--home-muted:#a5aab0;
+  background:transparent!important;color:var(--home-text);
+  background-image:radial-gradient(ellipse 55% 48% at 74% 37%,rgba(104,65,35,.13),transparent 72%),linear-gradient(180deg,rgba(5,6,7,.42) 0%,rgba(8,10,12,.22) 58%,rgba(5,6,7,.38) 100%)!important;
+}
+.home-page.immersive-home .home-hero,.home-page.immersive-home .home-focus,.home-page.immersive-home .featured-home,.home-page.immersive-home .home-invite,.home-page.immersive-home .site-footer{position:relative;z-index:1;background:transparent!important;color:var(--home-text)}
+.home-page.immersive-home .eyebrow,.home-page.immersive-home .hero-index,.home-page.immersive-home .hero-proof-line,.home-page.immersive-home .hero-footnote,.home-page.immersive-home .section-topline,.home-page.immersive-home .focus-words,.home-page.immersive-home .featured-heading p,.home-page.immersive-home .approach-intro{color:#aeb3b8}
+.home-page.immersive-home .hero-summary{color:#d0d3d6}
+.home-page.immersive-home .hero-word{color:#f0f1f2}
+.home-page.immersive-home .hero-word em,.home-page.immersive-home h2 em{color:#e58a48!important}
+.home-page.immersive-home .home-focus,.home-page.immersive-home .featured-home,.home-page.immersive-home .home-invite{border-color:rgba(192,201,207,.13)}
+.home-page.immersive-home .home-project{background:linear-gradient(145deg,rgba(20,23,26,.96),rgba(9,11,13,.97));border:1px solid rgba(177,190,200,.19);color:#f1f2f3;box-shadow:0 24px 70px rgba(0,0,0,.34)}
+.home-page.immersive-home .home-project:hover{border-color:rgba(230,143,79,.55);box-shadow:0 28px 80px rgba(0,0,0,.5),0 0 35px rgba(226,132,62,.08)}
+.home-page.immersive-home .home-project small,.home-page.immersive-home .home-project-proof,.home-page.immersive-home .project-enter{color:#aeb4b9}
+.home-page.immersive-home .home-project h3{color:#f4f4f4}
+.home-page.immersive-home .home-project h3 b,.home-page.immersive-home .project-enter{color:#e58a48}
+.home-page.immersive-home .button-bright{background:#df8748;color:#160d07;border-color:#df8748}
+.home-page.immersive-home .button-bright:hover{background:#f2a66d}
+.home-page.immersive-home .text-link,.home-page.immersive-home .site-footer a{color:#e0e3e5}
+.home-page.immersive-home .text-link:hover,.home-page.immersive-home .site-footer a:hover{color:#efa064}
+.home-page.immersive-home .site-footer{border-color:rgba(192,201,207,.15)}
+.home-page.immersive-home .footer-brand{color:#f1f2f3}
+.home-page.immersive-home .footer-brand span{color:#e58a48}
+.home-page.immersive-home .home-hero .hero-copy{max-width:760px}
+@media(max-width:760px){
+ .home-page.immersive-home .home-hero{background:linear-gradient(90deg,rgba(5,6,7,.45),rgba(5,6,7,.1))!important}
+ .home-page.immersive-home .home-project{background:rgba(13,15,17,.97)}
+}
+
+/* Contrast and control audit — homepage only */
+.home-page.immersive-home .site-nav{
+  background:rgba(5,6,7,.92);
+  border-bottom:1px solid rgba(220,226,232,.16);
+  color:#f3f4f5;
+  backdrop-filter:blur(16px);
+}
+.home-page.immersive-home .site-brand,
+.home-page.immersive-home .site-nav .nav-link,
+.home-page.immersive-home .nav-availability,
+.home-page.immersive-home .command-palette-trigger{
+  color:#e8ebee;
+}
+.home-page.immersive-home .site-nav .nav-link:hover,
+.home-page.immersive-home .site-nav .nav-link.active,
+.home-page.immersive-home .site-brand:hover{color:#f0a36b}
+.home-page.immersive-home .nav-availability{
+  border:1px solid rgba(224,145,83,.5);
+  background:rgba(224,145,83,.1);
+}
+.home-page.immersive-home .nav-availability i{background:#8fc58c;box-shadow:0 0 0 4px rgba(143,197,140,.12)}
+.home-page.immersive-home .site-nav-toggle{
+  border:1px solid rgba(220,226,232,.28);
+  background:#111519;
+  color:#f1f3f4;
+}
+.home-page.immersive-home .site-nav-toggle span{background:currentColor}
+.home-page.immersive-home .command-palette-trigger{
+  border-color:rgba(220,226,232,.24);
+  background:#111519;
+}
+.home-page.immersive-home .command-palette-trigger kbd{
+  border-color:rgba(220,226,232,.22);
+  background:#20252a;
+  color:#d6dbe0;
+}
+.home-page.immersive-home .featured-heading h2,
+.home-page.immersive-home .home-focus h2,
+.home-page.immersive-home .approach-title h2{color:#f2f3f4}
+.home-page.immersive-home .featured-heading p,
+.home-page.immersive-home .approach-intro,
+.home-page.immersive-home .potential-statement{color:#c4c9ce}
+.home-page.immersive-home .home-project p{color:#d0d5d9}
+.home-page.immersive-home .home-project small,
+.home-page.immersive-home .home-project-proof{color:#b9c0c6}
+.home-page.immersive-home .home-project-top{color:#c3c9ce}
+.home-page.immersive-home .home-project:focus-visible,
+.home-page.immersive-home .button-bright:focus-visible,
+.home-page.immersive-home .text-link:focus-visible,
+.home-page.immersive-home .site-nav a:focus-visible,
+.home-page.immersive-home .site-nav button:focus-visible{
+  outline:2px solid #ffb477;
+  outline-offset:4px;
+}
+.home-page.immersive-home .home-project{background:linear-gradient(145deg,#171b1f,#0d1013);border-color:#46515a}
+.home-page.immersive-home .home-project:hover{border-color:#e58a48}
+@media(max-width:760px){
+  .home-page.immersive-home .site-nav{background:rgba(5,6,7,.97)}
+  .home-page.immersive-home .site-nav .site-nav-menu{border-top-color:rgba(220,226,232,.16)}
+}
+
+
+/* JARVIS-inspired visual direction — static appearance pass, homepage only */
+.home-page.immersive-home{
+  --home-cyan:#8bd8e8;
+  --home-cyan-dim:rgba(139,216,232,.18);
+  background-image:
+    radial-gradient(ellipse 42% 42% at 79% 36%,rgba(32,111,133,.16),transparent 72%),
+    linear-gradient(115deg,transparent 0 58%,rgba(87,153,170,.035) 58.1%,transparent 58.3%),
+    linear-gradient(180deg,rgba(5,9,13,.42) 0%,rgba(8,17,23,.22) 55%,rgba(5,9,13,.38) 100%)!important;
+}
+.home-page.immersive-home .hero-cta .button-bright{
+  background:#9addeb;color:#061116;border-color:#9addeb;
+}
+.home-page.immersive-home .hero-cta .button-bright:hover{background:#c2f1f8}
+.home-page.immersive-home .hero-word em,
+.home-page.immersive-home h2 em{color:#8bd8e8!important}
+.home-page.immersive-home .eyebrow i{background:#8bd8e8;box-shadow:0 0 12px rgba(139,216,232,.65)}
+.home-page.immersive-home .hero-console{
+  position:relative;align-self:center;width:min(100%,490px);min-height:510px;
+  padding:18px 20px 14px;border:1px solid rgba(139,216,232,.27);
+  background:linear-gradient(145deg,rgba(13,29,37,.88),rgba(6,13,18,.94));
+  box-shadow:inset 0 0 50px rgba(54,145,164,.07),0 28px 90px rgba(0,0,0,.38);
+  overflow:hidden;
+}
+.home-page.immersive-home .hero-console:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(rgba(139,216,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,216,232,.07) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(135deg,#000,transparent 82%);
+}
+.home-page.immersive-home .console-topline,.home-page.immersive-home .console-footer{
+  position:relative;display:flex;justify-content:space-between;gap:12px;
+  color:#8eaab4;font:600 9px/1.4 var(--font-mono,monospace);letter-spacing:.13em;
+}
+.home-page.immersive-home .console-topline i{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#8bd8e8;box-shadow:0 0 10px #8bd8e8}
+.home-page.immersive-home .console-core{
+  position:relative;display:grid;place-items:center;width:min(100%,330px);aspect-ratio:1;margin:28px auto 22px;
+  border:1px solid rgba(139,216,232,.13);border-radius:50%;
+  background:radial-gradient(circle,rgba(70,155,174,.12),rgba(5,14,19,.04) 58%,transparent 59%);
+}
+.home-page.immersive-home .console-orbit{position:absolute;border:1px solid rgba(139,216,232,.35);border-radius:50%}
+.home-page.immersive-home .console-orbit-one{inset:12%}
+.home-page.immersive-home .console-orbit-two{inset:25%;border-style:dashed;opacity:.65}
+.home-page.immersive-home .console-crosshair{position:absolute;inset:4%;border:1px dashed rgba(139,216,232,.17);border-radius:50%}
+.home-page.immersive-home .console-core-mark{z-index:1;display:grid;place-items:center;width:112px;height:112px;border:1px solid rgba(139,216,232,.6);border-radius:50%;background:radial-gradient(circle,rgba(83,174,192,.2),rgba(5,13,18,.94) 72%);box-shadow:0 0 36px rgba(74,183,205,.12),inset 0 0 22px rgba(74,183,205,.1)}
+.home-page.immersive-home .console-core-mark span{color:#d9f8fc;font-size:45px;font-weight:300;line-height:1}
+.home-page.immersive-home .console-core-mark small{color:#8bd8e8;font:7px/1.2 var(--font-mono,monospace);letter-spacing:.12em}
+.home-page.immersive-home .console-axis{position:absolute;color:#a4c6ce;font:600 8px/1 var(--font-mono,monospace);letter-spacing:.1em}
+.home-page.immersive-home .axis-top{top:2%}.home-page.immersive-home .axis-bottom{bottom:2%}
+.home-page.immersive-home .axis-left{left:-4%;transform:rotate(-90deg)}.home-page.immersive-home .axis-right{right:-4%;transform:rotate(90deg)}
+.home-page.immersive-home .console-readout{position:relative;display:grid;grid-template-columns:.55fr 1.35fr 1.3fr;gap:10px;padding:15px 0;border-top:1px solid rgba(139,216,232,.2);border-bottom:1px solid rgba(139,216,232,.2)}
+.home-page.immersive-home .console-readout div{display:grid;gap:8px;align-content:start}
+.home-page.immersive-home .console-readout span{color:#78939d;font:600 8px/1.3 var(--font-mono,monospace);letter-spacing:.08em}
+.home-page.immersive-home .console-readout strong{color:#d2e8ed;font:600 9px/1.35 var(--font-mono,monospace)}
+.home-page.immersive-home .console-footer{padding-top:14px;font-size:8px}
+.home-page.immersive-home .console-footer b{color:#8bd8e8}
+.home-page.immersive-home .home-project h3 b,.home-page.immersive-home .project-enter{color:#8bd8e8}
+.home-page.immersive-home .home-project:hover{border-color:rgba(139,216,232,.58)}
+@media(min-width:1000px){
+ .home-page.immersive-home .home-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);align-items:center;gap:clamp(24px,4vw,70px)}
+ .home-page.immersive-home .home-hero .hero-copy{max-width:760px}
+}
+@media(max-width:999px){
+ .home-page.immersive-home .hero-console{width:min(100%,520px);min-height:0;margin:44px auto 0}
+ .home-page.immersive-home .console-core{width:min(100%,290px)}
+}
+@media(max-width:560px){
+ .home-page.immersive-home .hero-console{padding:14px 12px}
+ .home-page.immersive-home .console-readout{grid-template-columns:1fr;gap:12px}
+ .home-page.immersive-home .console-readout div{grid-template-columns:1fr 1fr;align-items:center}
+ .home-page.immersive-home .console-axis{font-size:7px}
+}
+
+/* Robot-led hero and light project cards — appearance refinement */
+.home-page.immersive-home .identity-hero{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);
+  align-items:center;gap:clamp(28px,4vw,68px);
+}
+.home-page.immersive-home .identity-hero .hero-copy{width:100%;max-width:700px}
+.home-page.immersive-home .identity-hero .hero-word{
+  font-size:clamp(3.2rem,6.2vw,6rem)!important;
+  line-height:.9!important;letter-spacing:-.075em!important;
+}
+.home-page.immersive-home .hero-robot-stage{
+  position:relative;isolation:isolate;align-self:center;min-width:0;
+  min-height:570px;padding:18px 18px 14px;overflow:hidden;
+  border:1px solid rgba(139,216,232,.24);
+  background:linear-gradient(145deg,rgba(15,29,37,.92),rgba(5,12,17,.96));
+  box-shadow:inset 0 0 65px rgba(74,168,188,.07),0 30px 90px rgba(0,0,0,.34);
+}
+.home-page.immersive-home .robot-stage-grid{
+  position:absolute;inset:42px 0 38px;z-index:-1;opacity:.34;
+  background-image:linear-gradient(rgba(139,216,232,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(139,216,232,.09) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);
+}
+.home-page.immersive-home .robot-stage-header,.home-page.immersive-home .robot-stage-footer{
+  position:relative;display:flex;justify-content:space-between;gap:10px;
+  color:#8eaab4;font:600 8px/1.4 var(--font-mono,monospace);letter-spacing:.12em;
+}
+.home-page.immersive-home .robot-stage-header i{
+  display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;
+  background:#8bd8e8;box-shadow:0 0 10px #8bd8e8;
+}
+.home-page.immersive-home .robot-figure{
+  display:block;position:relative;width:min(100%,370px);height:auto;max-height:480px;
+  margin:12px auto 0;overflow:visible;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.32));
+}
+.home-page.immersive-home .robot-callout{
+  position:absolute;z-index:2;display:grid;gap:4px;padding:9px 11px;
+  border:1px solid rgba(139,216,232,.24);background:rgba(5,15,20,.78);
+  box-shadow:0 8px 24px rgba(0,0,0,.2);backdrop-filter:blur(8px);
+}
+.home-page.immersive-home .robot-callout span{
+  color:#7fa5af;font:600 7px/1.2 var(--font-mono,monospace);letter-spacing:.1em;
+}
+.home-page.immersive-home .robot-callout b{color:#dceef1;font:500 11px/1.2 var(--font-mono,monospace)}
+.home-page.immersive-home .robot-callout i{position:absolute;width:22px;height:1px;background:#8bd8e8;opacity:.8}
+.home-page.immersive-home .robot-callout-left{left:12px;top:31%}
+.home-page.immersive-home .robot-callout-left i{right:-22px;top:50%}
+.home-page.immersive-home .robot-callout-right{right:12px;top:47%}
+.home-page.immersive-home .robot-callout-right i{left:-22px;top:50%}
+.home-page.immersive-home .robot-callout-bottom{left:50%;bottom:55px;transform:translateX(-50%);white-space:nowrap}
+.home-page.immersive-home .robot-callout-bottom i{left:50%;top:-13px;width:1px;height:13px}
+.home-page.immersive-home .robot-stage-footer{padding-top:12px;border-top:1px solid rgba(139,216,232,.18);font-size:7px}
+.home-page.immersive-home .featured-home{padding-top:clamp(72px,9vw,130px);padding-bottom:clamp(72px,9vw,130px)}
+.home-page.immersive-home .home-project{
+  color:#18232a!important;
+  background:linear-gradient(145deg,#f7f9fa 0%,#e8eef0 100%)!important;
+  border:1px solid rgba(207,220,225,.95)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.home-page.immersive-home .home-project:hover{
+  transform:translateY(-5px);
+  border-color:#8bd8e8!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.3),0 0 0 1px rgba(139,216,232,.24)!important;
+}
+.home-page.immersive-home .home-project-top{color:#647780!important}
+.home-page.immersive-home .home-project small{color:#5f747d!important}
+.home-page.immersive-home .home-project h3{color:#14232b!important}
+.home-page.immersive-home .home-project p{color:#3e515a!important}
+.home-page.immersive-home .home-project-proof{color:#586c75!important}
+.home-page.immersive-home .home-project h3 b,.home-page.immersive-home .project-enter{color:#167f94!important}
+.home-page.immersive-home .home-project-logo{
+  display:flex;align-items:center;justify-content:center;width:92px;height:92px;
+  margin:14px 0 18px;border-radius:18px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(185,201,207,.65);
+}
+.home-page.immersive-home .home-project-logo img{object-fit:contain}
+@media(max-width:999px){
+ .home-page.immersive-home .identity-hero{grid-template-columns:1fr;gap:34px}
+ .home-page.immersive-home .hero-robot-stage{width:min(100%,560px);min-height:540px;margin:0 auto}
+ .home-page.immersive-home .identity-hero .hero-word{font-size:clamp(3rem,10vw,5.5rem)!important}
+}
+@media(max-width:560px){
+ .home-page.immersive-home .hero-robot-stage{min-height:490px;padding:14px 10px 12px}
+ .home-page.immersive-home .robot-figure{width:min(100%,320px);max-height:410px;margin-top:18px}
+ .home-page.immersive-home .robot-callout{padding:7px 8px}
+ .home-page.immersive-home .robot-callout b{font-size:9px}
+ .home-page.immersive-home .robot-callout-left{left:5px;top:32%}
+ .home-page.immersive-home .robot-callout-right{right:5px;top:47%}
+ .home-page.immersive-home .robot-callout-bottom{bottom:48px}
+ .home-page.immersive-home .robot-stage-footer{font-size:6px}
+}
+
+/* Hero hook replaces oversized name; make the identity eyebrow unmistakably visible */
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow{
+  display:flex!important;align-items:center!important;gap:12px;
+  position:relative;z-index:5;
+  color:#b9cbd1!important;
+  opacity:1!important;visibility:visible!important;
+  font-size:11px!important;line-height:1.5!important;
+  letter-spacing:.13em!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
+}
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow i{
+  display:inline-block!important;flex:0 0 7px;width:7px;height:7px;
+  opacity:1!important;visibility:visible!important;
+  background:#8bd8e8!important;box-shadow:0 0 12px rgba(139,216,232,.7)!important;
+}
+.home-page.immersive-home .identity-hero .hero-copy .hero-text-reveal{
+  max-width:720px;margin:24px 0 22px;
+  font-size:clamp(2.9rem,5.5vw,5.5rem);
+  line-height:1.02;letter-spacing:-.065em;
+}
+.home-page.immersive-home .identity-hero .hero-word{
+  font-size:inherit!important;line-height:inherit!important;
+  letter-spacing:inherit!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal em{
+  font-style:normal;color:#8bd8e8!important;
+}
+@media(max-width:560px){
+ .home-page.immersive-home .identity-hero .hero-text-reveal{
+   font-size:clamp(2.5rem,10.5vw,3.8rem);
+ }
+}
+
+/* Hero contrast correction: dark identity text on a light label, crisp hook on the dark canvas */
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow{
+  width:fit-content;
+  max-width:100%;
+  padding:9px 13px;
+  border:1px solid rgba(197,220,226,.82);
+  border-radius:3px;
+  background:linear-gradient(110deg,#e8f0f2 0%,#cbdde2 100%);
+  color:#14252d!important;
+  text-shadow:none!important;
+  font-weight:750!important;
+  letter-spacing:.105em!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.2);
+}
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow i{
+  background:#147f96!important;
+  box-shadow:0 0 0 3px rgba(20,127,150,.12)!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal,
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-word{
+  color:#f5f8fa!important;
+  text-shadow:0 3px 24px rgba(0,0,0,.48);
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal em,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-word{
+  color:#75e2f2!important;
+  text-shadow:0 2px 22px rgba(65,195,218,.2);
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-char{
+  color:inherit!important;
+}
+
+/* Make the degree line a distinct high-contrast label, not a card-like tint */
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow{
+  display:inline-flex!important;
+  width:fit-content!important;
+  max-width:100%;
+  padding:10px 14px!important;
+  border:1px solid #ffffff!important;
+  border-left:4px solid #087f98!important;
+  border-radius:2px!important;
+  background:#ffffff!important;
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  font-weight:800!important;
+  letter-spacing:.09em!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
+}
+.home-page.immersive-home .identity-hero .hero-copy .eyebrow i{
+  background:#087f98!important;
+  box-shadow:none!important;
+}
+
+/* Hero second line: use a warm, high-contrast accent against the blue-black scene */
+.home-page.immersive-home .identity-hero .hero-text-reveal em,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-word,
+.home-page.immersive-home .identity-hero .hero-text-reveal em .hero-char{
+  color:#ffbd78!important;
+  -webkit-text-fill-color:#ffbd78!important;
+  opacity:1!important;
+  text-shadow:0 2px 2px rgba(0,0,0,.9),0 0 18px rgba(255,157,78,.22)!important;
+  filter:none!important;
+}
+.home-page.immersive-home .identity-hero .hero-text-reveal .hero-char{
+  -webkit-text-fill-color:currentColor!important;
+}
+
+ 
+/* Interactive robot companion — clean proportions, section-aware movement */
+.home-page.immersive-home .hero-robot-stage{
+  min-height:640px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.home-page.immersive-home .robot-display{
+  position:relative;
+  flex:1;
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.home-page.immersive-home .robot-figure{
+  width:min(100%,390px);
+  height:auto;
+  max-height:500px;
+  margin:0 auto;
+  overflow:visible;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.38));
+}
+.home-page.immersive-home .robot-body{
+  transform-origin:210px 270px;
+  animation:robot-idle 4.8s ease-in-out infinite;
+  transition:transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.home-page.immersive-home .robot-arm{
+  transform-box:view-box;
+  transition:transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.home-page.immersive-home .robot-arm-left{transform-origin:145px 170px}
+.home-page.immersive-home .robot-arm-right{transform-origin:275px 170px}
+.home-page.immersive-home .robot-core{
+  transition:filter .5s ease,opacity .5s ease;
+}
+.home-page.immersive-home .robot-axis{
+  position:absolute;z-index:2;top:48%;
+  color:#83aab5;font:600 7px/1.3 var(--font-mono,monospace);
+  letter-spacing:.12em;writing-mode:vertical-rl;
+}
+.home-page.immersive-home .robot-axis-left{left:8px;transform:rotate(180deg)}
+.home-page.immersive-home .robot-axis-right{right:8px}
+.home-page.immersive-home .robot-live-readout{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;
+  padding:13px 4px 12px;border-top:1px solid rgba(139,216,232,.2);
+}
+.home-page.immersive-home .robot-live-readout div{display:grid;gap:5px}
+.home-page.immersive-home .robot-live-readout span{
+  color:#7699a3;font:600 7px/1.3 var(--font-mono,monospace);letter-spacing:.12em;
+}
+.home-page.immersive-home .robot-live-readout strong{
+  color:#e0f2f5;font:600 11px/1.3 var(--font-mono,monospace);letter-spacing:.04em;
+}
+.home-page.immersive-home .robot-live-readout p{
+  grid-column:1/-1;margin:0;color:#9eb4bb;
+  font:10px/1.4 var(--font-mono,monospace);letter-spacing:.035em;
+}
+.home-page.immersive-home .robot-stage-footer b{color:#8bd8e8}
+.home-page.immersive-home .robot-stage-plan .robot-arm-left{transform:rotate(-7deg)}
+.home-page.immersive-home .robot-stage-plan .robot-arm-right{transform:rotate(7deg)}
+.home-page.immersive-home .robot-stage-plan .robot-body{transform:translateY(-3px) scale(1.008)}
+.home-page.immersive-home .robot-stage-build .robot-arm-left{transform:rotate(12deg)}
+.home-page.immersive-home .robot-stage-build .robot-arm-right{transform:rotate(-22deg)}
+.home-page.immersive-home .robot-stage-build .robot-body{transform:translateY(-5px) scale(1.015)}
+.home-page.immersive-home .robot-stage-improve .robot-arm-left{transform:rotate(-15deg)}
+.home-page.immersive-home .robot-stage-improve .robot-arm-right{transform:rotate(15deg)}
+.home-page.immersive-home .robot-stage-improve .robot-core{filter:drop-shadow(0 0 12px rgba(105,225,240,.95))}
+@keyframes robot-idle{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+@media(max-width:999px){
+  .home-page.immersive-home .hero-robot-stage{min-height:600px}
+  .home-page.immersive-home .robot-display{min-height:450px}
+}
+@media(max-width:560px){
+  .home-page.immersive-home .hero-robot-stage{min-height:560px;padding:13px 10px}
+  .home-page.immersive-home .robot-display{min-height:410px}
+  .home-page.immersive-home .robot-figure{width:min(100%,330px);max-height:420px}
+  .home-page.immersive-home .robot-axis{font-size:6px}
+  .home-page.immersive-home .robot-live-readout{gap:8px;padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-body{animation:none}
+  .home-page.immersive-home .robot-arm,.home-page.immersive-home .robot-body,.home-page.immersive-home .robot-core{transition:none}
+}
+
+
+/* Character pass: give the companion a readable face, voice and personality */
+.home-page.immersive-home .hero-robot-stage{
+  min-height:680px;
+  border:1px solid rgba(91,224,244,.42);
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(22,170,197,.22),transparent 48%),
+    linear-gradient(145deg,rgba(9,34,44,.98),rgba(3,10,16,.98));
+  box-shadow:inset 0 0 80px rgba(31,191,216,.11),0 30px 100px rgba(0,0,0,.48),0 0 38px rgba(28,180,207,.08);
+}
+.home-page.immersive-home .robot-speech{
+  position:relative;z-index:4;
+  width:min(92%,390px);min-height:72px;
+  margin:16px auto 0;padding:15px 18px 15px 38px;
+  border:1px solid rgba(116,231,246,.48);
+  border-radius:16px 16px 16px 4px;
+  background:linear-gradient(135deg,rgba(16,56,68,.96),rgba(7,25,34,.96));
+  color:#effcff;
+  font:500 13px/1.55 var(--font-sans,Arial,sans-serif);
+  box-shadow:0 12px 34px rgba(0,0,0,.28),0 0 28px rgba(45,201,225,.09);
+  animation:robot-speech-in .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.home-page.immersive-home .robot-speech:after{
+  content:"";position:absolute;left:20px;bottom:-8px;width:14px;height:14px;
+  background:#0b2c38;border-right:1px solid rgba(116,231,246,.48);
+  border-bottom:1px solid rgba(116,231,246,.48);transform:rotate(45deg);
+}
+.home-page.immersive-home .robot-speech-dot{
+  position:absolute;left:17px;top:20px;width:9px;height:9px;border-radius:50%;
+  background:#79edff;box-shadow:0 0 12px #4bd8f0;
+}
+.home-page.immersive-home .robot-display{min-height:455px}
+.home-page.immersive-home .robot-figure{
+  width:min(100%,405px);max-height:480px;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.48)) drop-shadow(0 0 18px rgba(48,194,216,.13));
+}
+.home-page.immersive-home .robot-figure .robot-body{
+  animation:robot-character-idle 4.4s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-figure .robot-eye{
+  transform-box:fill-box;transform-origin:center;
+  animation:robot-blink 5.2s infinite;
+}
+.home-page.immersive-home .robot-figure .robot-eye-right{animation-delay:.04s}
+.home-page.immersive-home .robot-figure .robot-brows,
+.home-page.immersive-home .robot-figure .robot-mouth{
+  transition:transform .45s ease,stroke .35s ease,opacity .35s ease;
+}
+.home-page.immersive-home .robot-stage-understand .robot-brows{transform:translateY(-3px)}
+.home-page.immersive-home .robot-stage-understand .robot-mouth{transform:translateY(1px);stroke:#d2fbff}
+.home-page.immersive-home .robot-stage-plan .robot-brows{transform:translateY(5px) scaleX(.92)}
+.home-page.immersive-home .robot-stage-plan .robot-mouth{transform:scaleX(.68);transform-origin:210px 102px}
+.home-page.immersive-home .robot-stage-build .robot-brows{transform:translateY(-5px) scaleX(1.08)}
+.home-page.immersive-home .robot-stage-build .robot-mouth{transform:translateY(1px) scaleX(1.2)}
+.home-page.immersive-home .robot-stage-improve .robot-brows{transform:translateY(-2px) scaleX(.96)}
+.home-page.immersive-home .robot-stage-improve .robot-mouth{transform:translateY(2px) scaleX(.85)}
+.home-page.immersive-home .robot-stage-plan .robot-eye{transform:scaleY(.72) translateY(2px)}
+.home-page.immersive-home .robot-stage-build .robot-eye{transform:scale(1.12)}
+.home-page.immersive-home .robot-stage-improve .robot-eye{transform:scaleY(.9)}
+.home-page.immersive-home .robot-live-readout{
+  border-top-color:rgba(116,231,246,.28);
+}
+.home-page.immersive-home .robot-live-readout strong{color:#c9f8ff}
+.home-page.immersive-home .robot-speak-button{
+  appearance:none;cursor:pointer;
+  border:1px solid rgba(112,228,244,.48);border-radius:999px;
+  padding:7px 11px;background:rgba(42,170,192,.13);
+  color:#baf5ff;font:700 8px/1 var(--font-mono,monospace);
+  letter-spacing:.1em;white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.home-page.immersive-home .robot-speak-button:hover:not(:disabled){
+  background:rgba(42,170,192,.28);border-color:#8ceeff;transform:translateY(-1px);
+}
+.home-page.immersive-home .robot-speak-button:disabled{opacity:.65;cursor:default}
+.home-page.immersive-home .robot-speak-button:focus-visible{
+  outline:2px solid #baf5ff;outline-offset:3px;
+}
+@keyframes robot-blink{
+  0%,44%,48%,100%{transform:scaleY(1)}
+  46%{transform:scaleY(.08)}
+}
+@keyframes robot-character-idle{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-7px) rotate(.6deg)}
+}
+@keyframes robot-speech-in{
+  from{opacity:0;transform:translateY(8px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:560px){
+  .home-page.immersive-home .hero-robot-stage{min-height:620px}
+  .home-page.immersive-home .robot-speech{width:96%;font-size:12px;padding:12px 13px 12px 32px}
+  .home-page.immersive-home .robot-speech-dot{left:12px;top:17px}
+  .home-page.immersive-home .robot-display{min-height:405px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-speech,
+  .home-page.immersive-home .robot-figure .robot-body,
+  .home-page.immersive-home .robot-figure .robot-eye{animation:none}
+}
+
+
+/* Playful companion states: resting until a visitor discovers it */
+.home-page.immersive-home .robot-display{cursor:crosshair;touch-action:pan-y}
+.home-page.immersive-home .robot-figure .robot-body{
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.home-page.immersive-home .robot-is-sleeping .robot-figure .robot-body{
+  transform:translate(9px,13px) rotate(3deg) scale(.965);
+  transform-origin:210px 270px;
+  filter:saturate(.68) brightness(.84);
+}
+.home-page.immersive-home .robot-is-sleeping .robot-arm-left{transform:rotate(15deg)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-arm-right{transform:rotate(-15deg)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-eye{transform:scaleY(.08)!important;animation:none!important}
+.home-page.immersive-home .robot-is-sleeping .robot-brows{transform:translateY(8px)!important}
+.home-page.immersive-home .robot-is-sleeping .robot-mouth{transform:scaleX(.72) translateY(5px)!important}
+.home-page.immersive-home .robot-is-awake .robot-figure .robot-body{
+  transform:translateY(-8px) rotate(0) scale(1.025);
+  filter:brightness(1.08) saturate(1.15);
+}
+.home-page.immersive-home .robot-is-awake .robot-eye{animation:robot-awake-blink 3.8s infinite!important}
+.home-page.immersive-home .robot-is-awake .robot-brows{transform:translateY(-7px) scale(1.08)!important}
+.home-page.immersive-home .robot-is-awake .robot-mouth{transform:scale(1.25) translateY(-1px)!important}
+.home-page.immersive-home .robot-is-awake .robot-arm-right{transform:rotate(-38deg)!important}
+.home-page.immersive-home .robot-is-awake .robot-core{filter:drop-shadow(0 0 18px rgba(105,235,255,1))}
+.home-page.immersive-home .robot-sleep-z{
+  position:absolute;z-index:3;top:13%;right:22%;
+  color:#b8eefa;font:800 26px/1 var(--font-sans,Arial,sans-serif);
+  text-shadow:0 0 18px rgba(105,225,245,.7);
+  animation:robot-snooze 2.8s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-sleep-z span{font-size:19px;vertical-align:12px}
+.home-page.immersive-home .robot-sleep-z i{font-size:13px;font-style:normal;vertical-align:25px}
+.home-page.immersive-home .robot-wake-flash{
+  position:absolute;z-index:3;top:12%;right:12%;
+  padding:7px 10px;border:1px solid rgba(130,239,255,.55);
+  background:rgba(7,31,40,.88);color:#c9faff;
+  font:700 8px/1 var(--font-mono,monospace);letter-spacing:.13em;
+  animation:robot-pop .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.home-page.immersive-home .robot-hover-hint{
+  position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);
+  color:#8cb8c4;font:700 7px/1 var(--font-mono,monospace);letter-spacing:.16em;
+  opacity:.72;white-space:nowrap;pointer-events:none;
+}
+.home-page.immersive-home .robot-is-awake .robot-hover-hint{color:#baf6ff;opacity:1}
+.home-page.immersive-home .robot-stage-footer span:first-child{transition:color .3s ease}
+.home-page.immersive-home .robot-is-awake .robot-stage-footer span:first-child{color:#aaf3ff}
+@keyframes robot-snooze{
+  0%,100%{transform:translate(0,0) rotate(0);opacity:.65}
+  50%{transform:translate(8px,-13px) rotate(8deg);opacity:1}
+}
+@keyframes robot-pop{
+  from{opacity:0;transform:translateY(8px) scale(.8)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes robot-awake-blink{
+  0%,42%,46%,100%{transform:scaleY(1)}
+  44%{transform:scaleY(.08)}
+}
+@media(hover:none){
+  .home-page.immersive-home .robot-hover-hint{display:none}
+  .home-page.immersive-home .robot-display{cursor:default}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-sleep-z{animation:none}
+  .home-page.immersive-home .robot-is-sleeping .robot-figure .robot-body,
+  .home-page.immersive-home .robot-is-awake .robot-figure .robot-body{transition:none}
+}
+
+
+/* Autonomous character choreography: varied idle poses instead of one repeated sleep state */
+.home-page.immersive-home .robot-is-idle .robot-figure .robot-body{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .7s ease}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-figure .robot-body{transform:translate(10px,15px) rotate(4deg) scale(.96);transform-origin:210px 270px;filter:saturate(.65) brightness(.82)}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-eye{transform:scaleY(.06)!important;animation:none!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-arm-left{transform:rotate(16deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-arm-right{transform:rotate(-18deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-figure .robot-body{transform:translateY(-12px) rotate(-2deg) scale(1.015);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-arm-left{transform:rotate(-48deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-stretch .robot-arm-right{transform:rotate(48deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-inspect .robot-figure .robot-body{transform:translate(-9px,2px) rotate(-5deg) scale(1.01);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-inspect .robot-arm-right{transform:rotate(-28deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-lean .robot-figure .robot-body{transform:translate(13px,8px) rotate(7deg) scale(.98);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-lean .robot-arm-left{transform:rotate(26deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-figure .robot-body{transform:translateY(-3px) rotate(2deg);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-brows{transform:translateY(-8px)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-look .robot-eye{transform:scale(1.18)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-figure .robot-body{transform:translateY(-5px) rotate(-1deg);transform-origin:210px 270px}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-arm-right{transform:rotate(-52deg)!important}
+.home-page.immersive-home .robot-is-idle.robot-idle-wave .robot-mouth{transform:scaleX(1.3) translateY(-2px)!important}
+.home-page.immersive-home .robot-is-awake .robot-figure .robot-body{animation:robot-greet .7s ease-in-out 1}
+.home-page.immersive-home .robot-is-awake .robot-arm-right{animation:robot-wave 1.1s ease-in-out 2;transform-origin:275px 170px}
+.home-page.immersive-home .robot-idle-note{position:absolute;z-index:3;top:13%;right:9%;padding:7px 9px;border:1px solid rgba(130,239,255,.42);background:rgba(7,31,40,.82);color:#baf6ff;font:700 8px/1 var(--font-mono,monospace);letter-spacing:.12em;animation:robot-pop .4s ease both}
+@keyframes robot-greet{0%{transform:translateY(8px) scale(.97)}55%{transform:translateY(-13px) scale(1.04)}100%{transform:translateY(-8px) scale(1.025)}}
+@keyframes robot-wave{0%,100%{transform:rotate(-38deg)}25%,75%{transform:rotate(-58deg)}50%{transform:rotate(-27deg)}}
+@media(prefers-reduced-motion:reduce){.home-page.immersive-home .robot-is-awake .robot-figure .robot-body,.home-page.immersive-home .robot-is-awake .robot-arm-right{animation:none}}
+
+
+/* Roaming companion choreography: the character travels through its scene */
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-left .robot-figure,
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-right .robot-figure{
+  animation-duration:2.9s;
+  animation-timing-function:cubic-bezier(.4,0,.2,1);
+  animation-iteration-count:1;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-left .robot-figure{
+  animation-name:robot-cruise-left;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-right .robot-figure{
+  animation-name:robot-cruise-right;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-left .robot-body,
+.home-page.immersive-home .robot-is-idle.robot-idle-surf-right .robot-body{
+  animation:robot-surf-balance .75s ease-in-out infinite alternate;
+  transform-origin:210px 270px;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-dance .robot-figure{
+  animation:robot-dance 1.35s ease-in-out 2;
+  transform-origin:50% 85%;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-float .robot-figure{
+  animation:robot-float 2.8s ease-in-out 1;
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-peek .robot-figure{
+  animation:robot-peek 1.8s cubic-bezier(.2,.8,.2,1) 1;
+}
+@keyframes robot-cruise-left{
+  0%{transform:translateX(0) rotate(0) scale(1)}
+  22%{transform:translateX(22px) rotate(7deg) scale(.94)}
+  48%{transform:translateX(-26px) rotate(-8deg) scale(.91)}
+  76%{transform:translateX(-13px) rotate(-4deg) scale(.96)}
+  100%{transform:translateX(0) rotate(0) scale(1)}
+}
+@keyframes robot-cruise-right{
+  0%{transform:translateX(0) rotate(0) scale(1)}
+  22%{transform:translateX(-22px) rotate(-7deg) scale(.94)}
+  48%{transform:translateX(26px) rotate(8deg) scale(.91)}
+  76%{transform:translateX(13px) rotate(4deg) scale(.96)}
+  100%{transform:translateX(0) rotate(0) scale(1)}
+}
+@keyframes robot-surf-balance{
+  from{transform:translateY(-2px) rotate(-4deg)}
+  to{transform:translateY(5px) rotate(5deg)}
+}
+@keyframes robot-dance{
+  0%,100%{transform:translateY(0) rotate(0)}
+  18%{transform:translate(-13px,-9px) rotate(-12deg)}
+  38%{transform:translate(12px,-16px) rotate(13deg)}
+  58%{transform:translate(-9px,-5px) rotate(-9deg)}
+  78%{transform:translate(9px,-12px) rotate(10deg)}
+}
+@keyframes robot-float{
+  0%{transform:translateY(0) rotate(0)}
+  35%{transform:translateY(-38px) rotate(-5deg)}
+  68%{transform:translateY(-28px) rotate(5deg)}
+  100%{transform:translateY(0) rotate(0)}
+}
+@keyframes robot-peek{
+  0%,100%{transform:translateX(0) rotate(0)}
+  35%{transform:translateX(34px) rotate(9deg) scale(.94)}
+  65%{transform:translateX(-20px) rotate(-6deg) scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-is-idle.robot-idle-surf-left .robot-figure,
+  .home-page.immersive-home .robot-is-idle.robot-idle-surf-right .robot-figure,
+  .home-page.immersive-home .robot-is-idle.robot-idle-surf-left .robot-body,
+  .home-page.immersive-home .robot-is-idle.robot-idle-surf-right .robot-body,
+  .home-page.immersive-home .robot-is-idle.robot-idle-dance .robot-figure,
+  .home-page.immersive-home .robot-is-idle.robot-idle-float .robot-figure,
+  .home-page.immersive-home .robot-is-idle.robot-idle-peek .robot-figure{animation:none}
+}
+
+
+/* Cute companion pass: softer head silhouette, bright eyes and tiny blush */
+.home-page.immersive-home .robot-head{
+  transform-box:view-box;
+  transform-origin:210px 78px;
+  animation:robot-head-curious 5.6s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-head .robot-eye{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.home-page.immersive-home .robot-head .robot-cheek{
+  animation:robot-cheek-glow 3.8s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-head .robot-cheek-right{animation-delay:.15s}
+.home-page.immersive-home .robot-antenna-light{
+  animation:robot-antenna-pulse 2.2s ease-in-out infinite;
+}
+.home-page.immersive-home .robot-is-awake .robot-head{
+  animation:robot-happy-bob .65s ease-in-out 2;
+}
+.home-page.immersive-home .robot-is-awake .robot-cheek{
+  opacity:1;
+  filter:drop-shadow(0 0 7px rgba(255,137,150,.8));
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-sleep .robot-head{
+  transform:rotate(8deg) translateY(5px);
+}
+.home-page.immersive-home .robot-is-idle.robot-idle-peek .robot-head{
+  animation:robot-peek-head 1.8s ease-in-out 1;
+}
+@keyframes robot-head-curious{
+  0%,82%,100%{transform:rotate(0)}
+  87%{transform:rotate(-5deg)}
+  93%{transform:rotate(4deg)}
+}
+@keyframes robot-happy-bob{
+  0%,100%{transform:rotate(0) translateY(0)}
+  35%{transform:rotate(-7deg) translateY(-4px)}
+  70%{transform:rotate(6deg) translateY(-2px)}
+}
+@keyframes robot-peek-head{
+  0%,100%{transform:rotate(0)}
+  35%{transform:rotate(12deg) translate(5px,-3px)}
+  65%{transform:rotate(-8deg) translate(-3px,1px)}
+}
+@keyframes robot-cheek-glow{
+  0%,100%{opacity:.48}
+  50%{opacity:.9}
+}
+@keyframes robot-antenna-pulse{
+  0%,100%{opacity:.65;transform:scale(.88)}
+  50%{opacity:1;transform:scale(1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page.immersive-home .robot-head,
+  .home-page.immersive-home .robot-head .robot-cheek,
+  .home-page.immersive-home .robot-antenna-light{animation:none}
+}
+
+
+/* Tighten the identity label-to-headline rhythm on the homepage. */
+.home-page.immersive-home .identity-hero .hero-copy .hero-index{
+  margin:8px 0 0!important;
+}
+.home-page.immersive-home .identity-hero .hero-copy .hero-text-reveal{
+  margin:8px 0 22px!important;
+}

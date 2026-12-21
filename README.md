@@ -14,7 +14,8 @@ The portfolio is designed to make the engineering approach visible before visito
 | `/projects/autotubeai` | AutoTubeAI case study |
 | `/projects/brandpulse` | BrandPulse case study |
 | `/projects/viralcut` | ViralCut case study |
-| `/lab` | Existing interactive Tech Lab |
+| `/lab` | Interactive technical experiments with explicit educational assumptions |
+| `/build` | Engineering decisions, performance budgets, accessibility principles and local portfolio Q&A |
 | `/contact` | Verified public contact path and collaboration topics |
 
 ## Featured projects

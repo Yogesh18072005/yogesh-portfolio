@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, GitBranch, Layers3 } from "lucide-react";
+import InspectPanel from "@/components/inspect/InspectPanel";
 
 const projects = {
   autotubeai: {
@@ -107,7 +108,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   if (!project) notFound();
 
   return (
-    <main className="page-wrap page-case-study">
+    <main id="main-content" className="page-wrap page-case-study">
       <SiteNav />
       <header className="page-hero">
         <Link className="back-link" href="/projects"><ArrowLeft size={14} /> ALL PROJECTS</Link>
@@ -117,6 +118,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
       </header>
 
       <section className="page-body">
+        <InspectPanel eyebrow={project.name + " / CASE STUDY NOTES"} title="Inspect the implementation boundary" decision="Describe the problem and workflow before presenting a technology list." tradeoff="Separate documented capabilities from optional integrations, configured services and planned work." implementation={project.engineering} evidence={`Source repository: ${project.repo}. Runtime performance, end-to-end behaviour and independent feature verification: not measured yet.`}/>
         <div className="project-detail">
           <div className="detail-logo"><Image src={project.logo} alt={project.name + " logo"} width={160} height={160} /></div>
           <div className="content-panel">
