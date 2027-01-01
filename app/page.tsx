@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
-import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Search, FileText, Clapperboard, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 
 const projects = [
@@ -56,18 +56,46 @@ export default function Home() {
           <div className="hero-footnote"><span>01 / 05</span><span>BUILT AROUND REAL PROBLEMS</span></div>
         </div>
 
-        <div className="hero-art" role="img" aria-label="Abstract geometric engineering sculpture">
-          <div className="art-ring ring-a" />
-          <div className="art-ring ring-b" />
-          <div className="art-orb"><div className="orb-core">Y<span>.</span></div></div>
-          <div className="art-cross cross-a" />
-          <div className="art-cross cross-b" />
-          <div className="art-label label-a">SYSTEMS / 001</div>
-          <div className="art-label label-b">IDEAS IN MOTION ↗</div>
-          <div className="art-satellite sat-a" />
-          <div className="art-satellite sat-b" />
+        <div className="hero-art pipeline-art" aria-label="AutoTubeAI production pipeline: research, script, render and human approval">
+          <div className="pipeline-panel">
+            <div className="pipeline-panel-top">
+              <div>
+                <span className="pipeline-kicker">AUTOTUBEAI / PRODUCTION FLOW</span>
+                <h2>From idea to <em>finished video.</em></h2>
+              </div>
+              <span className="pipeline-live"><i /> PIPELINE</span>
+            </div>
+            <div className="pipeline-track" aria-label="Four production stages">
+              <article className="pipeline-stage">
+                <span className="pipeline-stage-icon"><Search size={19} /></span>
+                <div className="pipeline-stage-copy"><span>01 / DISCOVER</span><h3>Research</h3><p>Gather sources and useful evidence.</p></div>
+                <CheckCircle2 className="pipeline-check" size={17} />
+              </article>
+              <div className="pipeline-connector"><i /></div>
+              <article className="pipeline-stage">
+                <span className="pipeline-stage-icon"><FileText size={19} /></span>
+                <div className="pipeline-stage-copy"><span>02 / STRUCTURE</span><h3>Script</h3><p>Shape the story, narration and scenes.</p></div>
+                <CheckCircle2 className="pipeline-check" size={17} />
+              </article>
+              <div className="pipeline-connector"><i /></div>
+              <article className="pipeline-stage">
+                <span className="pipeline-stage-icon"><Clapperboard size={19} /></span>
+                <div className="pipeline-stage-copy"><span>03 / PRODUCE</span><h3>Render</h3><p>Bring visuals, motion and audio together.</p></div>
+                <span className="pipeline-stage-state">RENDER</span>
+              </article>
+              <div className="pipeline-connector"><i /></div>
+              <article className="pipeline-stage approval-stage">
+                <span className="pipeline-stage-icon"><ShieldCheck size={19} /></span>
+                <div className="pipeline-stage-copy"><span>04 / QUALITY GATE</span><h3>Human approval</h3><p>Review the assembled video before delivery.</p></div>
+                <span className="pipeline-stage-state approval-state">REVIEW</span>
+              </article>
+            </div>
+            <div className="pipeline-panel-foot"><span>ONE CONNECTED WORKFLOW</span><span><i /> FINAL VIDEO REVIEW</span></div>
+          </div>
+          <span className="pipeline-orbit orbit-one" />
+          <span className="pipeline-orbit orbit-two" />
         </div>
-        <div className="hero-vertical">DESIGN × ENGINEERING × CURIOSITY</div>
+
       </section>
 
       <section className="home-strip" aria-label="Areas of interest">
