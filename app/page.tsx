@@ -105,17 +105,18 @@ export default function Home() {
           <div className="hero-footnote"><span>SONIPAT, INDIA</span><span>BUILDING · LEARNING · ITERATING</span></div>
         </div>
 
-        <aside className="hero-profile" aria-label="Profile portrait">
+        <aside className="hero-profile" aria-label="Portrait of Yogesh Chhikara">
           <div className="portrait-frame">
-            <div className="portrait-placeholder">
-              <span className="portrait-index">PROFILE / 001</span>
-              <div className="portrait-monogram">YC<span>.</span></div>
-              <p>Portrait pending upload</p>
-              <small>Your supplied photo will be placed here without changing your face.</small>
-            </div>
-            <div className="portrait-caption"><span>YOGESH CHHIKARA</span><span>FULL-STACK / AI·ML</span></div>
+            <Image
+              src="/yogesh-portrait.webp"
+              alt="Yogesh Chhikara"
+              fill
+              priority
+              unoptimized
+              sizes="(max-width: 760px) 84vw, (max-width: 1080px) 36vw, 440px"
+              className="portrait-image"
+            />
           </div>
-          <div className="profile-stamp"><span>CS</span><small>2023 — 2027</small></div>
         </aside>
       </section>
 
