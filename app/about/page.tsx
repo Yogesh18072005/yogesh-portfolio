@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowUpRight, Code2, Layers3, Workflow } from "lucide-react";
 import type { Metadata } from "next";
+import InspectPanel from "@/components/inspect/InspectPanel";
 
 export const metadata: Metadata = {
   title: "About — Yogesh Chhikara",
@@ -17,7 +18,7 @@ const focusAreas = ["Frontend engineering & interaction design","Backend APIs an
 
 export default function About() {
   return (
-    <main className="page-wrap page-about">
+    <main id="main-content" className="page-wrap page-about">
       <SiteNav />
       <header className="page-hero">
         <div className="page-kicker">01 / THE PERSON BEHIND THE BUILDS</div>
@@ -26,6 +27,7 @@ export default function About() {
         <div className="route-hero-meta"><span>PROFILE / 2026</span><span>ENGINEERING · SYSTEMS · EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
       </header>
       <section className="page-body">
+        <InspectPanel eyebrow="ABOUT / ENGINEERING PHILOSOPHY" title="How I approach a problem" decision="Start with the user, the friction and the intended outcome before selecting a framework or model." tradeoff="Explore broadly, then reduce the solution to the smallest system that meets the need." implementation="Break the work into clear interface, API, data and background-processing responsibilities." evidence="Project source links are available on the Projects page. Independent browser, usage and performance measurements: not measured yet."/>
         <div className="about-grid about-main-grid">
           <article className="content-panel about-story">
             <div className="page-kicker">THE WAY I APPROACH SOFTWARE</div>

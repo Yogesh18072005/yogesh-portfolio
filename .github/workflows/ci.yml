@@ -28,6 +28,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Chromium for production-browser QA
+        run: npx playwright install --with-deps chromium
+
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+
       - name: Lint
         run: npm run lint
 
@@ -36,3 +42,39 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Production route and browser QA
+        run: |
+          npm run start -- --hostname 127.0.0.1 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 2
+          done
+          set +e
+          smoke_status=0
+          for route in / /about /projects /lab /contact /build /projects/autotubeai /projects/brandpulse /projects/viralcut /robots.txt /sitemap.xml /icon.svg /opengraph-image; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")
+            echo "$route -> $status"
+            if [ "$status" != "200" ]; then smoke_status=1; fi
+          done
+          npm run qa:static
+          static_status=$?
+          npm run qa:browser
+          browser_status=$?
+          npm run qa:perf
+          perf_status=$?
+          npm run qa:home-scroll
+          home_scroll_status=$?
+          npm run qa:lighthouse
+          lighthouse_status=$?
+          if [ "$smoke_status" -ne 0 ] || [ "$static_status" -ne 0 ] || [ "$browser_status" -ne 0 ] || [ "$perf_status" -ne 0 ] || [ "$home_scroll_status" -ne 0 ] || [ "$lighthouse_status" -ne 0 ]; then exit 1; fi
+
+      - name: Upload browser QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-qa
+          path: qa-reports/
+          if-no-files-found: ignore

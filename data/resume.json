@@ -1,0 +1,152 @@
+{
+  "basics": {
+    "name": "Yogesh Chhikara",
+    "label": "Full-Stack Developer · AI/ML Enthusiast · B.Tech Computer Science",
+    "email": "yogesh.chhikara@example.com",
+    "phone": "+91-XXXXXXXXXX",
+    "location": {
+      "city": "Sonipat",
+      "region": "Haryana",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "Yogesh18072005",
+        "url": "https://github.com/Yogesh18072005"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "yogesh-chhikara",
+        "url": "https://linkedin.com/in/yogesh-chhikara"
+      },
+      {
+        "network": "Portfolio",
+        "username": "yogesh-chhikara",
+        "url": "https://yogesh-chhikara.dev"
+      }
+    ],
+    "summary": "B.Tech Computer Science student at SRM University Sonipat with hands-on experience building full-stack applications, AI-assisted workflows, and creative tooling. Passionate about understanding complex systems, designing clean architectures, and delivering software that solves real problems. 2-month internship at C.A.G working with MERN stack, Next.js, REST APIs, and UI development. Currently building independent projects exploring workflow orchestration, AI visibility platforms, and video editing tooling."
+  },
+  "education": [
+    {
+      "institution": "SRM University, Sonipat",
+      "area": "Computer Science & Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2023-01-01",
+      "endDate": "2027-12-31",
+      "courses": [
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Database Systems",
+        "Computer Networks"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "name": "C.A.G",
+      "position": "Software Development Intern",
+      "startDate": "2024-01-01",
+      "endDate": "2024-03-01",
+      "summary": "Worked with the MERN stack, Next.js, REST APIs, and user-interface development. Contributed to building and maintaining web applications with focus on clean code practices and responsive design.",
+      "highlights": [
+        "Built and maintained RESTful APIs using Node.js and Express",
+        "Developed responsive UI components with React and Next.js",
+        "Collaborated on database design and optimization with MongoDB",
+        "Participated in code reviews and agile development practices"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AutoTubeAI",
+      "description": "A single-user, locally run AI-assisted content production workspace coordinating research, scripts, narration, visuals, rendering, and review — with explicit approval gates before publishing.",
+      "highlights": [
+        "Designed 4-stage workflow: Research → Voice & Media → Render → Review",
+        "Separated long-running production work from interactive dashboard via background workers",
+        "Kept provider integrations configurable; hosted services as optional",
+        "Local-first, single-user architecture avoiding unnecessary account complexity"
+      ],
+      "keywords": ["Next.js", "React", "FastAPI", "Pydantic", "Celery", "Redis", "SQLite", "FFmpeg"],
+      "url": "https://github.com/Yogesh18072005/AutoTubeAI-Advanced"
+    },
+    {
+      "name": "BrandPulse",
+      "description": "Platform that studies how AI assistants represent a business, diagnoses visibility gaps, and organizes evidence-backed interventions through a 5-stage audit architecture.",
+      "highlights": [
+        "Built 5 modular audit engines: Business Understanding → Buyer Intent → AI Observation → Evidence Diagnosis → Interventions",
+        "Preserved source evidence and audit lineage instead of relying on transient AI responses",
+        "Validated generated buyer questions against known entities and linked evidence",
+        "Server-side credential management for provider APIs and database access"
+      ],
+      "keywords": ["Next.js", "React", "TypeScript", "Clerk", "Supabase", "PostgreSQL", "Gemini", "Ollama"],
+      "url": "https://github.com/Yogesh18072005/Brandplus"
+    },
+    {
+      "name": "ViralCut",
+      "description": "Turns long recordings into candidate clips through transcription, AI-assisted moment discovery, vertical reframing, animated captions, and FFmpeg rendering — with per-clip re-rendering.",
+      "highlights": [
+        "Local transcription via faster-whisper as default (no hosted API required)",
+        "Flexible OpenAI-compatible model provider configuration",
+        "Conservative fallbacks for uncertain visual region detection",
+        "Job history persistence with per-clip retry to avoid re-running full pipeline"
+      ],
+      "keywords": ["React", "Vite", "TypeScript", "Node.js", "Express", "Python", "faster-whisper", "FFmpeg"],
+      "url": "https://github.com/Yogesh18072005/ViralCut"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS"]
+    },
+    {
+      "name": "Frontend",
+      "keywords": ["React", "Next.js", "Vite", "Tailwind CSS", "Lucide React", "Three.js"]
+    },
+    {
+      "name": "Backend",
+      "keywords": ["Node.js", "Express", "FastAPI", "REST APIs", "GraphQL (basics)"]
+    },
+    {
+      "name": "Databases",
+      "keywords": ["PostgreSQL", "Supabase", "SQLite", "MongoDB", "Redis"]
+    },
+    {
+      "name": "AI/ML",
+      "keywords": ["Gemini API", "Ollama (local LLMs)", "Whisper/faster-whisper", "OpenAI-compatible APIs", "LangChain (basics)"]
+    },
+    {
+      "name": "DevOps & Tools",
+      "keywords": ["Docker", "Git/GitHub", "Celery", "Background Job Processing", "Vercel", "VS Code", "Postman", "Figma (basics)", "Chrome DevTools"]
+    },
+    {
+      "name": "Concepts",
+      "keywords": ["System Design", "Workflow Orchestration", "AI/ML Integration Patterns", "Background Processing", "Local-First Architecture", "Evidence-Based AI Systems", "Clean Architecture", "Responsive Design"]
+    }
+  ],
+  "interests": [
+    {
+      "name": "AI-assisted developer tools",
+      "keywords": ["Building tools that help developers be more productive with AI"]
+    },
+    {
+      "name": "Workflow orchestration & automation",
+      "keywords": ["Designing systems that coordinate complex multi-step processes"]
+    },
+    {
+      "name": "Local-first software architecture",
+      "keywords": ["Building software that works offline-first, respects user privacy"]
+    },
+    {
+      "name": "Human-computer interaction",
+      "keywords": ["Designing intuitive interfaces for complex systems"]
+    },
+    {
+      "name": "Open source contribution",
+      "keywords": ["Contributing to and maintaining open source projects"]
+    }
+  ]
+}
