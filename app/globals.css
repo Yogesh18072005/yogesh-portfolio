@@ -1113,7 +1113,7 @@ body{min-width:0}
 .page-wrap .content-panel p,
 .page-wrap .project-row p{overflow-wrap:anywhere}
 .page-wrap .projects-list{width:100%;max-width:1320px;margin-inline:auto}
-.page-wrap .project-row{grid-template-columns: 72px minmax(0,1fr) 24px}
+.page-projects .project-row{grid-template-columns:44px 72px minmax(0,1fr) 24px}
 .page-wrap .project-row>div{min-width:0}
 .page-wrap .contact-panel{width:100%;max-width:900px;margin-inline:auto}
 @media(max-width:760px){
@@ -1122,6 +1122,11 @@ body{min-width:0}
  .page-wrap .page-body{padding:38px 20px 60px}
  .page-wrap .about-grid{grid-template-columns:minmax(0,1fr)}
  .page-wrap .project-row{grid-template-columns:56px minmax(0,1fr) 16px}
+}
+@media(max-width:767px){
+ .page-projects .project-row{grid-template-columns:minmax(0,1fr);gap:14px}
+ .page-projects .project-row-arrow{display:none}
+ .page-projects .project-row p{overflow-wrap:break-word}
 }
 
 
