@@ -847,7 +847,7 @@ img { max-width: 100%; }
 .lab-explanation > div:first-child > span { color: var(--highlight); font: 8px var(--mono); letter-spacing: .1em; }
 .lab-explanation h3 { margin: 8px 0; color: var(--text); font-size: 19px; }
 .lab-explanation p { margin: 0; color: var(--text-soft); font-size: 12px; line-height: 1.7; }
-.lab-tags { display: flex; align-content: start; flex-wrap: wrap; gap: 6px; }
+.lab-tags { display: flex; align-content: flex-start; flex-wrap: wrap; gap: 6px; }
 .lab-tags span { font-size: 9px; }
 .lab-tags i { margin-right: 6px; color: var(--accent); font: 8px var(--mono); }
 .lab-loading-surface { display: grid; align-content: center; gap: 12px; min-height: 250px; padding: 25px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
