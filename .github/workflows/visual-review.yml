@@ -1,0 +1,67 @@
+name: Phase 1 visual review
+
+on:
+  push:
+    branches:
+      - feat/phase-1-recruiter-homepage
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install Chromium
+        run: npx --yes playwright@1.58.2 install --with-deps chromium
+
+      - name: Start production server
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-next.log 2>&1 &
+          echo $! > /tmp/portfolio-next.pid
+          for attempt in $(seq 1 40); do
+            if curl --silent --fail http://127.0.0.1:3000/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/portfolio-next.log
+          exit 1
+
+      - name: Capture desktop and mobile pages
+        run: |
+          mkdir -p visual-review
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000 visual-review/home-desktop-1366.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000 visual-review/home-mobile-390.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=1200 http://127.0.0.1:3000/projects visual-review/projects-desktop-1366.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1200 http://127.0.0.1:3000/projects visual-review/projects-mobile-390.png
+
+      - name: Upload review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-1-visual-review
+          path: visual-review/*.png
+          retention-days: 7
