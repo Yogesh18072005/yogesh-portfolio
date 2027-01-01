@@ -860,8 +860,9 @@ img { max-width: 100%; }
 .motion-reveal[data-motion-state="visible"] { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto; animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; }
-  .motion-reveal { opacity: 1; transform: none; }
+  .system-connector i { animation: none; opacity: 0; }
+  .motion-reveal { opacity: 1; transform: none; transition: none; }
+  a, button, .home-project, .approach-card, .project-row, .architecture-node { transition: none; }
 }
 
 /* Responsive layout */
