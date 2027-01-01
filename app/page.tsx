@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import HeroWordReveal from "@/components/home/HeroWordReveal";
-import "./home-immersive.css";
 
 
 const projects = [
@@ -40,7 +39,7 @@ const projects = [
 
 export default function Home() {
   return (
-    <main id="main-content" className="site-shell home-page portfolio-world immersive-home">
+    <main id="main-content" className="site-shell home-page portfolio-world">
       <SiteNav />
 
       <section className="home-hero identity-hero" data-scroll-stage="understand">
