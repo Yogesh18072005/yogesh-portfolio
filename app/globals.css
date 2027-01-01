@@ -237,7 +237,7 @@ img { max-width: 100%; }
   max-width: 780px;
   margin: 0;
   color: var(--text);
-  font-size: clamp(42px, 5.7vw, 78px);
+  font-size: clamp(42px, 5vw, 68px);
   font-weight: 680;
   line-height: 1.04;
   letter-spacing: -.065em;
