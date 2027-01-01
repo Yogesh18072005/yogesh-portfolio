@@ -93,7 +93,7 @@ export default function Home() {
         <div className="hero-copy">
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI / ML</div>
           <p className="hero-index">INDEPENDENTLY CURIOUS. INTENTIONALLY BUILT.</p>
-          <h1>I build software that turns complex ideas into <em>useful systems.</em></h1>
+          <h1>I build full-stack products and <em>practical AI systems.</em></h1>
           <p className="hero-summary">
             I’m Yogesh Chhikara — a B.Tech Computer Science student focused on full-stack development and practical AI/ML. I like understanding how a product works beneath the interface, then building the pieces into something people can use.
           </p>
