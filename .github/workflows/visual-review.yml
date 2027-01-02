@@ -50,20 +50,19 @@ jobs:
           cat /tmp/portfolio-next.log
           exit 1
 
-      - name: Capture desktop and mobile pages
+      - name: Capture hero viewport breakpoints and mobile
         run: |
           mkdir -p visual-review
-          for route in about projects lab contact projects/autotubeai projects/brandpulse projects/viralcut; do
-            name=$(echo "$route" | tr '/' '-')
-            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 "http://127.0.0.1:3000/$route" "visual-review/${name}-desktop-1366.png"
-            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 "http://127.0.0.1:3000/$route" "visual-review/${name}-mobile-390.png"
+          for size in 1280x600 1366x650 1536x730 1920x950; do
+            width=${size%x*}
+            height=${size#*x}
+            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="$size" --wait-for-timeout=1800 http://127.0.0.1:3000 "visual-review/home-${size}.png"
           done
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-desktop-1366.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-mobile-390.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000 visual-review/home-mobile-390.png
 
       - name: Upload review screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: phase-2-all-pages-visual-review
+          name: homepage-hero-viewport-review
           path: visual-review/*.png
           retention-days: 7
