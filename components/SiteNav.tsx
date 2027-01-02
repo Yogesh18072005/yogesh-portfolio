@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphere from "@/components/PageAtmosphere";
 
-const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/lab", "Tech Lab"], ["/contact", "Contact"]];
+const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/contact", "Contact"]];
 
 export default function SiteNav() {
   const path = usePathname();
