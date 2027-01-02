@@ -126,13 +126,17 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
             <div className="page-kicker" style={{ marginTop: 34 }}>THE WORKFLOW</div>
             <h2>How the system comes together</h2>
-            <div>
-              {project.workflow.map(([number, title, detail]) => (
-                <div className="timeline-item" key={number}>
-                  <span>{number} / STAGE</span>
-                  <strong>{title}</strong>
-                  <p>{detail}</p>
-                </div>
+            <div className="workflow-trace" aria-label={project.name + " documented workflow"}>
+              {project.workflow.map(([number, title, detail], index) => (
+                <article className="workflow-stage" key={number}>
+                  <div className="workflow-stage-marker"><span>{number}</span></div>
+                  <div className="workflow-stage-copy">
+                    <span>STAGE / {number}</span>
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
+                  </div>
+                  {index < project.workflow.length - 1 && <span className="workflow-spark" aria-hidden="true"><i /><b /></span>}
+                </article>
               ))}
             </div>
 

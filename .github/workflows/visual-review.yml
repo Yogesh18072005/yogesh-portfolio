@@ -53,24 +53,17 @@ jobs:
       - name: Capture desktop and mobile pages
         run: |
           mkdir -p visual-review
+          for route in about projects lab contact projects/autotubeai projects/brandpulse projects/viralcut; do
+            name=$(echo "$route" | tr '/' '-')
+            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 "http://127.0.0.1:3000/$route" "visual-review/${name}-desktop-1366.png"
+            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 "http://127.0.0.1:3000/$route" "visual-review/${name}-mobile-390.png"
+          done
           npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-desktop-1366.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-viewport-1366x768.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-viewport-390x844.png
           npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000 visual-review/home-mobile-390.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/projects visual-review/projects-desktop-1366.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/projects visual-review/projects-mobile-390.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/about visual-review/about-desktop.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/about visual-review/about-mobile.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/lab visual-review/lab-desktop.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/lab visual-review/lab-mobile.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/contact visual-review/contact-desktop.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/contact visual-review/contact-mobile.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1366,768" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/projects/autotubeai visual-review/case-study-desktop.png
-          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=2200 http://127.0.0.1:3000/projects/autotubeai visual-review/case-study-mobile.png
 
       - name: Upload review screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: phase-1-visual-review
+          name: phase-2-all-pages-visual-review
           path: visual-review/*.png
           retention-days: 7
