@@ -2008,3 +2008,18 @@ body{min-width:0}
 .page-wrap .page-hero,.page-wrap .page-body>*,.page-wrap .page-title,.page-wrap .page-lede{animation:none!important}
 .page-wrap .page-atmosphere{background:radial-gradient(ellipse at 50% -20%,rgba(40,33,60,.16),transparent 56%),linear-gradient(135deg,rgba(250,249,255,.78),rgba(255,255,255,.62) 48%,rgba(255,248,244,.62))}
 @media(prefers-reduced-motion:reduce){.route-enter{animation:none!important}}
+
+/* Tech Lab mobile layout: keep the experiment tabs and panel readable on narrow screens. */
+@media (max-width: 760px) {
+  .page-techlab .lab-shell { grid-template-columns: minmax(0, 1fr); }
+  .page-techlab .lab-sidebar {
+    min-height: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-techlab .lab-sidebar > button { flex: 0 0 auto; width: auto; white-space: nowrap; }
+  .page-techlab .lab-main { min-width: 0; padding: 16px; }
+  .page-techlab .lab-explanation { grid-template-columns: 1fr; }
+}
