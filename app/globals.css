@@ -1352,7 +1352,7 @@ img { max-width: 100%; }
     0% { transform: translateX(0) scale(.7); opacity: 0; }
     12% { opacity: 1; }
     88% { opacity: 1; }
-    100% { transform: translateX(min(620px, 78vw)) scale(.55); opacity: 0; }
+    100% { left: 100%; transform: translateX(-100%) scale(.55); opacity: 0; }
   }
   .home-strip {
     min-height: 76px;
@@ -1447,7 +1447,7 @@ img { max-width: 100%; }
     0% { transform: translateY(0) scale(.7); opacity: 0; }
     12% { opacity: 1; }
     88% { opacity: 1; }
-    100% { transform: translateY(106px) scale(.55); opacity: 0; }
+    100% { top: 100%; transform: translateY(-100%) scale(.55); opacity: 0; }
   }
   .home-strip {
     grid-template-columns: minmax(0, 1fr);
