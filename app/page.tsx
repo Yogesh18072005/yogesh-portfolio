@@ -101,12 +101,11 @@ export default function Home() {
             <a className="button-quiet" href="/Yogesh-Chhikara-Resume.pdf" download>Download résumé <ArrowRight size={16} /></a>
             <a className="button-quiet" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer">GitHub <Github size={16} /></a>
           </div>
-          <nav className="hero-project-trace" aria-label="Featured project case studies">
-            <span className="hero-trace-line" aria-hidden="true"><i /></span>
-            <Link href="/projects/autotubeai">AutoTube AI</Link>
-            <Link href="/projects/brandpulse">BrandPulse</Link>
-            <Link href="/projects/viralcut">ViralCut</Link>
-          </nav>
+          <div className="hero-facts" aria-label="Education, experience and technologies">
+            <span>B.Tech CSE, 2027</span>
+            <span>Software Development Intern, C.A.G</span>
+            <span>Next.js · TypeScript · Python · PostgreSQL</span>
+          </div>
         </div>
 
         <aside className="hero-profile" aria-label="Portrait of Yogesh Chhikara">
@@ -125,8 +124,10 @@ export default function Home() {
       </section>
 
       <section className="home-strip" aria-label="Education and experience">
-        <div><span className="strip-number">01</span><strong>B.Tech CSE · SRM University, Sonipat</strong><small>2023 — 2027</small></div>
-        <div><span className="strip-number">02</span><strong>Software Development Intern · C.A.G</strong><small>2-MONTH INTERNSHIP</small></div>
+        <div><span className="strip-number">01</span><strong>B.Tech · CSE</strong><small>SRM UNIVERSITY, SONIPAT</small></div>
+        <div><span className="strip-number">02</span><strong>2-month internship</strong><small>C.A.G · SOFTWARE DEVELOPMENT</small></div>
+        <div><span className="strip-number">03</span><strong>Full-stack</strong><small>WEB APPS · APIS · SYSTEMS</small></div>
+        <div><span className="strip-number">04</span><strong>AI / ML</strong><small>WORKFLOWS · AUTOMATION</small></div>
       </section>
 
       <section className="featured-home">
