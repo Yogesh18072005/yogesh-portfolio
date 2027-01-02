@@ -20,7 +20,7 @@ export default function CapabilityConstellation() {
   return <section className="capability-scene scene-section" id="capabilities">
     <div className="section-content content-shell">
       <motion.div className="capability-heading architecture-heading" initial={reduceMotion ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: .25 }} variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7 } } }}>
-        <div><div className="section-kicker"><span>02</span> / HOW SOFTWARE FITS TOGETHER</div><h2>From interface<br/>to <span className="gradient-type">intelligence.</span></h2></div>
+        <div><div className="section-kicker"><span>01</span> / HOW SOFTWARE FITS TOGETHER</div><h2>From interface<br/>to <span className="gradient-type">intelligence.</span></h2></div>
         <p>A practical map of the layers behind a modern application. Select a layer to inspect its responsibility, design concerns and the tools commonly used to implement it.</p>
       </motion.div>
 
