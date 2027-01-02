@@ -59,6 +59,8 @@ jobs:
             npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="$width,$height" --wait-for-timeout=1800 http://127.0.0.1:3000 "visual-review/home-${size}.png"
           done
           npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000 visual-review/home-mobile-390.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1440,1100" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000/lab visual-review/tech-lab-desktop-1440.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000/lab visual-review/tech-lab-mobile-390.png
 
       - name: Upload review screenshots
         uses: actions/upload-artifact@v4
