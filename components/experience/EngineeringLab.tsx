@@ -7,26 +7,6 @@ const modes = [
   { id: "evaluation", label: "MODEL EVALUATION", title: "Calculate the cost of mistakes.", body: "Enter a confusion matrix for a binary classifier. Precision measures how many positive predictions were correct; recall measures how many actual positives were found. F1 balances the two.", tags: ["True positives", "False positives", "False negatives", "F1 score"] },
 ];
 
-const sigmoid = (value: number) => 1 / (1 + Math.exp(-value));
-const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
-
-const documents = [
-  { id: "DOC-01", title: "Reliable background jobs", text: "A worker queue moves long running tasks outside the web request. Retries, idempotency keys and job status help recover from transient failures." },
-  { id: "DOC-02", title: "Retrieval augmented generation", text: "A retrieval augmented generation pipeline finds relevant document chunks and supplies that context to a language model before it creates an answer." },
-  { id: "DOC-03", title: "Frontend performance", text: "Responsive interfaces benefit from smaller bundles, lazy loading, measured animation and accessible loading and error states." },
-];
-
-function NeuralNetwork({ inputA, inputB, hiddenA, hiddenB, output }: { inputA: number; inputB: number; hiddenA: number; hiddenB: number; output: number }) {
-  const nodes = [{ x: 52, y: 76, value: inputA }, { x: 52, y: 164, value: inputB }, { x: 190, y: 76, value: hiddenA }, { x: 190, y: 164, value: hiddenB }, { x: 328, y: 120, value: output }];
-  const edges = [[0,2],[0,3],[1,2],[1,3],[2,4],[3,4]];
-  return <svg className="lab-network-svg" viewBox="0 0 380 240" role="img" aria-label="Two input, two hidden neuron, one output feed-forward network with live activation values">
-    <defs><linearGradient id="network-edge"><stop stopColor="#a99aff"/><stop offset="1" stopColor="#dfff9c"/></linearGradient></defs>
-    {edges.map(([from,to], index) => <line key={index} x1={nodes[from].x} y1={nodes[from].y} x2={nodes[to].x} y2={nodes[to].y} stroke="url(#network-edge)" strokeWidth={1 + nodes[to].value * 2} opacity={.22 + nodes[to].value * .68}/>)}
-    {nodes.map((node,index) => <g key={index}><circle cx={node.x} cy={node.y} r="22" fill="#11131c" stroke={index===4?"#dfff9c":"#b7a8ff"} strokeWidth="1.5"/><circle cx={node.x} cy={node.y} r={5 + node.value * 11} fill={index===4?"#dfff9c":"#b7a8ff"} opacity=".8"/><text x={node.x} y={node.y+39} fill="#aaa4b8" fontSize="9" textAnchor="middle">{node.value.toFixed(2)}</text></g>)}
-    {["INPUT","HIDDEN","OUTPUT"].map((label,i)=><text key={label} x={[52,190,328][i]} y="224" fill="#918ba2" fontSize="9" textAnchor="middle" letterSpacing="1.1">{label}</text>)}
-  </svg>;
-}
-
 function Metric({ label, value, formula }: { label: string; value: string; formula: string }) {
   return <div className="computed-metric"><span>{label}</span><strong>{value}</strong><small>{formula}</small></div>;
 }
