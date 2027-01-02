@@ -101,7 +101,7 @@ export default function Home() {
             <a className="button-quiet" href="/Yogesh-Chhikara-Resume.pdf" download>Download résumé <ArrowRight size={16} /></a>
             <a className="button-quiet" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer">GitHub <Github size={16} /></a>
           </div>
-          <nav className="hero-project-trace" aria-label="Project case studies">
+          <nav className="hero-project-trace" aria-label="Featured project case studies">
             <span className="hero-trace-line" aria-hidden="true"><i /></span>
             <Link href="/projects/autotubeai">AutoTube AI</Link>
             <Link href="/projects/brandpulse">BrandPulse</Link>
