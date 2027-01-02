@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 const REVEAL_SELECTOR = [
   ".home-strip",
   ".featured-home",
+  ".home-systems-map",
   ".home-invite",
+  ".home-experience",
   ".page-body > *",
   ".lab-intro",
   ".engineering-lab",

@@ -1,0 +1,70 @@
+name: Phase 1 visual review
+
+on:
+  push:
+    branches:
+      - feat/phase-1-recruiter-homepage
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install Chromium
+        run: npx --yes playwright@1.58.2 install --with-deps chromium
+
+      - name: Start production server
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/portfolio-next.log 2>&1 &
+          echo $! > /tmp/portfolio-next.pid
+          for attempt in $(seq 1 40); do
+            if curl --silent --fail http://127.0.0.1:3000/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/portfolio-next.log
+          exit 1
+
+      - name: Capture hero viewport breakpoints and mobile
+        run: |
+          mkdir -p visual-review
+          for size in 1280x600 1366x650 1536x730 1920x950; do
+            width=${size%x*}
+            height=${size#*x}
+            npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="$width,$height" --wait-for-timeout=1800 http://127.0.0.1:3000 "visual-review/home-${size}.png"
+          done
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000 visual-review/home-mobile-390.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="1440,1100" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000/lab visual-review/tech-lab-desktop-1440.png
+          npx --yes playwright@1.58.2 screenshot --browser chromium --viewport-size="390,844" --full-page --wait-for-timeout=1800 http://127.0.0.1:3000/lab visual-review/tech-lab-mobile-390.png
+
+      - name: Upload review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-hero-viewport-review
+          path: visual-review/*.png
+          retention-days: 7

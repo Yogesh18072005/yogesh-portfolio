@@ -18,7 +18,7 @@ export default function CapabilityConstellation() {
   return <section className="capability-scene scene-section" id="capabilities">
     <div className="section-content content-shell">
       <div className="capability-heading architecture-heading">
-        <div><div className="section-kicker"><span>02</span> / HOW SOFTWARE FITS TOGETHER</div><h2>From interface<br/>to <span className="gradient-type">intelligence.</span></h2></div>
+        <div><div className="section-kicker"><span>01</span> / HOW SOFTWARE FITS TOGETHER</div><h2>From interface<br/>to <span className="gradient-type">intelligence.</span></h2></div>
         <p>A practical map of the layers behind a modern application. Select a layer to inspect its responsibility, design concerns and the tools commonly used to implement it.</p>
       </div>
 
@@ -34,7 +34,7 @@ export default function CapabilityConstellation() {
           <div className="architecture-flow-foot"><span>MODULARITY</span><span>OBSERVABILITY</span><span>RELIABILITY</span></div>
         </div>
 
-        <aside className="architecture-detail" key={selected.id}>
+        <aside className="architecture-detail">
           <div className="architecture-detail-top"><span>COMPONENT / {selected.index}</span><span><i/> INSPECTING LAYER</span></div>
           <div className="architecture-detail-title"><small>{selected.kind}</small><h3>{selected.title}</h3></div>
           <p>{selected.copy}</p>
