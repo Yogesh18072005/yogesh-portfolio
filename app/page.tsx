@@ -94,7 +94,7 @@ export default function Home() {
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI / ML</div>
           <h1>I build full-stack products and <em>practical AI systems.</em></h1>
           <p className="hero-summary">
-            I'm Yogesh Chhikara, a final-year B.Tech CSE student looking for software developer roles.
+            I&apos;m Yogesh Chhikara, a final-year B.Tech CSE student looking for software developer roles.
           </p>
           <div className="hero-cta">
             <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
