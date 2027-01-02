@@ -258,10 +258,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .lab-sidebar-note i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}.lab-sidebar-note span{color:#696477}
 .lab-main{padding:25px 30px 30px;min-width:0}.lab-main-top{padding-bottom:16px;border-bottom:1px solid #ffffff17}
 .lab-visual{position:relative;min-height:265px;margin-top:18px;border:1px solid #ffffff16;background:radial-gradient(ellipse at 50% 50%,#29243e55,transparent 70%),repeating-linear-gradient(0deg,transparent 0 31px,#ffffff08 32px),repeating-linear-gradient(90deg,transparent 0 31px,#ffffff08 32px);display:flex;align-items:center;justify-content:center;gap:18px;overflow:hidden}
-.lab-output{width:115px;padding:12px;border-left:1px solid #ffffff20;display:flex;flex-direction:column;gap:10px}
-.lab-output>span,.lab-control label,.lab-control>span{font:7px 'DM Mono',monospace;letter-spacing:.8px;color:#8e899b}
-.lab-output strong{font:34px 'DM Mono',monospace;color:var(--signal)}.lab-output strong small{font-size:12px}
-.lab-output>div{height:3px;background:#ffffff18}.lab-output>div i{display:block;height:100%;background:var(--signal);box-shadow:0 0 10px var(--signal);transition:width .2s}
+
+.lab-control label,.lab-control>span{font:7px 'DM Mono',monospace;letter-spacing:.8px;color:#8e899b}
+
+
 .lab-control{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:17px}.lab-control label{display:flex;gap:8px}.lab-control label strong{color:var(--signal)}
 .lab-control input{accent-color:#c0adff;flex:1;min-width:110px}.lab-control>span{letter-spacing:0;color:#777184}
 .lab-explanation{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin-top:25px;padding-top:22px;border-top:1px solid #ffffff18}
@@ -318,9 +318,6 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Actual local calculations in the engineering lab */
 .experiment-controls{display:grid;gap:14px;margin-top:18px}
-.calculation-readout{grid-column:1/-1;display:flex;gap:20px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #ffffff17}
-.calculation-readout span{font:7px 'DM Mono',monospace;color:#8f899e;display:flex;gap:8px}
-.calculation-readout b{color:var(--signal);font-weight:400}
 .lab-formula{margin-top:15px;padding:11px 13px;border:1px solid #ffffff16;background:#11131c;color:#aaa4b8;font:8px 'DM Mono',monospace;line-height:1.8}
 .rag-experiment{width:100%;padding:20px}
 .rag-experiment>label{display:block;margin-bottom:9px;color:#918ba2;font:8px 'DM Mono',monospace;letter-spacing:1px}
@@ -509,8 +506,8 @@ body{background:#08090d;color:var(--ink)}
 .lab-main-top{color:#b2a9bf;border-bottom-color:rgba(255,255,255,.1)}
 .lab-visual,.rag-experiment,.evaluation-experiment{background:linear-gradient(135deg,rgba(184,163,255,.07),rgba(255,134,87,.035));border:1px solid rgba(255,255,255,.08)}
 .lab-output strong,.calculation-readout b,.computed-metric strong{color:var(--lime)}
-.lab-output>div{background:rgba(255,255,255,.12)}
-.lab-output>div i{background:linear-gradient(90deg,var(--acid-orange),var(--lime))}
+
+
 .lab-formula{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.12);color:#c4bdca}
 .rag-experiment>input,.matrix-controls input{background:#0d0e14;border-color:rgba(255,255,255,.18)}
 .rag-experiment>input:focus,.matrix-controls input:focus{border-color:var(--acid-orange)}
@@ -806,7 +803,7 @@ body{background:linear-gradient(135deg,#fbfbff 0%,#f2f1f8 52%,#fff8f3 100%)!impo
   background:#f5f3fb!important;border-color:rgba(58,48,91,.14)!important;color:#39334b!important;
 }
 .rag-experiment>input,.matrix-controls input{background:#fff!important;color:#242137!important;border-color:rgba(58,48,91,.2)!important}
-.lab-output>div{background:#e3dfed!important}
+
 .toolkit-card{background:rgba(255,255,255,.76)!important}
 .toolkit-card h3{color:#29243a!important}
 .button-primary{background:#a8cb42!important;color:#17200a!important}
