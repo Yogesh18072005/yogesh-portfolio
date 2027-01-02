@@ -7,6 +7,14 @@ const modes = [
   { id: "evaluation", label: "MODEL EVALUATION", title: "Calculate the cost of mistakes.", body: "Enter a confusion matrix for a binary classifier. Precision measures how many positive predictions were correct; recall measures how many actual positives were found. F1 balances the two.", tags: ["True positives", "False positives", "False negatives", "F1 score"] },
 ];
 
+const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
+
+const documents = [
+  { id: "DOC-01", title: "Reliable background jobs", text: "A worker queue moves long running tasks outside the web request. Retries, idempotency keys and job status help recover from transient failures." },
+  { id: "DOC-02", title: "Retrieval augmented generation", text: "A retrieval augmented generation pipeline finds relevant document chunks and supplies that context to a language model before it creates an answer." },
+  { id: "DOC-03", title: "Frontend performance", text: "Responsive interfaces benefit from smaller bundles, lazy loading, measured animation and accessible loading and error states." },
+];
+
 function Metric({ label, value, formula }: { label: string; value: string; formula: string }) {
   return <div className="computed-metric"><span>{label}</span><strong>{value}</strong><small>{formula}</small></div>;
 }
@@ -39,7 +47,7 @@ export default function EngineeringLab() {
 
   return <section className="engineering-lab scene-section" id="lab">
     <div className="section-content content-shell">
-      <div className="section-kicker"><span>03</span> / INTERACTIVE ENGINEERING LAB</div>
+      <div className="section-kicker"><span>02</span> / INTERACTIVE ENGINEERING LAB</div>
       <div className="lab-heading"><h2>Understand the<br/><span className="gradient-type">machinery underneath.</span></h2><p>Two small experiments. Change the inputs, inspect the intermediate steps and see how the outputs are calculated.</p></div>
       <div className="lab-shell">
         <div className="lab-sidebar" role="tablist" aria-label="Engineering demonstrations">
