@@ -218,7 +218,7 @@ export default function Home() {
       <footer className="site-footer">
         <Link href="/" className="footer-brand">Y<span>.</span></Link>
         <span>BUILT WITH INTENT · © 2027</span>
-        <div><Link href="/projects">PROJECTS</Link><Link href="/lab">TECH LAB</Link><Link href="/contact">CONTACT</Link><a href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={15} /></a></div>
+        <div><Link href="/projects">PROJECTS</Link><Link href="/contact">CONTACT</Link><a href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={15} /></a></div>
       </footer>
     </main>
   );
