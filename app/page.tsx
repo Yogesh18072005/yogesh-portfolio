@@ -92,16 +92,20 @@ export default function Home() {
       <section className="home-hero">
         <div className="hero-copy">
           <div className="eyebrow"><i /> COMPUTER SCIENCE · FULL-STACK · AI / ML</div>
-          <h1>I build full-stack products and <em>practical AI systems.</em></h1>
+          <h1>I build full-stack products<br /><em>and practical AI systems.</em></h1>
           <p className="hero-summary">
             I&apos;m Yogesh Chhikara, a final-year B.Tech CSE student looking for software developer roles.
           </p>
           <div className="hero-cta">
-            <Link className="button-bright" href="/projects">Explore selected work <ArrowUpRight size={17} /></Link>
-            <Link className="button-quiet" href="/about">About me <ArrowRight size={16} /></Link>
+            <Link className="button-bright" href="/projects">View projects <ArrowUpRight size={17} /></Link>
+            <a className="button-quiet" href="/Yogesh-Chhikara-Resume.pdf" download>Download résumé <ArrowRight size={16} /></a>
             <a className="button-quiet" href="https://github.com/Yogesh18072005" target="_blank" rel="noreferrer">GitHub <Github size={16} /></a>
           </div>
-          <div className="hero-footnote"><span>SONIPAT, INDIA</span><span>BUILDING · LEARNING · ITERATING</span></div>
+          <div className="hero-facts" aria-label="Education, experience and technologies">
+            <span>B.Tech CSE, 2027</span>
+            <span>Software Development Intern, C.A.G</span>
+            <span>Next.js · TypeScript · Python · PostgreSQL</span>
+          </div>
         </div>
 
         <aside className="hero-profile" aria-label="Portrait of Yogesh Chhikara">
